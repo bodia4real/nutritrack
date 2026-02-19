@@ -1,0 +1,216 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum AuthProvider {
+  email
+  apple
+  google
+}
+
+enum SubscriptionStatus {
+  free
+  pro
+}
+
+enum ActivityLevel {
+  sedentary
+  lightly_active
+  moderately_active
+  very_active
+}
+
+enum Goal {
+  lose_weight
+  build_muscle
+}
+
+enum FoodSource {
+  usda
+  open_food_facts
+  community
+}
+
+enum MealSlot {
+  breakfast
+  lunch
+  dinner
+  snack
+}
+
+enum CoachTier {
+  free
+  pro
+}
+
+model User {
+  id                  String             @id @default(uuid())
+  email               String?            @unique
+  password_hash       String?
+  auth_provider       AuthProvider
+  provider_id         String?
+  subscription_status SubscriptionStatus @default(free)
+  device_token        String?
+  last_meal_logged_at DateTime?
+  debrief_sent_today  Boolean            @default(false)
+  created_at          DateTime           @default(now())
+  updated_at          DateTime           @updatedAt
+
+  profile        UserProfile?
+  targets        UserTargets?
+  meal_logs      MealLog[]
+  favorite_foods FavoriteFood[]
+  custom_meals   CustomMeal[]
+  coach_sessions CoachSession[]
+  corrections    FoodCorrection[]
+
+  @@map("users")
+}
+
+model UserProfile {
+  id                   String        @id @default(uuid())
+  user_id              String        @unique
+  age                  Int
+  weight_kg            Decimal       @db.Decimal(5, 1)
+  height_cm            Decimal       @db.Decimal(5, 1)
+  activity_level       ActivityLevel
+  goal                 Goal
+  gender               String?
+  dietary_preferences  String[]
+
+  user User @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@map("user_profiles")
+}
+
+model UserTargets {
+  id                String  @id @default(uuid())
+  user_id           String  @unique
+  daily_calories    Int
+  protein_g         Int
+  carbs_g           Int
+  fat_g             Int
+  is_auto_calculated Boolean @default(true)
+
+  user User @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@map("user_targets")
+}
+
+model Food {
+  id                String     @id @default(uuid())
+  name              String
+  brand             String?
+  barcode           String?
+  source            FoodSource
+  calories_per_100g Decimal    @db.Decimal(8, 2)
+  protein_per_100g  Decimal    @db.Decimal(8, 2)
+  carbs_per_100g    Decimal    @db.Decimal(8, 2)
+  fat_per_100g      Decimal    @db.Decimal(8, 2)
+  serving_sizes     Json       @default("[]")
+  is_verified       Boolean    @default(true)
+  created_at        DateTime   @default(now())
+
+  meal_logs      MealLog[]
+  corrections    FoodCorrection[]
+  favorite_foods FavoriteFood[]
+  custom_meal_items CustomMealItem[]
+
+  @@index([barcode])
+  @@map("foods")
+}
+
+model MealLog {
+  id                 String   @id @default(uuid())
+  user_id            String
+  food_id            String
+  meal_slot          MealSlot
+  serving_size_label String
+  serving_size_grams Decimal  @db.Decimal(8, 2)
+  calories           Decimal  @db.Decimal(8, 2)
+  protein_g          Decimal  @db.Decimal(8, 2)
+  carbs_g            Decimal  @db.Decimal(8, 2)
+  fat_g              Decimal  @db.Decimal(8, 2)
+  logged_at          DateTime @db.Date
+  created_at         DateTime @default(now())
+
+  user User @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  food Food @relation(fields: [food_id], references: [id])
+
+  @@index([user_id, logged_at])
+  @@map("meal_logs")
+}
+
+model FoodCorrection {
+  id                         String  @id @default(uuid())
+  food_id                    String
+  user_id                    String
+  corrected_calories_per_100g Decimal @db.Decimal(8, 2)
+  corrected_protein_per_100g  Decimal @db.Decimal(8, 2)
+  corrected_carbs_per_100g    Decimal @db.Decimal(8, 2)
+  corrected_fat_per_100g      Decimal @db.Decimal(8, 2)
+  created_at                  DateTime @default(now())
+
+  food Food @relation(fields: [food_id], references: [id])
+  user User @relation(fields: [user_id], references: [id])
+
+  @@unique([food_id, user_id])
+  @@map("food_corrections")
+}
+
+model FavoriteFood {
+  id         String   @id @default(uuid())
+  user_id    String
+  food_id    String
+  created_at DateTime @default(now())
+
+  user User @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  food Food @relation(fields: [food_id], references: [id])
+
+  @@unique([user_id, food_id])
+  @@map("favorite_foods")
+}
+
+model CustomMeal {
+  id         String   @id @default(uuid())
+  user_id    String
+  name       String
+  created_at DateTime @default(now())
+
+  user  User             @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  items CustomMealItem[]
+
+  @@map("custom_meals")
+}
+
+model CustomMealItem {
+  id                 String  @id @default(uuid())
+  custom_meal_id     String
+  food_id            String
+  serving_size_label String
+  serving_size_grams Decimal @db.Decimal(8, 2)
+
+  custom_meal CustomMeal @relation(fields: [custom_meal_id], references: [id], onDelete: Cascade)
+  food        Food       @relation(fields: [food_id], references: [id])
+
+  @@map("custom_meal_items")
+}
+
+model CoachSession {
+  id           String    @id @default(uuid())
+  user_id      String
+  session_date DateTime  @db.Date
+  tier         CoachTier
+  content      String
+  created_at   DateTime  @default(now())
+
+  user User @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@unique([user_id, session_date])
+  @@map("coach_sessions")
+}
