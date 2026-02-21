@@ -1,0 +1,114 @@
+import { Router, Request, Response, NextFunction } from 'express';
+import { z } from 'zod';
+import { validate } from '../middleware/validate.middleware';
+import { authMiddleware } from '../middleware/auth.middleware';
+import { AppError } from '../middleware/error.middleware';
+import {
+  hashPassword,
+  comparePassword,
+  generateToken,
+} from '../services/auth.service';
+import { AuthenticatedRequest } from '../types';
+import prisma from '../utils/prisma';
+
+const router = Router();
+
+const registerSchema = z.object({
+  email: z.string().email(),
+  password: z.string().min(8, 'Password must be at least 8 characters'),
+});
+
+const loginSchema = z.object({
+  email: z.string().email(),
+  password: z.string().min(1),
+});
+
+router.post(
+  '/register',
+  validate({ body: registerSchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { email, password } = req.body;
+
+      const existing = await prisma.user.findUnique({ where: { email } });
+      if (existing) {
+        throw new AppError(409, 'Email already registered');
+      }
+
+      const password_hash = await hashPassword(password);
+      const user = await prisma.user.create({
+        data: {
+          email,
+          password_hash,
+          auth_provider: 'email',
+        },
+      });
+
+      const token = generateToken(user.id);
+
+      res.status(201).json({
+        token,
+        user: { id: user.id, email: user.email },
+      });
+    } catch (err) {
+      next(err);
+    }
+  },
+);
+
+router.post(
+  '/login',
+  validate({ body: loginSchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { email, password } = req.body;
+
+      const user = await prisma.user.findUnique({ where: { email } });
+      if (!user || !user.password_hash) {
+        throw new AppError(401, 'Invalid credentials');
+      }
+
+      const valid = await comparePassword(password, user.password_hash);
+      if (!valid) {
+        throw new AppError(401, 'Invalid credentials');
+      }
+
+      const token = generateToken(user.id);
+
+      res.json({
+        token,
+        user: { id: user.id, email: user.email },
+      });
+    } catch (err) {
+      next(err);
+    }
+  },
+);
+
+router.get(
+  '/me',
+  authMiddleware,
+  async (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
+    try {
+      const user = await prisma.user.findUnique({
+        where: { id: req.user!.id },
+        include: { profile: true },
+      });
+
+      if (!user) {
+        throw new AppError(404, 'User not found');
+      }
+
+      res.json({
+        id: user.id,
+        email: user.email,
+        subscription_status: user.subscription_status,
+        has_profile: !!user.profile,
+      });
+    } catch (err) {
+      next(err);
+    }
+  },
+);
+
+export default router;
