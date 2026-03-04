@@ -1,0 +1,157 @@
+import Foundation
+import Observation
+import AuthenticationServices
+
+@Observable
+@MainActor
+final class AuthViewModel {
+    var isAuthenticated = false
+    var isLoading = false
+    var errorMessage: String?
+    var currentUser: User?
+    var needsOnboarding = false
+
+    private let network = NetworkManager.shared
+
+    init() {
+        isAuthenticated = TokenStore.shared.isAuthenticated
+    }
+
+    func checkAuth() async {
+        guard TokenStore.shared.isAuthenticated else {
+            isAuthenticated = false
+            return
+        }
+
+        isLoading = true
+        defer { isLoading = false }
+
+        do {
+            let response: APIResponse<User> = try await network.request(
+                endpoint: AppConfig.Endpoints.me
+            )
+            if let user = response.data {
+                currentUser = user
+                isAuthenticated = true
+                needsOnboarding = !user.onboardingComplete
+            }
+        } catch {
+            TokenStore.shared.clear()
+            isAuthenticated = false
+        }
+    }
+
+    func login(email: String, password: String) async {
+        isLoading = true
+        errorMessage = nil
+
+        do {
+            let body = LoginRequest(email: email, password: password)
+            let response: APIResponse<AuthResponse> = try await network.request(
+                endpoint: AppConfig.Endpoints.login,
+                method: .POST,
+                body: body,
+                authenticated: false
+            )
+            if let auth = response.data {
+                TokenStore.shared.save(auth.token)
+                currentUser = auth.user
+                isAuthenticated = true
+                needsOnboarding = !auth.user.onboardingComplete
+            }
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+
+        isLoading = false
+    }
+
+    func register(name: String, email: String, password: String) async {
+        isLoading = true
+        errorMessage = nil
+
+        do {
+            let body = RegisterRequest(email: email, password: password, name: name)
+            let response: APIResponse<AuthResponse> = try await network.request(
+                endpoint: AppConfig.Endpoints.register,
+                method: .POST,
+                body: body,
+                authenticated: false
+            )
+            if let auth = response.data {
+                TokenStore.shared.save(auth.token)
+                currentUser = auth.user
+                isAuthenticated = true
+                needsOnboarding = true
+            }
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+
+        isLoading = false
+    }
+
+    func loginWithApple(authorization: ASAuthorization) async {
+        guard let credential = authorization.credential as? ASAuthorizationAppleIDCredential,
+              let tokenData = credential.identityToken,
+              let identityToken = String(data: tokenData, encoding: .utf8) else {
+            errorMessage = "Apple Sign In failed"
+            return
+        }
+
+        isLoading = true
+        errorMessage = nil
+
+        do {
+            let body = ["identityToken": identityToken, "name": credential.fullName?.givenName ?? ""]
+            let response: APIResponse<AuthResponse> = try await network.request(
+                endpoint: AppConfig.Endpoints.appleLogin,
+                method: .POST,
+                body: body,
+                authenticated: false
+            )
+            if let auth = response.data {
+                TokenStore.shared.save(auth.token)
+                currentUser = auth.user
+                isAuthenticated = true
+                needsOnboarding = !auth.user.onboardingComplete
+            }
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+
+        isLoading = false
+    }
+
+    func loginWithGoogle(idToken: String) async {
+        isLoading = true
+        errorMessage = nil
+
+        do {
+            let body = ["idToken": idToken]
+            let response: APIResponse<AuthResponse> = try await network.request(
+                endpoint: AppConfig.Endpoints.googleLogin,
+                method: .POST,
+                body: body,
+                authenticated: false
+            )
+            if let auth = response.data {
+                TokenStore.shared.save(auth.token)
+                currentUser = auth.user
+                isAuthenticated = true
+                needsOnboarding = !auth.user.onboardingComplete
+            }
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+
+        isLoading = false
+    }
+
+    func logout() {
+        TokenStore.shared.clear()
+        currentUser = nil
+        isAuthenticated = false
+        needsOnboarding = false
+    }
+}
