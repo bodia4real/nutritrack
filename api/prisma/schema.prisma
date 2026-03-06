@@ -34,6 +34,7 @@ enum FoodSource {
   usda
   open_food_facts
   community
+  user
 }
 
 enum MealSlot {
@@ -46,6 +47,28 @@ enum MealSlot {
 enum CoachTier {
   free
   pro
+}
+
+enum MuscleGroup {
+  chest
+  back
+  shoulders
+  biceps
+  triceps
+  legs
+  glutes
+  core
+  cardio
+  full_body
+}
+
+enum ExerciseType {
+  barbell
+  dumbbell
+  machine
+  cable
+  bodyweight
+  cardio
 }
 
 model User {
@@ -70,6 +93,10 @@ model User {
   custom_meals   CustomMeal[]
   coach_sessions CoachSession[]
   corrections    FoodCorrection[]
+  created_foods  Food[]           @relation("UserCreatedFoods")
+  workouts       Workout[]
+  workout_templates WorkoutTemplate[]
+  exercises      Exercise[]       @relation("UserExercises")
 
   @@map("users")
 }
@@ -114,13 +141,19 @@ model Food {
   protein_per_100g  Decimal    @db.Decimal(8, 2)
   carbs_per_100g    Decimal    @db.Decimal(8, 2)
   fat_per_100g      Decimal    @db.Decimal(8, 2)
-  serving_sizes     Json       @default("[]")
-  is_verified       Boolean    @default(true)
-  created_at        DateTime   @default(now())
+  fiber_per_100g    Decimal?   @db.Decimal(8, 2)
+  sugar_per_100g    Decimal?   @db.Decimal(8, 2)
+  serving_size      Decimal    @default(100) @db.Decimal(8, 2)
+  serving_unit      String     @default("g")
+  serving_sizes       Json       @default("[]")
+  is_verified         Boolean    @default(true)
+  created_by_user_id  String?
+  created_at          DateTime   @default(now())
 
   meal_logs      MealLog[]
   corrections    FoodCorrection[]
   favorite_foods FavoriteFood[]
+  created_by     User?    @relation("UserCreatedFoods", fields: [created_by_user_id], references: [id])
   custom_meal_items CustomMealItem[]
 
   @@index([barcode])
@@ -145,6 +178,7 @@ model MealLog {
   food Food @relation(fields: [food_id], references: [id])
 
   @@index([user_id, logged_at])
+  @@index([food_id])
   @@map("meal_logs")
 }
 
@@ -215,4 +249,72 @@ model CoachSession {
 
   @@unique([user_id, session_date])
   @@map("coach_sessions")
+}
+
+model Exercise {
+  id                 String        @id @default(uuid())
+  name               String
+  muscle_group       MuscleGroup
+  secondary_muscles  MuscleGroup[]
+  exercise_type      ExerciseType
+  is_custom          Boolean       @default(false)
+  created_by_user_id String?
+  created_at         DateTime      @default(now())
+
+  created_by User?      @relation("UserExercises", fields: [created_by_user_id], references: [id])
+  sets       WorkoutSet[]
+
+  @@index([name])
+  @@map("exercises")
+}
+
+model Workout {
+  id               String      @id @default(uuid())
+  user_id          String
+  name             String?
+  started_at       DateTime    @default(now())
+  finished_at      DateTime?
+  duration_seconds Int?
+  calories_burned  Int?
+  notes            String?
+  created_at       DateTime    @default(now())
+
+  user User         @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  sets WorkoutSet[]
+
+  @@index([user_id, started_at])
+  @@map("workouts")
+}
+
+model WorkoutSet {
+  id                String   @id @default(uuid())
+  workout_id        String
+  exercise_id       String
+  set_number        Int
+  reps              Int?
+  weight_kg         Decimal? @db.Decimal(8, 2)
+  duration_seconds  Int?
+  distance_km       Decimal? @db.Decimal(8, 2)
+  is_warmup         Boolean  @default(false)
+  is_personal_record Boolean @default(false)
+  created_at        DateTime @default(now())
+
+  workout  Workout  @relation(fields: [workout_id], references: [id], onDelete: Cascade)
+  exercise Exercise @relation(fields: [exercise_id], references: [id])
+
+  @@index([workout_id])
+  @@index([exercise_id])
+  @@map("workout_sets")
+}
+
+model WorkoutTemplate {
+  id         String   @id @default(uuid())
+  user_id    String
+  name       String
+  exercises  Json     @default("[]")
+  created_at DateTime @default(now())
+
+  user User @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@map("workout_templates")
 }
