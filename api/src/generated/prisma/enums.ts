@@ -47,7 +47,8 @@ export type Goal = (typeof Goal)[keyof typeof Goal]
 export const FoodSource = {
   usda: 'usda',
   open_food_facts: 'open_food_facts',
-  community: 'community'
+  community: 'community',
+  user: 'user'
 } as const
 
 export type FoodSource = (typeof FoodSource)[keyof typeof FoodSource]
@@ -69,3 +70,31 @@ export const CoachTier = {
 } as const
 
 export type CoachTier = (typeof CoachTier)[keyof typeof CoachTier]
+
+
+export const MuscleGroup = {
+  chest: 'chest',
+  back: 'back',
+  shoulders: 'shoulders',
+  biceps: 'biceps',
+  triceps: 'triceps',
+  legs: 'legs',
+  glutes: 'glutes',
+  core: 'core',
+  cardio: 'cardio',
+  full_body: 'full_body'
+} as const
+
+export type MuscleGroup = (typeof MuscleGroup)[keyof typeof MuscleGroup]
+
+
+export const ExerciseType = {
+  barbell: 'barbell',
+  dumbbell: 'dumbbell',
+  machine: 'machine',
+  cable: 'cable',
+  bodyweight: 'bodyweight',
+  cardio: 'cardio'
+} as const
+
+export type ExerciseType = (typeof ExerciseType)[keyof typeof ExerciseType]

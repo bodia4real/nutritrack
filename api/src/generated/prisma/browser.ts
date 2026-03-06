@@ -67,3 +67,23 @@ export type CustomMealItem = Prisma.CustomMealItemModel
  * 
  */
 export type CoachSession = Prisma.CoachSessionModel
+/**
+ * Model Exercise
+ * 
+ */
+export type Exercise = Prisma.ExerciseModel
+/**
+ * Model Workout
+ * 
+ */
+export type Workout = Prisma.WorkoutModel
+/**
+ * Model WorkoutSet
+ * 
+ */
+export type WorkoutSet = Prisma.WorkoutSetModel
+/**
+ * Model WorkoutTemplate
+ * 
+ */
+export type WorkoutTemplate = Prisma.WorkoutTemplateModel

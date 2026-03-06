@@ -60,7 +60,11 @@ export const ModelName = {
   FavoriteFood: 'FavoriteFood',
   CustomMeal: 'CustomMeal',
   CustomMealItem: 'CustomMealItem',
-  CoachSession: 'CoachSession'
+  CoachSession: 'CoachSession',
+  Exercise: 'Exercise',
+  Workout: 'Workout',
+  WorkoutSet: 'WorkoutSet',
+  WorkoutTemplate: 'WorkoutTemplate'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -136,8 +140,13 @@ export const FoodScalarFieldEnum = {
   protein_per_100g: 'protein_per_100g',
   carbs_per_100g: 'carbs_per_100g',
   fat_per_100g: 'fat_per_100g',
+  fiber_per_100g: 'fiber_per_100g',
+  sugar_per_100g: 'sugar_per_100g',
+  serving_size: 'serving_size',
+  serving_unit: 'serving_unit',
   serving_sizes: 'serving_sizes',
   is_verified: 'is_verified',
+  created_by_user_id: 'created_by_user_id',
   created_at: 'created_at'
 } as const
 
@@ -217,6 +226,63 @@ export const CoachSessionScalarFieldEnum = {
 } as const
 
 export type CoachSessionScalarFieldEnum = (typeof CoachSessionScalarFieldEnum)[keyof typeof CoachSessionScalarFieldEnum]
+
+
+export const ExerciseScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  muscle_group: 'muscle_group',
+  secondary_muscles: 'secondary_muscles',
+  exercise_type: 'exercise_type',
+  is_custom: 'is_custom',
+  created_by_user_id: 'created_by_user_id',
+  created_at: 'created_at'
+} as const
+
+export type ExerciseScalarFieldEnum = (typeof ExerciseScalarFieldEnum)[keyof typeof ExerciseScalarFieldEnum]
+
+
+export const WorkoutScalarFieldEnum = {
+  id: 'id',
+  user_id: 'user_id',
+  name: 'name',
+  started_at: 'started_at',
+  finished_at: 'finished_at',
+  duration_seconds: 'duration_seconds',
+  calories_burned: 'calories_burned',
+  notes: 'notes',
+  created_at: 'created_at'
+} as const
+
+export type WorkoutScalarFieldEnum = (typeof WorkoutScalarFieldEnum)[keyof typeof WorkoutScalarFieldEnum]
+
+
+export const WorkoutSetScalarFieldEnum = {
+  id: 'id',
+  workout_id: 'workout_id',
+  exercise_id: 'exercise_id',
+  set_number: 'set_number',
+  reps: 'reps',
+  weight_kg: 'weight_kg',
+  duration_seconds: 'duration_seconds',
+  distance_km: 'distance_km',
+  is_warmup: 'is_warmup',
+  is_personal_record: 'is_personal_record',
+  created_at: 'created_at'
+} as const
+
+export type WorkoutSetScalarFieldEnum = (typeof WorkoutSetScalarFieldEnum)[keyof typeof WorkoutSetScalarFieldEnum]
+
+
+export const WorkoutTemplateScalarFieldEnum = {
+  id: 'id',
+  user_id: 'user_id',
+  name: 'name',
+  exercises: 'exercises',
+  created_at: 'created_at'
+} as const
+
+export type WorkoutTemplateScalarFieldEnum = (typeof WorkoutTemplateScalarFieldEnum)[keyof typeof WorkoutTemplateScalarFieldEnum]
 
 
 export const SortOrder = {

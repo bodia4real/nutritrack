@@ -31,6 +31,9 @@ export type FoodAvgAggregateOutputType = {
   protein_per_100g: runtime.Decimal | null
   carbs_per_100g: runtime.Decimal | null
   fat_per_100g: runtime.Decimal | null
+  fiber_per_100g: runtime.Decimal | null
+  sugar_per_100g: runtime.Decimal | null
+  serving_size: runtime.Decimal | null
 }
 
 export type FoodSumAggregateOutputType = {
@@ -38,6 +41,9 @@ export type FoodSumAggregateOutputType = {
   protein_per_100g: runtime.Decimal | null
   carbs_per_100g: runtime.Decimal | null
   fat_per_100g: runtime.Decimal | null
+  fiber_per_100g: runtime.Decimal | null
+  sugar_per_100g: runtime.Decimal | null
+  serving_size: runtime.Decimal | null
 }
 
 export type FoodMinAggregateOutputType = {
@@ -50,7 +56,12 @@ export type FoodMinAggregateOutputType = {
   protein_per_100g: runtime.Decimal | null
   carbs_per_100g: runtime.Decimal | null
   fat_per_100g: runtime.Decimal | null
+  fiber_per_100g: runtime.Decimal | null
+  sugar_per_100g: runtime.Decimal | null
+  serving_size: runtime.Decimal | null
+  serving_unit: string | null
   is_verified: boolean | null
+  created_by_user_id: string | null
   created_at: Date | null
 }
 
@@ -64,7 +75,12 @@ export type FoodMaxAggregateOutputType = {
   protein_per_100g: runtime.Decimal | null
   carbs_per_100g: runtime.Decimal | null
   fat_per_100g: runtime.Decimal | null
+  fiber_per_100g: runtime.Decimal | null
+  sugar_per_100g: runtime.Decimal | null
+  serving_size: runtime.Decimal | null
+  serving_unit: string | null
   is_verified: boolean | null
+  created_by_user_id: string | null
   created_at: Date | null
 }
 
@@ -78,8 +94,13 @@ export type FoodCountAggregateOutputType = {
   protein_per_100g: number
   carbs_per_100g: number
   fat_per_100g: number
+  fiber_per_100g: number
+  sugar_per_100g: number
+  serving_size: number
+  serving_unit: number
   serving_sizes: number
   is_verified: number
+  created_by_user_id: number
   created_at: number
   _all: number
 }
@@ -90,6 +111,9 @@ export type FoodAvgAggregateInputType = {
   protein_per_100g?: true
   carbs_per_100g?: true
   fat_per_100g?: true
+  fiber_per_100g?: true
+  sugar_per_100g?: true
+  serving_size?: true
 }
 
 export type FoodSumAggregateInputType = {
@@ -97,6 +121,9 @@ export type FoodSumAggregateInputType = {
   protein_per_100g?: true
   carbs_per_100g?: true
   fat_per_100g?: true
+  fiber_per_100g?: true
+  sugar_per_100g?: true
+  serving_size?: true
 }
 
 export type FoodMinAggregateInputType = {
@@ -109,7 +136,12 @@ export type FoodMinAggregateInputType = {
   protein_per_100g?: true
   carbs_per_100g?: true
   fat_per_100g?: true
+  fiber_per_100g?: true
+  sugar_per_100g?: true
+  serving_size?: true
+  serving_unit?: true
   is_verified?: true
+  created_by_user_id?: true
   created_at?: true
 }
 
@@ -123,7 +155,12 @@ export type FoodMaxAggregateInputType = {
   protein_per_100g?: true
   carbs_per_100g?: true
   fat_per_100g?: true
+  fiber_per_100g?: true
+  sugar_per_100g?: true
+  serving_size?: true
+  serving_unit?: true
   is_verified?: true
+  created_by_user_id?: true
   created_at?: true
 }
 
@@ -137,8 +174,13 @@ export type FoodCountAggregateInputType = {
   protein_per_100g?: true
   carbs_per_100g?: true
   fat_per_100g?: true
+  fiber_per_100g?: true
+  sugar_per_100g?: true
+  serving_size?: true
+  serving_unit?: true
   serving_sizes?: true
   is_verified?: true
+  created_by_user_id?: true
   created_at?: true
   _all?: true
 }
@@ -239,8 +281,13 @@ export type FoodGroupByOutputType = {
   protein_per_100g: runtime.Decimal
   carbs_per_100g: runtime.Decimal
   fat_per_100g: runtime.Decimal
+  fiber_per_100g: runtime.Decimal | null
+  sugar_per_100g: runtime.Decimal | null
+  serving_size: runtime.Decimal
+  serving_unit: string
   serving_sizes: runtime.JsonValue
   is_verified: boolean
+  created_by_user_id: string | null
   created_at: Date
   _count: FoodCountAggregateOutputType | null
   _avg: FoodAvgAggregateOutputType | null
@@ -277,12 +324,18 @@ export type FoodWhereInput = {
   protein_per_100g?: Prisma.DecimalFilter<"Food"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   carbs_per_100g?: Prisma.DecimalFilter<"Food"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   fat_per_100g?: Prisma.DecimalFilter<"Food"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  fiber_per_100g?: Prisma.DecimalNullableFilter<"Food"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  sugar_per_100g?: Prisma.DecimalNullableFilter<"Food"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  serving_size?: Prisma.DecimalFilter<"Food"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  serving_unit?: Prisma.StringFilter<"Food"> | string
   serving_sizes?: Prisma.JsonFilter<"Food">
   is_verified?: Prisma.BoolFilter<"Food"> | boolean
+  created_by_user_id?: Prisma.StringNullableFilter<"Food"> | string | null
   created_at?: Prisma.DateTimeFilter<"Food"> | Date | string
   meal_logs?: Prisma.MealLogListRelationFilter
   corrections?: Prisma.FoodCorrectionListRelationFilter
   favorite_foods?: Prisma.FavoriteFoodListRelationFilter
+  created_by?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   custom_meal_items?: Prisma.CustomMealItemListRelationFilter
 }
 
@@ -296,12 +349,18 @@ export type FoodOrderByWithRelationInput = {
   protein_per_100g?: Prisma.SortOrder
   carbs_per_100g?: Prisma.SortOrder
   fat_per_100g?: Prisma.SortOrder
+  fiber_per_100g?: Prisma.SortOrderInput | Prisma.SortOrder
+  sugar_per_100g?: Prisma.SortOrderInput | Prisma.SortOrder
+  serving_size?: Prisma.SortOrder
+  serving_unit?: Prisma.SortOrder
   serving_sizes?: Prisma.SortOrder
   is_verified?: Prisma.SortOrder
+  created_by_user_id?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrder
   meal_logs?: Prisma.MealLogOrderByRelationAggregateInput
   corrections?: Prisma.FoodCorrectionOrderByRelationAggregateInput
   favorite_foods?: Prisma.FavoriteFoodOrderByRelationAggregateInput
+  created_by?: Prisma.UserOrderByWithRelationInput
   custom_meal_items?: Prisma.CustomMealItemOrderByRelationAggregateInput
 }
 
@@ -318,12 +377,18 @@ export type FoodWhereUniqueInput = Prisma.AtLeast<{
   protein_per_100g?: Prisma.DecimalFilter<"Food"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   carbs_per_100g?: Prisma.DecimalFilter<"Food"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   fat_per_100g?: Prisma.DecimalFilter<"Food"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  fiber_per_100g?: Prisma.DecimalNullableFilter<"Food"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  sugar_per_100g?: Prisma.DecimalNullableFilter<"Food"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  serving_size?: Prisma.DecimalFilter<"Food"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  serving_unit?: Prisma.StringFilter<"Food"> | string
   serving_sizes?: Prisma.JsonFilter<"Food">
   is_verified?: Prisma.BoolFilter<"Food"> | boolean
+  created_by_user_id?: Prisma.StringNullableFilter<"Food"> | string | null
   created_at?: Prisma.DateTimeFilter<"Food"> | Date | string
   meal_logs?: Prisma.MealLogListRelationFilter
   corrections?: Prisma.FoodCorrectionListRelationFilter
   favorite_foods?: Prisma.FavoriteFoodListRelationFilter
+  created_by?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   custom_meal_items?: Prisma.CustomMealItemListRelationFilter
 }, "id">
 
@@ -337,8 +402,13 @@ export type FoodOrderByWithAggregationInput = {
   protein_per_100g?: Prisma.SortOrder
   carbs_per_100g?: Prisma.SortOrder
   fat_per_100g?: Prisma.SortOrder
+  fiber_per_100g?: Prisma.SortOrderInput | Prisma.SortOrder
+  sugar_per_100g?: Prisma.SortOrderInput | Prisma.SortOrder
+  serving_size?: Prisma.SortOrder
+  serving_unit?: Prisma.SortOrder
   serving_sizes?: Prisma.SortOrder
   is_verified?: Prisma.SortOrder
+  created_by_user_id?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrder
   _count?: Prisma.FoodCountOrderByAggregateInput
   _avg?: Prisma.FoodAvgOrderByAggregateInput
@@ -360,8 +430,13 @@ export type FoodScalarWhereWithAggregatesInput = {
   protein_per_100g?: Prisma.DecimalWithAggregatesFilter<"Food"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   carbs_per_100g?: Prisma.DecimalWithAggregatesFilter<"Food"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   fat_per_100g?: Prisma.DecimalWithAggregatesFilter<"Food"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  fiber_per_100g?: Prisma.DecimalNullableWithAggregatesFilter<"Food"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  sugar_per_100g?: Prisma.DecimalNullableWithAggregatesFilter<"Food"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  serving_size?: Prisma.DecimalWithAggregatesFilter<"Food"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  serving_unit?: Prisma.StringWithAggregatesFilter<"Food"> | string
   serving_sizes?: Prisma.JsonWithAggregatesFilter<"Food">
   is_verified?: Prisma.BoolWithAggregatesFilter<"Food"> | boolean
+  created_by_user_id?: Prisma.StringNullableWithAggregatesFilter<"Food"> | string | null
   created_at?: Prisma.DateTimeWithAggregatesFilter<"Food"> | Date | string
 }
 
@@ -375,12 +450,17 @@ export type FoodCreateInput = {
   protein_per_100g: runtime.Decimal | runtime.DecimalJsLike | number | string
   carbs_per_100g: runtime.Decimal | runtime.DecimalJsLike | number | string
   fat_per_100g: runtime.Decimal | runtime.DecimalJsLike | number | string
+  fiber_per_100g?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  sugar_per_100g?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  serving_size?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  serving_unit?: string
   serving_sizes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   is_verified?: boolean
   created_at?: Date | string
   meal_logs?: Prisma.MealLogCreateNestedManyWithoutFoodInput
   corrections?: Prisma.FoodCorrectionCreateNestedManyWithoutFoodInput
   favorite_foods?: Prisma.FavoriteFoodCreateNestedManyWithoutFoodInput
+  created_by?: Prisma.UserCreateNestedOneWithoutCreated_foodsInput
   custom_meal_items?: Prisma.CustomMealItemCreateNestedManyWithoutFoodInput
 }
 
@@ -394,8 +474,13 @@ export type FoodUncheckedCreateInput = {
   protein_per_100g: runtime.Decimal | runtime.DecimalJsLike | number | string
   carbs_per_100g: runtime.Decimal | runtime.DecimalJsLike | number | string
   fat_per_100g: runtime.Decimal | runtime.DecimalJsLike | number | string
+  fiber_per_100g?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  sugar_per_100g?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  serving_size?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  serving_unit?: string
   serving_sizes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   is_verified?: boolean
+  created_by_user_id?: string | null
   created_at?: Date | string
   meal_logs?: Prisma.MealLogUncheckedCreateNestedManyWithoutFoodInput
   corrections?: Prisma.FoodCorrectionUncheckedCreateNestedManyWithoutFoodInput
@@ -413,12 +498,17 @@ export type FoodUpdateInput = {
   protein_per_100g?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   carbs_per_100g?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   fat_per_100g?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  fiber_per_100g?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  sugar_per_100g?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  serving_size?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  serving_unit?: Prisma.StringFieldUpdateOperationsInput | string
   serving_sizes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   meal_logs?: Prisma.MealLogUpdateManyWithoutFoodNestedInput
   corrections?: Prisma.FoodCorrectionUpdateManyWithoutFoodNestedInput
   favorite_foods?: Prisma.FavoriteFoodUpdateManyWithoutFoodNestedInput
+  created_by?: Prisma.UserUpdateOneWithoutCreated_foodsNestedInput
   custom_meal_items?: Prisma.CustomMealItemUpdateManyWithoutFoodNestedInput
 }
 
@@ -432,8 +522,13 @@ export type FoodUncheckedUpdateInput = {
   protein_per_100g?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   carbs_per_100g?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   fat_per_100g?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  fiber_per_100g?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  sugar_per_100g?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  serving_size?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  serving_unit?: Prisma.StringFieldUpdateOperationsInput | string
   serving_sizes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  created_by_user_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   meal_logs?: Prisma.MealLogUncheckedUpdateManyWithoutFoodNestedInput
   corrections?: Prisma.FoodCorrectionUncheckedUpdateManyWithoutFoodNestedInput
@@ -451,8 +546,13 @@ export type FoodCreateManyInput = {
   protein_per_100g: runtime.Decimal | runtime.DecimalJsLike | number | string
   carbs_per_100g: runtime.Decimal | runtime.DecimalJsLike | number | string
   fat_per_100g: runtime.Decimal | runtime.DecimalJsLike | number | string
+  fiber_per_100g?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  sugar_per_100g?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  serving_size?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  serving_unit?: string
   serving_sizes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   is_verified?: boolean
+  created_by_user_id?: string | null
   created_at?: Date | string
 }
 
@@ -466,6 +566,10 @@ export type FoodUpdateManyMutationInput = {
   protein_per_100g?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   carbs_per_100g?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   fat_per_100g?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  fiber_per_100g?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  sugar_per_100g?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  serving_size?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  serving_unit?: Prisma.StringFieldUpdateOperationsInput | string
   serving_sizes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -481,9 +585,24 @@ export type FoodUncheckedUpdateManyInput = {
   protein_per_100g?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   carbs_per_100g?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   fat_per_100g?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  fiber_per_100g?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  sugar_per_100g?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  serving_size?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  serving_unit?: Prisma.StringFieldUpdateOperationsInput | string
   serving_sizes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  created_by_user_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type FoodListRelationFilter = {
+  every?: Prisma.FoodWhereInput
+  some?: Prisma.FoodWhereInput
+  none?: Prisma.FoodWhereInput
+}
+
+export type FoodOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
 export type FoodCountOrderByAggregateInput = {
@@ -496,8 +615,13 @@ export type FoodCountOrderByAggregateInput = {
   protein_per_100g?: Prisma.SortOrder
   carbs_per_100g?: Prisma.SortOrder
   fat_per_100g?: Prisma.SortOrder
+  fiber_per_100g?: Prisma.SortOrder
+  sugar_per_100g?: Prisma.SortOrder
+  serving_size?: Prisma.SortOrder
+  serving_unit?: Prisma.SortOrder
   serving_sizes?: Prisma.SortOrder
   is_verified?: Prisma.SortOrder
+  created_by_user_id?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
 }
 
@@ -506,6 +630,9 @@ export type FoodAvgOrderByAggregateInput = {
   protein_per_100g?: Prisma.SortOrder
   carbs_per_100g?: Prisma.SortOrder
   fat_per_100g?: Prisma.SortOrder
+  fiber_per_100g?: Prisma.SortOrder
+  sugar_per_100g?: Prisma.SortOrder
+  serving_size?: Prisma.SortOrder
 }
 
 export type FoodMaxOrderByAggregateInput = {
@@ -518,7 +645,12 @@ export type FoodMaxOrderByAggregateInput = {
   protein_per_100g?: Prisma.SortOrder
   carbs_per_100g?: Prisma.SortOrder
   fat_per_100g?: Prisma.SortOrder
+  fiber_per_100g?: Prisma.SortOrder
+  sugar_per_100g?: Prisma.SortOrder
+  serving_size?: Prisma.SortOrder
+  serving_unit?: Prisma.SortOrder
   is_verified?: Prisma.SortOrder
+  created_by_user_id?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
 }
 
@@ -532,7 +664,12 @@ export type FoodMinOrderByAggregateInput = {
   protein_per_100g?: Prisma.SortOrder
   carbs_per_100g?: Prisma.SortOrder
   fat_per_100g?: Prisma.SortOrder
+  fiber_per_100g?: Prisma.SortOrder
+  sugar_per_100g?: Prisma.SortOrder
+  serving_size?: Prisma.SortOrder
+  serving_unit?: Prisma.SortOrder
   is_verified?: Prisma.SortOrder
+  created_by_user_id?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
 }
 
@@ -541,6 +678,9 @@ export type FoodSumOrderByAggregateInput = {
   protein_per_100g?: Prisma.SortOrder
   carbs_per_100g?: Prisma.SortOrder
   fat_per_100g?: Prisma.SortOrder
+  fiber_per_100g?: Prisma.SortOrder
+  sugar_per_100g?: Prisma.SortOrder
+  serving_size?: Prisma.SortOrder
 }
 
 export type FoodScalarRelationFilter = {
@@ -548,8 +688,58 @@ export type FoodScalarRelationFilter = {
   isNot?: Prisma.FoodWhereInput
 }
 
+export type FoodCreateNestedManyWithoutCreated_byInput = {
+  create?: Prisma.XOR<Prisma.FoodCreateWithoutCreated_byInput, Prisma.FoodUncheckedCreateWithoutCreated_byInput> | Prisma.FoodCreateWithoutCreated_byInput[] | Prisma.FoodUncheckedCreateWithoutCreated_byInput[]
+  connectOrCreate?: Prisma.FoodCreateOrConnectWithoutCreated_byInput | Prisma.FoodCreateOrConnectWithoutCreated_byInput[]
+  createMany?: Prisma.FoodCreateManyCreated_byInputEnvelope
+  connect?: Prisma.FoodWhereUniqueInput | Prisma.FoodWhereUniqueInput[]
+}
+
+export type FoodUncheckedCreateNestedManyWithoutCreated_byInput = {
+  create?: Prisma.XOR<Prisma.FoodCreateWithoutCreated_byInput, Prisma.FoodUncheckedCreateWithoutCreated_byInput> | Prisma.FoodCreateWithoutCreated_byInput[] | Prisma.FoodUncheckedCreateWithoutCreated_byInput[]
+  connectOrCreate?: Prisma.FoodCreateOrConnectWithoutCreated_byInput | Prisma.FoodCreateOrConnectWithoutCreated_byInput[]
+  createMany?: Prisma.FoodCreateManyCreated_byInputEnvelope
+  connect?: Prisma.FoodWhereUniqueInput | Prisma.FoodWhereUniqueInput[]
+}
+
+export type FoodUpdateManyWithoutCreated_byNestedInput = {
+  create?: Prisma.XOR<Prisma.FoodCreateWithoutCreated_byInput, Prisma.FoodUncheckedCreateWithoutCreated_byInput> | Prisma.FoodCreateWithoutCreated_byInput[] | Prisma.FoodUncheckedCreateWithoutCreated_byInput[]
+  connectOrCreate?: Prisma.FoodCreateOrConnectWithoutCreated_byInput | Prisma.FoodCreateOrConnectWithoutCreated_byInput[]
+  upsert?: Prisma.FoodUpsertWithWhereUniqueWithoutCreated_byInput | Prisma.FoodUpsertWithWhereUniqueWithoutCreated_byInput[]
+  createMany?: Prisma.FoodCreateManyCreated_byInputEnvelope
+  set?: Prisma.FoodWhereUniqueInput | Prisma.FoodWhereUniqueInput[]
+  disconnect?: Prisma.FoodWhereUniqueInput | Prisma.FoodWhereUniqueInput[]
+  delete?: Prisma.FoodWhereUniqueInput | Prisma.FoodWhereUniqueInput[]
+  connect?: Prisma.FoodWhereUniqueInput | Prisma.FoodWhereUniqueInput[]
+  update?: Prisma.FoodUpdateWithWhereUniqueWithoutCreated_byInput | Prisma.FoodUpdateWithWhereUniqueWithoutCreated_byInput[]
+  updateMany?: Prisma.FoodUpdateManyWithWhereWithoutCreated_byInput | Prisma.FoodUpdateManyWithWhereWithoutCreated_byInput[]
+  deleteMany?: Prisma.FoodScalarWhereInput | Prisma.FoodScalarWhereInput[]
+}
+
+export type FoodUncheckedUpdateManyWithoutCreated_byNestedInput = {
+  create?: Prisma.XOR<Prisma.FoodCreateWithoutCreated_byInput, Prisma.FoodUncheckedCreateWithoutCreated_byInput> | Prisma.FoodCreateWithoutCreated_byInput[] | Prisma.FoodUncheckedCreateWithoutCreated_byInput[]
+  connectOrCreate?: Prisma.FoodCreateOrConnectWithoutCreated_byInput | Prisma.FoodCreateOrConnectWithoutCreated_byInput[]
+  upsert?: Prisma.FoodUpsertWithWhereUniqueWithoutCreated_byInput | Prisma.FoodUpsertWithWhereUniqueWithoutCreated_byInput[]
+  createMany?: Prisma.FoodCreateManyCreated_byInputEnvelope
+  set?: Prisma.FoodWhereUniqueInput | Prisma.FoodWhereUniqueInput[]
+  disconnect?: Prisma.FoodWhereUniqueInput | Prisma.FoodWhereUniqueInput[]
+  delete?: Prisma.FoodWhereUniqueInput | Prisma.FoodWhereUniqueInput[]
+  connect?: Prisma.FoodWhereUniqueInput | Prisma.FoodWhereUniqueInput[]
+  update?: Prisma.FoodUpdateWithWhereUniqueWithoutCreated_byInput | Prisma.FoodUpdateWithWhereUniqueWithoutCreated_byInput[]
+  updateMany?: Prisma.FoodUpdateManyWithWhereWithoutCreated_byInput | Prisma.FoodUpdateManyWithWhereWithoutCreated_byInput[]
+  deleteMany?: Prisma.FoodScalarWhereInput | Prisma.FoodScalarWhereInput[]
+}
+
 export type EnumFoodSourceFieldUpdateOperationsInput = {
   set?: $Enums.FoodSource
+}
+
+export type NullableDecimalFieldUpdateOperationsInput = {
+  set?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  increment?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  decrement?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  multiply?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  divide?: runtime.Decimal | runtime.DecimalJsLike | number | string
 }
 
 export type FoodCreateNestedOneWithoutMeal_logsInput = {
@@ -608,6 +798,101 @@ export type FoodUpdateOneRequiredWithoutCustom_meal_itemsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.FoodUpdateToOneWithWhereWithoutCustom_meal_itemsInput, Prisma.FoodUpdateWithoutCustom_meal_itemsInput>, Prisma.FoodUncheckedUpdateWithoutCustom_meal_itemsInput>
 }
 
+export type FoodCreateWithoutCreated_byInput = {
+  id?: string
+  name: string
+  brand?: string | null
+  barcode?: string | null
+  source: $Enums.FoodSource
+  calories_per_100g: runtime.Decimal | runtime.DecimalJsLike | number | string
+  protein_per_100g: runtime.Decimal | runtime.DecimalJsLike | number | string
+  carbs_per_100g: runtime.Decimal | runtime.DecimalJsLike | number | string
+  fat_per_100g: runtime.Decimal | runtime.DecimalJsLike | number | string
+  fiber_per_100g?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  sugar_per_100g?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  serving_size?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  serving_unit?: string
+  serving_sizes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  is_verified?: boolean
+  created_at?: Date | string
+  meal_logs?: Prisma.MealLogCreateNestedManyWithoutFoodInput
+  corrections?: Prisma.FoodCorrectionCreateNestedManyWithoutFoodInput
+  favorite_foods?: Prisma.FavoriteFoodCreateNestedManyWithoutFoodInput
+  custom_meal_items?: Prisma.CustomMealItemCreateNestedManyWithoutFoodInput
+}
+
+export type FoodUncheckedCreateWithoutCreated_byInput = {
+  id?: string
+  name: string
+  brand?: string | null
+  barcode?: string | null
+  source: $Enums.FoodSource
+  calories_per_100g: runtime.Decimal | runtime.DecimalJsLike | number | string
+  protein_per_100g: runtime.Decimal | runtime.DecimalJsLike | number | string
+  carbs_per_100g: runtime.Decimal | runtime.DecimalJsLike | number | string
+  fat_per_100g: runtime.Decimal | runtime.DecimalJsLike | number | string
+  fiber_per_100g?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  sugar_per_100g?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  serving_size?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  serving_unit?: string
+  serving_sizes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  is_verified?: boolean
+  created_at?: Date | string
+  meal_logs?: Prisma.MealLogUncheckedCreateNestedManyWithoutFoodInput
+  corrections?: Prisma.FoodCorrectionUncheckedCreateNestedManyWithoutFoodInput
+  favorite_foods?: Prisma.FavoriteFoodUncheckedCreateNestedManyWithoutFoodInput
+  custom_meal_items?: Prisma.CustomMealItemUncheckedCreateNestedManyWithoutFoodInput
+}
+
+export type FoodCreateOrConnectWithoutCreated_byInput = {
+  where: Prisma.FoodWhereUniqueInput
+  create: Prisma.XOR<Prisma.FoodCreateWithoutCreated_byInput, Prisma.FoodUncheckedCreateWithoutCreated_byInput>
+}
+
+export type FoodCreateManyCreated_byInputEnvelope = {
+  data: Prisma.FoodCreateManyCreated_byInput | Prisma.FoodCreateManyCreated_byInput[]
+  skipDuplicates?: boolean
+}
+
+export type FoodUpsertWithWhereUniqueWithoutCreated_byInput = {
+  where: Prisma.FoodWhereUniqueInput
+  update: Prisma.XOR<Prisma.FoodUpdateWithoutCreated_byInput, Prisma.FoodUncheckedUpdateWithoutCreated_byInput>
+  create: Prisma.XOR<Prisma.FoodCreateWithoutCreated_byInput, Prisma.FoodUncheckedCreateWithoutCreated_byInput>
+}
+
+export type FoodUpdateWithWhereUniqueWithoutCreated_byInput = {
+  where: Prisma.FoodWhereUniqueInput
+  data: Prisma.XOR<Prisma.FoodUpdateWithoutCreated_byInput, Prisma.FoodUncheckedUpdateWithoutCreated_byInput>
+}
+
+export type FoodUpdateManyWithWhereWithoutCreated_byInput = {
+  where: Prisma.FoodScalarWhereInput
+  data: Prisma.XOR<Prisma.FoodUpdateManyMutationInput, Prisma.FoodUncheckedUpdateManyWithoutCreated_byInput>
+}
+
+export type FoodScalarWhereInput = {
+  AND?: Prisma.FoodScalarWhereInput | Prisma.FoodScalarWhereInput[]
+  OR?: Prisma.FoodScalarWhereInput[]
+  NOT?: Prisma.FoodScalarWhereInput | Prisma.FoodScalarWhereInput[]
+  id?: Prisma.StringFilter<"Food"> | string
+  name?: Prisma.StringFilter<"Food"> | string
+  brand?: Prisma.StringNullableFilter<"Food"> | string | null
+  barcode?: Prisma.StringNullableFilter<"Food"> | string | null
+  source?: Prisma.EnumFoodSourceFilter<"Food"> | $Enums.FoodSource
+  calories_per_100g?: Prisma.DecimalFilter<"Food"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  protein_per_100g?: Prisma.DecimalFilter<"Food"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  carbs_per_100g?: Prisma.DecimalFilter<"Food"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  fat_per_100g?: Prisma.DecimalFilter<"Food"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  fiber_per_100g?: Prisma.DecimalNullableFilter<"Food"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  sugar_per_100g?: Prisma.DecimalNullableFilter<"Food"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  serving_size?: Prisma.DecimalFilter<"Food"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  serving_unit?: Prisma.StringFilter<"Food"> | string
+  serving_sizes?: Prisma.JsonFilter<"Food">
+  is_verified?: Prisma.BoolFilter<"Food"> | boolean
+  created_by_user_id?: Prisma.StringNullableFilter<"Food"> | string | null
+  created_at?: Prisma.DateTimeFilter<"Food"> | Date | string
+}
+
 export type FoodCreateWithoutMeal_logsInput = {
   id?: string
   name: string
@@ -618,11 +903,16 @@ export type FoodCreateWithoutMeal_logsInput = {
   protein_per_100g: runtime.Decimal | runtime.DecimalJsLike | number | string
   carbs_per_100g: runtime.Decimal | runtime.DecimalJsLike | number | string
   fat_per_100g: runtime.Decimal | runtime.DecimalJsLike | number | string
+  fiber_per_100g?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  sugar_per_100g?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  serving_size?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  serving_unit?: string
   serving_sizes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   is_verified?: boolean
   created_at?: Date | string
   corrections?: Prisma.FoodCorrectionCreateNestedManyWithoutFoodInput
   favorite_foods?: Prisma.FavoriteFoodCreateNestedManyWithoutFoodInput
+  created_by?: Prisma.UserCreateNestedOneWithoutCreated_foodsInput
   custom_meal_items?: Prisma.CustomMealItemCreateNestedManyWithoutFoodInput
 }
 
@@ -636,8 +926,13 @@ export type FoodUncheckedCreateWithoutMeal_logsInput = {
   protein_per_100g: runtime.Decimal | runtime.DecimalJsLike | number | string
   carbs_per_100g: runtime.Decimal | runtime.DecimalJsLike | number | string
   fat_per_100g: runtime.Decimal | runtime.DecimalJsLike | number | string
+  fiber_per_100g?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  sugar_per_100g?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  serving_size?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  serving_unit?: string
   serving_sizes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   is_verified?: boolean
+  created_by_user_id?: string | null
   created_at?: Date | string
   corrections?: Prisma.FoodCorrectionUncheckedCreateNestedManyWithoutFoodInput
   favorite_foods?: Prisma.FavoriteFoodUncheckedCreateNestedManyWithoutFoodInput
@@ -670,11 +965,16 @@ export type FoodUpdateWithoutMeal_logsInput = {
   protein_per_100g?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   carbs_per_100g?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   fat_per_100g?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  fiber_per_100g?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  sugar_per_100g?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  serving_size?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  serving_unit?: Prisma.StringFieldUpdateOperationsInput | string
   serving_sizes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   corrections?: Prisma.FoodCorrectionUpdateManyWithoutFoodNestedInput
   favorite_foods?: Prisma.FavoriteFoodUpdateManyWithoutFoodNestedInput
+  created_by?: Prisma.UserUpdateOneWithoutCreated_foodsNestedInput
   custom_meal_items?: Prisma.CustomMealItemUpdateManyWithoutFoodNestedInput
 }
 
@@ -688,8 +988,13 @@ export type FoodUncheckedUpdateWithoutMeal_logsInput = {
   protein_per_100g?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   carbs_per_100g?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   fat_per_100g?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  fiber_per_100g?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  sugar_per_100g?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  serving_size?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  serving_unit?: Prisma.StringFieldUpdateOperationsInput | string
   serving_sizes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  created_by_user_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   corrections?: Prisma.FoodCorrectionUncheckedUpdateManyWithoutFoodNestedInput
   favorite_foods?: Prisma.FavoriteFoodUncheckedUpdateManyWithoutFoodNestedInput
@@ -706,11 +1011,16 @@ export type FoodCreateWithoutCorrectionsInput = {
   protein_per_100g: runtime.Decimal | runtime.DecimalJsLike | number | string
   carbs_per_100g: runtime.Decimal | runtime.DecimalJsLike | number | string
   fat_per_100g: runtime.Decimal | runtime.DecimalJsLike | number | string
+  fiber_per_100g?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  sugar_per_100g?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  serving_size?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  serving_unit?: string
   serving_sizes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   is_verified?: boolean
   created_at?: Date | string
   meal_logs?: Prisma.MealLogCreateNestedManyWithoutFoodInput
   favorite_foods?: Prisma.FavoriteFoodCreateNestedManyWithoutFoodInput
+  created_by?: Prisma.UserCreateNestedOneWithoutCreated_foodsInput
   custom_meal_items?: Prisma.CustomMealItemCreateNestedManyWithoutFoodInput
 }
 
@@ -724,8 +1034,13 @@ export type FoodUncheckedCreateWithoutCorrectionsInput = {
   protein_per_100g: runtime.Decimal | runtime.DecimalJsLike | number | string
   carbs_per_100g: runtime.Decimal | runtime.DecimalJsLike | number | string
   fat_per_100g: runtime.Decimal | runtime.DecimalJsLike | number | string
+  fiber_per_100g?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  sugar_per_100g?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  serving_size?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  serving_unit?: string
   serving_sizes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   is_verified?: boolean
+  created_by_user_id?: string | null
   created_at?: Date | string
   meal_logs?: Prisma.MealLogUncheckedCreateNestedManyWithoutFoodInput
   favorite_foods?: Prisma.FavoriteFoodUncheckedCreateNestedManyWithoutFoodInput
@@ -758,11 +1073,16 @@ export type FoodUpdateWithoutCorrectionsInput = {
   protein_per_100g?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   carbs_per_100g?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   fat_per_100g?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  fiber_per_100g?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  sugar_per_100g?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  serving_size?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  serving_unit?: Prisma.StringFieldUpdateOperationsInput | string
   serving_sizes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   meal_logs?: Prisma.MealLogUpdateManyWithoutFoodNestedInput
   favorite_foods?: Prisma.FavoriteFoodUpdateManyWithoutFoodNestedInput
+  created_by?: Prisma.UserUpdateOneWithoutCreated_foodsNestedInput
   custom_meal_items?: Prisma.CustomMealItemUpdateManyWithoutFoodNestedInput
 }
 
@@ -776,8 +1096,13 @@ export type FoodUncheckedUpdateWithoutCorrectionsInput = {
   protein_per_100g?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   carbs_per_100g?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   fat_per_100g?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  fiber_per_100g?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  sugar_per_100g?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  serving_size?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  serving_unit?: Prisma.StringFieldUpdateOperationsInput | string
   serving_sizes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  created_by_user_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   meal_logs?: Prisma.MealLogUncheckedUpdateManyWithoutFoodNestedInput
   favorite_foods?: Prisma.FavoriteFoodUncheckedUpdateManyWithoutFoodNestedInput
@@ -794,11 +1119,16 @@ export type FoodCreateWithoutFavorite_foodsInput = {
   protein_per_100g: runtime.Decimal | runtime.DecimalJsLike | number | string
   carbs_per_100g: runtime.Decimal | runtime.DecimalJsLike | number | string
   fat_per_100g: runtime.Decimal | runtime.DecimalJsLike | number | string
+  fiber_per_100g?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  sugar_per_100g?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  serving_size?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  serving_unit?: string
   serving_sizes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   is_verified?: boolean
   created_at?: Date | string
   meal_logs?: Prisma.MealLogCreateNestedManyWithoutFoodInput
   corrections?: Prisma.FoodCorrectionCreateNestedManyWithoutFoodInput
+  created_by?: Prisma.UserCreateNestedOneWithoutCreated_foodsInput
   custom_meal_items?: Prisma.CustomMealItemCreateNestedManyWithoutFoodInput
 }
 
@@ -812,8 +1142,13 @@ export type FoodUncheckedCreateWithoutFavorite_foodsInput = {
   protein_per_100g: runtime.Decimal | runtime.DecimalJsLike | number | string
   carbs_per_100g: runtime.Decimal | runtime.DecimalJsLike | number | string
   fat_per_100g: runtime.Decimal | runtime.DecimalJsLike | number | string
+  fiber_per_100g?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  sugar_per_100g?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  serving_size?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  serving_unit?: string
   serving_sizes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   is_verified?: boolean
+  created_by_user_id?: string | null
   created_at?: Date | string
   meal_logs?: Prisma.MealLogUncheckedCreateNestedManyWithoutFoodInput
   corrections?: Prisma.FoodCorrectionUncheckedCreateNestedManyWithoutFoodInput
@@ -846,11 +1181,16 @@ export type FoodUpdateWithoutFavorite_foodsInput = {
   protein_per_100g?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   carbs_per_100g?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   fat_per_100g?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  fiber_per_100g?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  sugar_per_100g?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  serving_size?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  serving_unit?: Prisma.StringFieldUpdateOperationsInput | string
   serving_sizes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   meal_logs?: Prisma.MealLogUpdateManyWithoutFoodNestedInput
   corrections?: Prisma.FoodCorrectionUpdateManyWithoutFoodNestedInput
+  created_by?: Prisma.UserUpdateOneWithoutCreated_foodsNestedInput
   custom_meal_items?: Prisma.CustomMealItemUpdateManyWithoutFoodNestedInput
 }
 
@@ -864,8 +1204,13 @@ export type FoodUncheckedUpdateWithoutFavorite_foodsInput = {
   protein_per_100g?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   carbs_per_100g?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   fat_per_100g?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  fiber_per_100g?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  sugar_per_100g?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  serving_size?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  serving_unit?: Prisma.StringFieldUpdateOperationsInput | string
   serving_sizes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  created_by_user_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   meal_logs?: Prisma.MealLogUncheckedUpdateManyWithoutFoodNestedInput
   corrections?: Prisma.FoodCorrectionUncheckedUpdateManyWithoutFoodNestedInput
@@ -882,12 +1227,17 @@ export type FoodCreateWithoutCustom_meal_itemsInput = {
   protein_per_100g: runtime.Decimal | runtime.DecimalJsLike | number | string
   carbs_per_100g: runtime.Decimal | runtime.DecimalJsLike | number | string
   fat_per_100g: runtime.Decimal | runtime.DecimalJsLike | number | string
+  fiber_per_100g?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  sugar_per_100g?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  serving_size?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  serving_unit?: string
   serving_sizes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   is_verified?: boolean
   created_at?: Date | string
   meal_logs?: Prisma.MealLogCreateNestedManyWithoutFoodInput
   corrections?: Prisma.FoodCorrectionCreateNestedManyWithoutFoodInput
   favorite_foods?: Prisma.FavoriteFoodCreateNestedManyWithoutFoodInput
+  created_by?: Prisma.UserCreateNestedOneWithoutCreated_foodsInput
 }
 
 export type FoodUncheckedCreateWithoutCustom_meal_itemsInput = {
@@ -900,8 +1250,13 @@ export type FoodUncheckedCreateWithoutCustom_meal_itemsInput = {
   protein_per_100g: runtime.Decimal | runtime.DecimalJsLike | number | string
   carbs_per_100g: runtime.Decimal | runtime.DecimalJsLike | number | string
   fat_per_100g: runtime.Decimal | runtime.DecimalJsLike | number | string
+  fiber_per_100g?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  sugar_per_100g?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  serving_size?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  serving_unit?: string
   serving_sizes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   is_verified?: boolean
+  created_by_user_id?: string | null
   created_at?: Date | string
   meal_logs?: Prisma.MealLogUncheckedCreateNestedManyWithoutFoodInput
   corrections?: Prisma.FoodCorrectionUncheckedCreateNestedManyWithoutFoodInput
@@ -934,12 +1289,17 @@ export type FoodUpdateWithoutCustom_meal_itemsInput = {
   protein_per_100g?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   carbs_per_100g?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   fat_per_100g?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  fiber_per_100g?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  sugar_per_100g?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  serving_size?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  serving_unit?: Prisma.StringFieldUpdateOperationsInput | string
   serving_sizes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   meal_logs?: Prisma.MealLogUpdateManyWithoutFoodNestedInput
   corrections?: Prisma.FoodCorrectionUpdateManyWithoutFoodNestedInput
   favorite_foods?: Prisma.FavoriteFoodUpdateManyWithoutFoodNestedInput
+  created_by?: Prisma.UserUpdateOneWithoutCreated_foodsNestedInput
 }
 
 export type FoodUncheckedUpdateWithoutCustom_meal_itemsInput = {
@@ -952,12 +1312,101 @@ export type FoodUncheckedUpdateWithoutCustom_meal_itemsInput = {
   protein_per_100g?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   carbs_per_100g?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   fat_per_100g?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  fiber_per_100g?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  sugar_per_100g?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  serving_size?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  serving_unit?: Prisma.StringFieldUpdateOperationsInput | string
+  serving_sizes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  created_by_user_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  meal_logs?: Prisma.MealLogUncheckedUpdateManyWithoutFoodNestedInput
+  corrections?: Prisma.FoodCorrectionUncheckedUpdateManyWithoutFoodNestedInput
+  favorite_foods?: Prisma.FavoriteFoodUncheckedUpdateManyWithoutFoodNestedInput
+}
+
+export type FoodCreateManyCreated_byInput = {
+  id?: string
+  name: string
+  brand?: string | null
+  barcode?: string | null
+  source: $Enums.FoodSource
+  calories_per_100g: runtime.Decimal | runtime.DecimalJsLike | number | string
+  protein_per_100g: runtime.Decimal | runtime.DecimalJsLike | number | string
+  carbs_per_100g: runtime.Decimal | runtime.DecimalJsLike | number | string
+  fat_per_100g: runtime.Decimal | runtime.DecimalJsLike | number | string
+  fiber_per_100g?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  sugar_per_100g?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  serving_size?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  serving_unit?: string
+  serving_sizes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  is_verified?: boolean
+  created_at?: Date | string
+}
+
+export type FoodUpdateWithoutCreated_byInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  brand?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  barcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.EnumFoodSourceFieldUpdateOperationsInput | $Enums.FoodSource
+  calories_per_100g?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  protein_per_100g?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  carbs_per_100g?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  fat_per_100g?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  fiber_per_100g?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  sugar_per_100g?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  serving_size?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  serving_unit?: Prisma.StringFieldUpdateOperationsInput | string
+  serving_sizes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  meal_logs?: Prisma.MealLogUpdateManyWithoutFoodNestedInput
+  corrections?: Prisma.FoodCorrectionUpdateManyWithoutFoodNestedInput
+  favorite_foods?: Prisma.FavoriteFoodUpdateManyWithoutFoodNestedInput
+  custom_meal_items?: Prisma.CustomMealItemUpdateManyWithoutFoodNestedInput
+}
+
+export type FoodUncheckedUpdateWithoutCreated_byInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  brand?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  barcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.EnumFoodSourceFieldUpdateOperationsInput | $Enums.FoodSource
+  calories_per_100g?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  protein_per_100g?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  carbs_per_100g?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  fat_per_100g?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  fiber_per_100g?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  sugar_per_100g?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  serving_size?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  serving_unit?: Prisma.StringFieldUpdateOperationsInput | string
   serving_sizes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   meal_logs?: Prisma.MealLogUncheckedUpdateManyWithoutFoodNestedInput
   corrections?: Prisma.FoodCorrectionUncheckedUpdateManyWithoutFoodNestedInput
   favorite_foods?: Prisma.FavoriteFoodUncheckedUpdateManyWithoutFoodNestedInput
+  custom_meal_items?: Prisma.CustomMealItemUncheckedUpdateManyWithoutFoodNestedInput
+}
+
+export type FoodUncheckedUpdateManyWithoutCreated_byInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  brand?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  barcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.EnumFoodSourceFieldUpdateOperationsInput | $Enums.FoodSource
+  calories_per_100g?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  protein_per_100g?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  carbs_per_100g?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  fat_per_100g?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  fiber_per_100g?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  sugar_per_100g?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  serving_size?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  serving_unit?: Prisma.StringFieldUpdateOperationsInput | string
+  serving_sizes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
@@ -1028,12 +1477,18 @@ export type FoodSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   protein_per_100g?: boolean
   carbs_per_100g?: boolean
   fat_per_100g?: boolean
+  fiber_per_100g?: boolean
+  sugar_per_100g?: boolean
+  serving_size?: boolean
+  serving_unit?: boolean
   serving_sizes?: boolean
   is_verified?: boolean
+  created_by_user_id?: boolean
   created_at?: boolean
   meal_logs?: boolean | Prisma.Food$meal_logsArgs<ExtArgs>
   corrections?: boolean | Prisma.Food$correctionsArgs<ExtArgs>
   favorite_foods?: boolean | Prisma.Food$favorite_foodsArgs<ExtArgs>
+  created_by?: boolean | Prisma.Food$created_byArgs<ExtArgs>
   custom_meal_items?: boolean | Prisma.Food$custom_meal_itemsArgs<ExtArgs>
   _count?: boolean | Prisma.FoodCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["food"]>
@@ -1048,9 +1503,15 @@ export type FoodSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   protein_per_100g?: boolean
   carbs_per_100g?: boolean
   fat_per_100g?: boolean
+  fiber_per_100g?: boolean
+  sugar_per_100g?: boolean
+  serving_size?: boolean
+  serving_unit?: boolean
   serving_sizes?: boolean
   is_verified?: boolean
+  created_by_user_id?: boolean
   created_at?: boolean
+  created_by?: boolean | Prisma.Food$created_byArgs<ExtArgs>
 }, ExtArgs["result"]["food"]>
 
 export type FoodSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1063,9 +1524,15 @@ export type FoodSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   protein_per_100g?: boolean
   carbs_per_100g?: boolean
   fat_per_100g?: boolean
+  fiber_per_100g?: boolean
+  sugar_per_100g?: boolean
+  serving_size?: boolean
+  serving_unit?: boolean
   serving_sizes?: boolean
   is_verified?: boolean
+  created_by_user_id?: boolean
   created_at?: boolean
+  created_by?: boolean | Prisma.Food$created_byArgs<ExtArgs>
 }, ExtArgs["result"]["food"]>
 
 export type FoodSelectScalar = {
@@ -1078,21 +1545,31 @@ export type FoodSelectScalar = {
   protein_per_100g?: boolean
   carbs_per_100g?: boolean
   fat_per_100g?: boolean
+  fiber_per_100g?: boolean
+  sugar_per_100g?: boolean
+  serving_size?: boolean
+  serving_unit?: boolean
   serving_sizes?: boolean
   is_verified?: boolean
+  created_by_user_id?: boolean
   created_at?: boolean
 }
 
-export type FoodOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "brand" | "barcode" | "source" | "calories_per_100g" | "protein_per_100g" | "carbs_per_100g" | "fat_per_100g" | "serving_sizes" | "is_verified" | "created_at", ExtArgs["result"]["food"]>
+export type FoodOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "brand" | "barcode" | "source" | "calories_per_100g" | "protein_per_100g" | "carbs_per_100g" | "fat_per_100g" | "fiber_per_100g" | "sugar_per_100g" | "serving_size" | "serving_unit" | "serving_sizes" | "is_verified" | "created_by_user_id" | "created_at", ExtArgs["result"]["food"]>
 export type FoodInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   meal_logs?: boolean | Prisma.Food$meal_logsArgs<ExtArgs>
   corrections?: boolean | Prisma.Food$correctionsArgs<ExtArgs>
   favorite_foods?: boolean | Prisma.Food$favorite_foodsArgs<ExtArgs>
+  created_by?: boolean | Prisma.Food$created_byArgs<ExtArgs>
   custom_meal_items?: boolean | Prisma.Food$custom_meal_itemsArgs<ExtArgs>
   _count?: boolean | Prisma.FoodCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type FoodIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
-export type FoodIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type FoodIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  created_by?: boolean | Prisma.Food$created_byArgs<ExtArgs>
+}
+export type FoodIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  created_by?: boolean | Prisma.Food$created_byArgs<ExtArgs>
+}
 
 export type $FoodPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Food"
@@ -1100,6 +1577,7 @@ export type $FoodPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     meal_logs: Prisma.$MealLogPayload<ExtArgs>[]
     corrections: Prisma.$FoodCorrectionPayload<ExtArgs>[]
     favorite_foods: Prisma.$FavoriteFoodPayload<ExtArgs>[]
+    created_by: Prisma.$UserPayload<ExtArgs> | null
     custom_meal_items: Prisma.$CustomMealItemPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -1112,8 +1590,13 @@ export type $FoodPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     protein_per_100g: runtime.Decimal
     carbs_per_100g: runtime.Decimal
     fat_per_100g: runtime.Decimal
+    fiber_per_100g: runtime.Decimal | null
+    sugar_per_100g: runtime.Decimal | null
+    serving_size: runtime.Decimal
+    serving_unit: string
     serving_sizes: runtime.JsonValue
     is_verified: boolean
+    created_by_user_id: string | null
     created_at: Date
   }, ExtArgs["result"]["food"]>
   composites: {}
@@ -1512,6 +1995,7 @@ export interface Prisma__FoodClient<T, Null = never, ExtArgs extends runtime.Typ
   meal_logs<T extends Prisma.Food$meal_logsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Food$meal_logsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MealLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   corrections<T extends Prisma.Food$correctionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Food$correctionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FoodCorrectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   favorite_foods<T extends Prisma.Food$favorite_foodsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Food$favorite_foodsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FavoriteFoodPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  created_by<T extends Prisma.Food$created_byArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Food$created_byArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   custom_meal_items<T extends Prisma.Food$custom_meal_itemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Food$custom_meal_itemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CustomMealItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1551,8 +2035,13 @@ export interface FoodFieldRefs {
   readonly protein_per_100g: Prisma.FieldRef<"Food", 'Decimal'>
   readonly carbs_per_100g: Prisma.FieldRef<"Food", 'Decimal'>
   readonly fat_per_100g: Prisma.FieldRef<"Food", 'Decimal'>
+  readonly fiber_per_100g: Prisma.FieldRef<"Food", 'Decimal'>
+  readonly sugar_per_100g: Prisma.FieldRef<"Food", 'Decimal'>
+  readonly serving_size: Prisma.FieldRef<"Food", 'Decimal'>
+  readonly serving_unit: Prisma.FieldRef<"Food", 'String'>
   readonly serving_sizes: Prisma.FieldRef<"Food", 'Json'>
   readonly is_verified: Prisma.FieldRef<"Food", 'Boolean'>
+  readonly created_by_user_id: Prisma.FieldRef<"Food", 'String'>
   readonly created_at: Prisma.FieldRef<"Food", 'DateTime'>
 }
     
@@ -1803,6 +2292,10 @@ export type FoodCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions
    */
   data: Prisma.FoodCreateManyInput | Prisma.FoodCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FoodIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1873,6 +2366,10 @@ export type FoodUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions
    * Limit how many Foods to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FoodIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -2011,6 +2508,25 @@ export type Food$favorite_foodsArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.FavoriteFoodScalarFieldEnum | Prisma.FavoriteFoodScalarFieldEnum[]
+}
+
+/**
+ * Food.created_by
+ */
+export type Food$created_byArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
 }
 
 /**

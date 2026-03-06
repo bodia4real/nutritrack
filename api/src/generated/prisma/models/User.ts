@@ -253,6 +253,10 @@ export type UserWhereInput = {
   custom_meals?: Prisma.CustomMealListRelationFilter
   coach_sessions?: Prisma.CoachSessionListRelationFilter
   corrections?: Prisma.FoodCorrectionListRelationFilter
+  created_foods?: Prisma.FoodListRelationFilter
+  workouts?: Prisma.WorkoutListRelationFilter
+  workout_templates?: Prisma.WorkoutTemplateListRelationFilter
+  exercises?: Prisma.ExerciseListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -276,6 +280,10 @@ export type UserOrderByWithRelationInput = {
   custom_meals?: Prisma.CustomMealOrderByRelationAggregateInput
   coach_sessions?: Prisma.CoachSessionOrderByRelationAggregateInput
   corrections?: Prisma.FoodCorrectionOrderByRelationAggregateInput
+  created_foods?: Prisma.FoodOrderByRelationAggregateInput
+  workouts?: Prisma.WorkoutOrderByRelationAggregateInput
+  workout_templates?: Prisma.WorkoutTemplateOrderByRelationAggregateInput
+  exercises?: Prisma.ExerciseOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -302,6 +310,10 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   custom_meals?: Prisma.CustomMealListRelationFilter
   coach_sessions?: Prisma.CoachSessionListRelationFilter
   corrections?: Prisma.FoodCorrectionListRelationFilter
+  created_foods?: Prisma.FoodListRelationFilter
+  workouts?: Prisma.WorkoutListRelationFilter
+  workout_templates?: Prisma.WorkoutTemplateListRelationFilter
+  exercises?: Prisma.ExerciseListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -363,6 +375,10 @@ export type UserCreateInput = {
   custom_meals?: Prisma.CustomMealCreateNestedManyWithoutUserInput
   coach_sessions?: Prisma.CoachSessionCreateNestedManyWithoutUserInput
   corrections?: Prisma.FoodCorrectionCreateNestedManyWithoutUserInput
+  created_foods?: Prisma.FoodCreateNestedManyWithoutCreated_byInput
+  workouts?: Prisma.WorkoutCreateNestedManyWithoutUserInput
+  workout_templates?: Prisma.WorkoutTemplateCreateNestedManyWithoutUserInput
+  exercises?: Prisma.ExerciseCreateNestedManyWithoutCreated_byInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -386,6 +402,10 @@ export type UserUncheckedCreateInput = {
   custom_meals?: Prisma.CustomMealUncheckedCreateNestedManyWithoutUserInput
   coach_sessions?: Prisma.CoachSessionUncheckedCreateNestedManyWithoutUserInput
   corrections?: Prisma.FoodCorrectionUncheckedCreateNestedManyWithoutUserInput
+  created_foods?: Prisma.FoodUncheckedCreateNestedManyWithoutCreated_byInput
+  workouts?: Prisma.WorkoutUncheckedCreateNestedManyWithoutUserInput
+  workout_templates?: Prisma.WorkoutTemplateUncheckedCreateNestedManyWithoutUserInput
+  exercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutCreated_byInput
 }
 
 export type UserUpdateInput = {
@@ -409,6 +429,10 @@ export type UserUpdateInput = {
   custom_meals?: Prisma.CustomMealUpdateManyWithoutUserNestedInput
   coach_sessions?: Prisma.CoachSessionUpdateManyWithoutUserNestedInput
   corrections?: Prisma.FoodCorrectionUpdateManyWithoutUserNestedInput
+  created_foods?: Prisma.FoodUpdateManyWithoutCreated_byNestedInput
+  workouts?: Prisma.WorkoutUpdateManyWithoutUserNestedInput
+  workout_templates?: Prisma.WorkoutTemplateUpdateManyWithoutUserNestedInput
+  exercises?: Prisma.ExerciseUpdateManyWithoutCreated_byNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -432,6 +456,10 @@ export type UserUncheckedUpdateInput = {
   custom_meals?: Prisma.CustomMealUncheckedUpdateManyWithoutUserNestedInput
   coach_sessions?: Prisma.CoachSessionUncheckedUpdateManyWithoutUserNestedInput
   corrections?: Prisma.FoodCorrectionUncheckedUpdateManyWithoutUserNestedInput
+  created_foods?: Prisma.FoodUncheckedUpdateManyWithoutCreated_byNestedInput
+  workouts?: Prisma.WorkoutUncheckedUpdateManyWithoutUserNestedInput
+  workout_templates?: Prisma.WorkoutTemplateUncheckedUpdateManyWithoutUserNestedInput
+  exercises?: Prisma.ExerciseUncheckedUpdateManyWithoutCreated_byNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -535,6 +563,11 @@ export type UserScalarRelationFilter = {
   isNot?: Prisma.UserWhereInput
 }
 
+export type UserNullableScalarRelationFilter = {
+  is?: Prisma.UserWhereInput | null
+  isNot?: Prisma.UserWhereInput | null
+}
+
 export type StringFieldUpdateOperationsInput = {
   set?: string
 }
@@ -589,6 +622,22 @@ export type UserUpdateOneRequiredWithoutTargetsNestedInput = {
   upsert?: Prisma.UserUpsertWithoutTargetsInput
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTargetsInput, Prisma.UserUpdateWithoutTargetsInput>, Prisma.UserUncheckedUpdateWithoutTargetsInput>
+}
+
+export type UserCreateNestedOneWithoutCreated_foodsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreated_foodsInput, Prisma.UserUncheckedCreateWithoutCreated_foodsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreated_foodsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutCreated_foodsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreated_foodsInput, Prisma.UserUncheckedCreateWithoutCreated_foodsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreated_foodsInput
+  upsert?: Prisma.UserUpsertWithoutCreated_foodsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCreated_foodsInput, Prisma.UserUpdateWithoutCreated_foodsInput>, Prisma.UserUncheckedUpdateWithoutCreated_foodsInput>
 }
 
 export type UserCreateNestedOneWithoutMeal_logsInput = {
@@ -661,6 +710,50 @@ export type UserUpdateOneRequiredWithoutCoach_sessionsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCoach_sessionsInput, Prisma.UserUpdateWithoutCoach_sessionsInput>, Prisma.UserUncheckedUpdateWithoutCoach_sessionsInput>
 }
 
+export type UserCreateNestedOneWithoutExercisesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutExercisesInput, Prisma.UserUncheckedCreateWithoutExercisesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutExercisesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutExercisesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutExercisesInput, Prisma.UserUncheckedCreateWithoutExercisesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutExercisesInput
+  upsert?: Prisma.UserUpsertWithoutExercisesInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutExercisesInput, Prisma.UserUpdateWithoutExercisesInput>, Prisma.UserUncheckedUpdateWithoutExercisesInput>
+}
+
+export type UserCreateNestedOneWithoutWorkoutsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutWorkoutsInput, Prisma.UserUncheckedCreateWithoutWorkoutsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutWorkoutsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutWorkoutsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutWorkoutsInput, Prisma.UserUncheckedCreateWithoutWorkoutsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutWorkoutsInput
+  upsert?: Prisma.UserUpsertWithoutWorkoutsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutWorkoutsInput, Prisma.UserUpdateWithoutWorkoutsInput>, Prisma.UserUncheckedUpdateWithoutWorkoutsInput>
+}
+
+export type UserCreateNestedOneWithoutWorkout_templatesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutWorkout_templatesInput, Prisma.UserUncheckedCreateWithoutWorkout_templatesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutWorkout_templatesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutWorkout_templatesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutWorkout_templatesInput, Prisma.UserUncheckedCreateWithoutWorkout_templatesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutWorkout_templatesInput
+  upsert?: Prisma.UserUpsertWithoutWorkout_templatesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutWorkout_templatesInput, Prisma.UserUpdateWithoutWorkout_templatesInput>, Prisma.UserUncheckedUpdateWithoutWorkout_templatesInput>
+}
+
 export type UserCreateWithoutProfileInput = {
   id?: string
   email?: string | null
@@ -681,6 +774,10 @@ export type UserCreateWithoutProfileInput = {
   custom_meals?: Prisma.CustomMealCreateNestedManyWithoutUserInput
   coach_sessions?: Prisma.CoachSessionCreateNestedManyWithoutUserInput
   corrections?: Prisma.FoodCorrectionCreateNestedManyWithoutUserInput
+  created_foods?: Prisma.FoodCreateNestedManyWithoutCreated_byInput
+  workouts?: Prisma.WorkoutCreateNestedManyWithoutUserInput
+  workout_templates?: Prisma.WorkoutTemplateCreateNestedManyWithoutUserInput
+  exercises?: Prisma.ExerciseCreateNestedManyWithoutCreated_byInput
 }
 
 export type UserUncheckedCreateWithoutProfileInput = {
@@ -703,6 +800,10 @@ export type UserUncheckedCreateWithoutProfileInput = {
   custom_meals?: Prisma.CustomMealUncheckedCreateNestedManyWithoutUserInput
   coach_sessions?: Prisma.CoachSessionUncheckedCreateNestedManyWithoutUserInput
   corrections?: Prisma.FoodCorrectionUncheckedCreateNestedManyWithoutUserInput
+  created_foods?: Prisma.FoodUncheckedCreateNestedManyWithoutCreated_byInput
+  workouts?: Prisma.WorkoutUncheckedCreateNestedManyWithoutUserInput
+  workout_templates?: Prisma.WorkoutTemplateUncheckedCreateNestedManyWithoutUserInput
+  exercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutCreated_byInput
 }
 
 export type UserCreateOrConnectWithoutProfileInput = {
@@ -741,6 +842,10 @@ export type UserUpdateWithoutProfileInput = {
   custom_meals?: Prisma.CustomMealUpdateManyWithoutUserNestedInput
   coach_sessions?: Prisma.CoachSessionUpdateManyWithoutUserNestedInput
   corrections?: Prisma.FoodCorrectionUpdateManyWithoutUserNestedInput
+  created_foods?: Prisma.FoodUpdateManyWithoutCreated_byNestedInput
+  workouts?: Prisma.WorkoutUpdateManyWithoutUserNestedInput
+  workout_templates?: Prisma.WorkoutTemplateUpdateManyWithoutUserNestedInput
+  exercises?: Prisma.ExerciseUpdateManyWithoutCreated_byNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProfileInput = {
@@ -763,6 +868,10 @@ export type UserUncheckedUpdateWithoutProfileInput = {
   custom_meals?: Prisma.CustomMealUncheckedUpdateManyWithoutUserNestedInput
   coach_sessions?: Prisma.CoachSessionUncheckedUpdateManyWithoutUserNestedInput
   corrections?: Prisma.FoodCorrectionUncheckedUpdateManyWithoutUserNestedInput
+  created_foods?: Prisma.FoodUncheckedUpdateManyWithoutCreated_byNestedInput
+  workouts?: Prisma.WorkoutUncheckedUpdateManyWithoutUserNestedInput
+  workout_templates?: Prisma.WorkoutTemplateUncheckedUpdateManyWithoutUserNestedInput
+  exercises?: Prisma.ExerciseUncheckedUpdateManyWithoutCreated_byNestedInput
 }
 
 export type UserCreateWithoutTargetsInput = {
@@ -785,6 +894,10 @@ export type UserCreateWithoutTargetsInput = {
   custom_meals?: Prisma.CustomMealCreateNestedManyWithoutUserInput
   coach_sessions?: Prisma.CoachSessionCreateNestedManyWithoutUserInput
   corrections?: Prisma.FoodCorrectionCreateNestedManyWithoutUserInput
+  created_foods?: Prisma.FoodCreateNestedManyWithoutCreated_byInput
+  workouts?: Prisma.WorkoutCreateNestedManyWithoutUserInput
+  workout_templates?: Prisma.WorkoutTemplateCreateNestedManyWithoutUserInput
+  exercises?: Prisma.ExerciseCreateNestedManyWithoutCreated_byInput
 }
 
 export type UserUncheckedCreateWithoutTargetsInput = {
@@ -807,6 +920,10 @@ export type UserUncheckedCreateWithoutTargetsInput = {
   custom_meals?: Prisma.CustomMealUncheckedCreateNestedManyWithoutUserInput
   coach_sessions?: Prisma.CoachSessionUncheckedCreateNestedManyWithoutUserInput
   corrections?: Prisma.FoodCorrectionUncheckedCreateNestedManyWithoutUserInput
+  created_foods?: Prisma.FoodUncheckedCreateNestedManyWithoutCreated_byInput
+  workouts?: Prisma.WorkoutUncheckedCreateNestedManyWithoutUserInput
+  workout_templates?: Prisma.WorkoutTemplateUncheckedCreateNestedManyWithoutUserInput
+  exercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutCreated_byInput
 }
 
 export type UserCreateOrConnectWithoutTargetsInput = {
@@ -845,6 +962,10 @@ export type UserUpdateWithoutTargetsInput = {
   custom_meals?: Prisma.CustomMealUpdateManyWithoutUserNestedInput
   coach_sessions?: Prisma.CoachSessionUpdateManyWithoutUserNestedInput
   corrections?: Prisma.FoodCorrectionUpdateManyWithoutUserNestedInput
+  created_foods?: Prisma.FoodUpdateManyWithoutCreated_byNestedInput
+  workouts?: Prisma.WorkoutUpdateManyWithoutUserNestedInput
+  workout_templates?: Prisma.WorkoutTemplateUpdateManyWithoutUserNestedInput
+  exercises?: Prisma.ExerciseUpdateManyWithoutCreated_byNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTargetsInput = {
@@ -867,6 +988,130 @@ export type UserUncheckedUpdateWithoutTargetsInput = {
   custom_meals?: Prisma.CustomMealUncheckedUpdateManyWithoutUserNestedInput
   coach_sessions?: Prisma.CoachSessionUncheckedUpdateManyWithoutUserNestedInput
   corrections?: Prisma.FoodCorrectionUncheckedUpdateManyWithoutUserNestedInput
+  created_foods?: Prisma.FoodUncheckedUpdateManyWithoutCreated_byNestedInput
+  workouts?: Prisma.WorkoutUncheckedUpdateManyWithoutUserNestedInput
+  workout_templates?: Prisma.WorkoutTemplateUncheckedUpdateManyWithoutUserNestedInput
+  exercises?: Prisma.ExerciseUncheckedUpdateManyWithoutCreated_byNestedInput
+}
+
+export type UserCreateWithoutCreated_foodsInput = {
+  id?: string
+  email?: string | null
+  password_hash?: string | null
+  name?: string | null
+  auth_provider: $Enums.AuthProvider
+  provider_id?: string | null
+  subscription_status?: $Enums.SubscriptionStatus
+  onboarding_complete?: boolean
+  device_token?: string | null
+  last_meal_logged_at?: Date | string | null
+  debrief_sent_today?: boolean
+  created_at?: Date | string
+  updated_at?: Date | string
+  profile?: Prisma.UserProfileCreateNestedOneWithoutUserInput
+  targets?: Prisma.UserTargetsCreateNestedOneWithoutUserInput
+  meal_logs?: Prisma.MealLogCreateNestedManyWithoutUserInput
+  favorite_foods?: Prisma.FavoriteFoodCreateNestedManyWithoutUserInput
+  custom_meals?: Prisma.CustomMealCreateNestedManyWithoutUserInput
+  coach_sessions?: Prisma.CoachSessionCreateNestedManyWithoutUserInput
+  corrections?: Prisma.FoodCorrectionCreateNestedManyWithoutUserInput
+  workouts?: Prisma.WorkoutCreateNestedManyWithoutUserInput
+  workout_templates?: Prisma.WorkoutTemplateCreateNestedManyWithoutUserInput
+  exercises?: Prisma.ExerciseCreateNestedManyWithoutCreated_byInput
+}
+
+export type UserUncheckedCreateWithoutCreated_foodsInput = {
+  id?: string
+  email?: string | null
+  password_hash?: string | null
+  name?: string | null
+  auth_provider: $Enums.AuthProvider
+  provider_id?: string | null
+  subscription_status?: $Enums.SubscriptionStatus
+  onboarding_complete?: boolean
+  device_token?: string | null
+  last_meal_logged_at?: Date | string | null
+  debrief_sent_today?: boolean
+  created_at?: Date | string
+  updated_at?: Date | string
+  profile?: Prisma.UserProfileUncheckedCreateNestedOneWithoutUserInput
+  targets?: Prisma.UserTargetsUncheckedCreateNestedOneWithoutUserInput
+  meal_logs?: Prisma.MealLogUncheckedCreateNestedManyWithoutUserInput
+  favorite_foods?: Prisma.FavoriteFoodUncheckedCreateNestedManyWithoutUserInput
+  custom_meals?: Prisma.CustomMealUncheckedCreateNestedManyWithoutUserInput
+  coach_sessions?: Prisma.CoachSessionUncheckedCreateNestedManyWithoutUserInput
+  corrections?: Prisma.FoodCorrectionUncheckedCreateNestedManyWithoutUserInput
+  workouts?: Prisma.WorkoutUncheckedCreateNestedManyWithoutUserInput
+  workout_templates?: Prisma.WorkoutTemplateUncheckedCreateNestedManyWithoutUserInput
+  exercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutCreated_byInput
+}
+
+export type UserCreateOrConnectWithoutCreated_foodsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreated_foodsInput, Prisma.UserUncheckedCreateWithoutCreated_foodsInput>
+}
+
+export type UserUpsertWithoutCreated_foodsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCreated_foodsInput, Prisma.UserUncheckedUpdateWithoutCreated_foodsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreated_foodsInput, Prisma.UserUncheckedCreateWithoutCreated_foodsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCreated_foodsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCreated_foodsInput, Prisma.UserUncheckedUpdateWithoutCreated_foodsInput>
+}
+
+export type UserUpdateWithoutCreated_foodsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  auth_provider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
+  provider_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscription_status?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  onboarding_complete?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  device_token?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_meal_logged_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  debrief_sent_today?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.UserProfileUpdateOneWithoutUserNestedInput
+  targets?: Prisma.UserTargetsUpdateOneWithoutUserNestedInput
+  meal_logs?: Prisma.MealLogUpdateManyWithoutUserNestedInput
+  favorite_foods?: Prisma.FavoriteFoodUpdateManyWithoutUserNestedInput
+  custom_meals?: Prisma.CustomMealUpdateManyWithoutUserNestedInput
+  coach_sessions?: Prisma.CoachSessionUpdateManyWithoutUserNestedInput
+  corrections?: Prisma.FoodCorrectionUpdateManyWithoutUserNestedInput
+  workouts?: Prisma.WorkoutUpdateManyWithoutUserNestedInput
+  workout_templates?: Prisma.WorkoutTemplateUpdateManyWithoutUserNestedInput
+  exercises?: Prisma.ExerciseUpdateManyWithoutCreated_byNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCreated_foodsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  auth_provider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
+  provider_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscription_status?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  onboarding_complete?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  device_token?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_meal_logged_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  debrief_sent_today?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.UserProfileUncheckedUpdateOneWithoutUserNestedInput
+  targets?: Prisma.UserTargetsUncheckedUpdateOneWithoutUserNestedInput
+  meal_logs?: Prisma.MealLogUncheckedUpdateManyWithoutUserNestedInput
+  favorite_foods?: Prisma.FavoriteFoodUncheckedUpdateManyWithoutUserNestedInput
+  custom_meals?: Prisma.CustomMealUncheckedUpdateManyWithoutUserNestedInput
+  coach_sessions?: Prisma.CoachSessionUncheckedUpdateManyWithoutUserNestedInput
+  corrections?: Prisma.FoodCorrectionUncheckedUpdateManyWithoutUserNestedInput
+  workouts?: Prisma.WorkoutUncheckedUpdateManyWithoutUserNestedInput
+  workout_templates?: Prisma.WorkoutTemplateUncheckedUpdateManyWithoutUserNestedInput
+  exercises?: Prisma.ExerciseUncheckedUpdateManyWithoutCreated_byNestedInput
 }
 
 export type UserCreateWithoutMeal_logsInput = {
@@ -889,6 +1134,10 @@ export type UserCreateWithoutMeal_logsInput = {
   custom_meals?: Prisma.CustomMealCreateNestedManyWithoutUserInput
   coach_sessions?: Prisma.CoachSessionCreateNestedManyWithoutUserInput
   corrections?: Prisma.FoodCorrectionCreateNestedManyWithoutUserInput
+  created_foods?: Prisma.FoodCreateNestedManyWithoutCreated_byInput
+  workouts?: Prisma.WorkoutCreateNestedManyWithoutUserInput
+  workout_templates?: Prisma.WorkoutTemplateCreateNestedManyWithoutUserInput
+  exercises?: Prisma.ExerciseCreateNestedManyWithoutCreated_byInput
 }
 
 export type UserUncheckedCreateWithoutMeal_logsInput = {
@@ -911,6 +1160,10 @@ export type UserUncheckedCreateWithoutMeal_logsInput = {
   custom_meals?: Prisma.CustomMealUncheckedCreateNestedManyWithoutUserInput
   coach_sessions?: Prisma.CoachSessionUncheckedCreateNestedManyWithoutUserInput
   corrections?: Prisma.FoodCorrectionUncheckedCreateNestedManyWithoutUserInput
+  created_foods?: Prisma.FoodUncheckedCreateNestedManyWithoutCreated_byInput
+  workouts?: Prisma.WorkoutUncheckedCreateNestedManyWithoutUserInput
+  workout_templates?: Prisma.WorkoutTemplateUncheckedCreateNestedManyWithoutUserInput
+  exercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutCreated_byInput
 }
 
 export type UserCreateOrConnectWithoutMeal_logsInput = {
@@ -949,6 +1202,10 @@ export type UserUpdateWithoutMeal_logsInput = {
   custom_meals?: Prisma.CustomMealUpdateManyWithoutUserNestedInput
   coach_sessions?: Prisma.CoachSessionUpdateManyWithoutUserNestedInput
   corrections?: Prisma.FoodCorrectionUpdateManyWithoutUserNestedInput
+  created_foods?: Prisma.FoodUpdateManyWithoutCreated_byNestedInput
+  workouts?: Prisma.WorkoutUpdateManyWithoutUserNestedInput
+  workout_templates?: Prisma.WorkoutTemplateUpdateManyWithoutUserNestedInput
+  exercises?: Prisma.ExerciseUpdateManyWithoutCreated_byNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMeal_logsInput = {
@@ -971,6 +1228,10 @@ export type UserUncheckedUpdateWithoutMeal_logsInput = {
   custom_meals?: Prisma.CustomMealUncheckedUpdateManyWithoutUserNestedInput
   coach_sessions?: Prisma.CoachSessionUncheckedUpdateManyWithoutUserNestedInput
   corrections?: Prisma.FoodCorrectionUncheckedUpdateManyWithoutUserNestedInput
+  created_foods?: Prisma.FoodUncheckedUpdateManyWithoutCreated_byNestedInput
+  workouts?: Prisma.WorkoutUncheckedUpdateManyWithoutUserNestedInput
+  workout_templates?: Prisma.WorkoutTemplateUncheckedUpdateManyWithoutUserNestedInput
+  exercises?: Prisma.ExerciseUncheckedUpdateManyWithoutCreated_byNestedInput
 }
 
 export type UserCreateWithoutCorrectionsInput = {
@@ -993,6 +1254,10 @@ export type UserCreateWithoutCorrectionsInput = {
   favorite_foods?: Prisma.FavoriteFoodCreateNestedManyWithoutUserInput
   custom_meals?: Prisma.CustomMealCreateNestedManyWithoutUserInput
   coach_sessions?: Prisma.CoachSessionCreateNestedManyWithoutUserInput
+  created_foods?: Prisma.FoodCreateNestedManyWithoutCreated_byInput
+  workouts?: Prisma.WorkoutCreateNestedManyWithoutUserInput
+  workout_templates?: Prisma.WorkoutTemplateCreateNestedManyWithoutUserInput
+  exercises?: Prisma.ExerciseCreateNestedManyWithoutCreated_byInput
 }
 
 export type UserUncheckedCreateWithoutCorrectionsInput = {
@@ -1015,6 +1280,10 @@ export type UserUncheckedCreateWithoutCorrectionsInput = {
   favorite_foods?: Prisma.FavoriteFoodUncheckedCreateNestedManyWithoutUserInput
   custom_meals?: Prisma.CustomMealUncheckedCreateNestedManyWithoutUserInput
   coach_sessions?: Prisma.CoachSessionUncheckedCreateNestedManyWithoutUserInput
+  created_foods?: Prisma.FoodUncheckedCreateNestedManyWithoutCreated_byInput
+  workouts?: Prisma.WorkoutUncheckedCreateNestedManyWithoutUserInput
+  workout_templates?: Prisma.WorkoutTemplateUncheckedCreateNestedManyWithoutUserInput
+  exercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutCreated_byInput
 }
 
 export type UserCreateOrConnectWithoutCorrectionsInput = {
@@ -1053,6 +1322,10 @@ export type UserUpdateWithoutCorrectionsInput = {
   favorite_foods?: Prisma.FavoriteFoodUpdateManyWithoutUserNestedInput
   custom_meals?: Prisma.CustomMealUpdateManyWithoutUserNestedInput
   coach_sessions?: Prisma.CoachSessionUpdateManyWithoutUserNestedInput
+  created_foods?: Prisma.FoodUpdateManyWithoutCreated_byNestedInput
+  workouts?: Prisma.WorkoutUpdateManyWithoutUserNestedInput
+  workout_templates?: Prisma.WorkoutTemplateUpdateManyWithoutUserNestedInput
+  exercises?: Prisma.ExerciseUpdateManyWithoutCreated_byNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCorrectionsInput = {
@@ -1075,6 +1348,10 @@ export type UserUncheckedUpdateWithoutCorrectionsInput = {
   favorite_foods?: Prisma.FavoriteFoodUncheckedUpdateManyWithoutUserNestedInput
   custom_meals?: Prisma.CustomMealUncheckedUpdateManyWithoutUserNestedInput
   coach_sessions?: Prisma.CoachSessionUncheckedUpdateManyWithoutUserNestedInput
+  created_foods?: Prisma.FoodUncheckedUpdateManyWithoutCreated_byNestedInput
+  workouts?: Prisma.WorkoutUncheckedUpdateManyWithoutUserNestedInput
+  workout_templates?: Prisma.WorkoutTemplateUncheckedUpdateManyWithoutUserNestedInput
+  exercises?: Prisma.ExerciseUncheckedUpdateManyWithoutCreated_byNestedInput
 }
 
 export type UserCreateWithoutFavorite_foodsInput = {
@@ -1097,6 +1374,10 @@ export type UserCreateWithoutFavorite_foodsInput = {
   custom_meals?: Prisma.CustomMealCreateNestedManyWithoutUserInput
   coach_sessions?: Prisma.CoachSessionCreateNestedManyWithoutUserInput
   corrections?: Prisma.FoodCorrectionCreateNestedManyWithoutUserInput
+  created_foods?: Prisma.FoodCreateNestedManyWithoutCreated_byInput
+  workouts?: Prisma.WorkoutCreateNestedManyWithoutUserInput
+  workout_templates?: Prisma.WorkoutTemplateCreateNestedManyWithoutUserInput
+  exercises?: Prisma.ExerciseCreateNestedManyWithoutCreated_byInput
 }
 
 export type UserUncheckedCreateWithoutFavorite_foodsInput = {
@@ -1119,6 +1400,10 @@ export type UserUncheckedCreateWithoutFavorite_foodsInput = {
   custom_meals?: Prisma.CustomMealUncheckedCreateNestedManyWithoutUserInput
   coach_sessions?: Prisma.CoachSessionUncheckedCreateNestedManyWithoutUserInput
   corrections?: Prisma.FoodCorrectionUncheckedCreateNestedManyWithoutUserInput
+  created_foods?: Prisma.FoodUncheckedCreateNestedManyWithoutCreated_byInput
+  workouts?: Prisma.WorkoutUncheckedCreateNestedManyWithoutUserInput
+  workout_templates?: Prisma.WorkoutTemplateUncheckedCreateNestedManyWithoutUserInput
+  exercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutCreated_byInput
 }
 
 export type UserCreateOrConnectWithoutFavorite_foodsInput = {
@@ -1157,6 +1442,10 @@ export type UserUpdateWithoutFavorite_foodsInput = {
   custom_meals?: Prisma.CustomMealUpdateManyWithoutUserNestedInput
   coach_sessions?: Prisma.CoachSessionUpdateManyWithoutUserNestedInput
   corrections?: Prisma.FoodCorrectionUpdateManyWithoutUserNestedInput
+  created_foods?: Prisma.FoodUpdateManyWithoutCreated_byNestedInput
+  workouts?: Prisma.WorkoutUpdateManyWithoutUserNestedInput
+  workout_templates?: Prisma.WorkoutTemplateUpdateManyWithoutUserNestedInput
+  exercises?: Prisma.ExerciseUpdateManyWithoutCreated_byNestedInput
 }
 
 export type UserUncheckedUpdateWithoutFavorite_foodsInput = {
@@ -1179,6 +1468,10 @@ export type UserUncheckedUpdateWithoutFavorite_foodsInput = {
   custom_meals?: Prisma.CustomMealUncheckedUpdateManyWithoutUserNestedInput
   coach_sessions?: Prisma.CoachSessionUncheckedUpdateManyWithoutUserNestedInput
   corrections?: Prisma.FoodCorrectionUncheckedUpdateManyWithoutUserNestedInput
+  created_foods?: Prisma.FoodUncheckedUpdateManyWithoutCreated_byNestedInput
+  workouts?: Prisma.WorkoutUncheckedUpdateManyWithoutUserNestedInput
+  workout_templates?: Prisma.WorkoutTemplateUncheckedUpdateManyWithoutUserNestedInput
+  exercises?: Prisma.ExerciseUncheckedUpdateManyWithoutCreated_byNestedInput
 }
 
 export type UserCreateWithoutCustom_mealsInput = {
@@ -1201,6 +1494,10 @@ export type UserCreateWithoutCustom_mealsInput = {
   favorite_foods?: Prisma.FavoriteFoodCreateNestedManyWithoutUserInput
   coach_sessions?: Prisma.CoachSessionCreateNestedManyWithoutUserInput
   corrections?: Prisma.FoodCorrectionCreateNestedManyWithoutUserInput
+  created_foods?: Prisma.FoodCreateNestedManyWithoutCreated_byInput
+  workouts?: Prisma.WorkoutCreateNestedManyWithoutUserInput
+  workout_templates?: Prisma.WorkoutTemplateCreateNestedManyWithoutUserInput
+  exercises?: Prisma.ExerciseCreateNestedManyWithoutCreated_byInput
 }
 
 export type UserUncheckedCreateWithoutCustom_mealsInput = {
@@ -1223,6 +1520,10 @@ export type UserUncheckedCreateWithoutCustom_mealsInput = {
   favorite_foods?: Prisma.FavoriteFoodUncheckedCreateNestedManyWithoutUserInput
   coach_sessions?: Prisma.CoachSessionUncheckedCreateNestedManyWithoutUserInput
   corrections?: Prisma.FoodCorrectionUncheckedCreateNestedManyWithoutUserInput
+  created_foods?: Prisma.FoodUncheckedCreateNestedManyWithoutCreated_byInput
+  workouts?: Prisma.WorkoutUncheckedCreateNestedManyWithoutUserInput
+  workout_templates?: Prisma.WorkoutTemplateUncheckedCreateNestedManyWithoutUserInput
+  exercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutCreated_byInput
 }
 
 export type UserCreateOrConnectWithoutCustom_mealsInput = {
@@ -1261,6 +1562,10 @@ export type UserUpdateWithoutCustom_mealsInput = {
   favorite_foods?: Prisma.FavoriteFoodUpdateManyWithoutUserNestedInput
   coach_sessions?: Prisma.CoachSessionUpdateManyWithoutUserNestedInput
   corrections?: Prisma.FoodCorrectionUpdateManyWithoutUserNestedInput
+  created_foods?: Prisma.FoodUpdateManyWithoutCreated_byNestedInput
+  workouts?: Prisma.WorkoutUpdateManyWithoutUserNestedInput
+  workout_templates?: Prisma.WorkoutTemplateUpdateManyWithoutUserNestedInput
+  exercises?: Prisma.ExerciseUpdateManyWithoutCreated_byNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCustom_mealsInput = {
@@ -1283,6 +1588,10 @@ export type UserUncheckedUpdateWithoutCustom_mealsInput = {
   favorite_foods?: Prisma.FavoriteFoodUncheckedUpdateManyWithoutUserNestedInput
   coach_sessions?: Prisma.CoachSessionUncheckedUpdateManyWithoutUserNestedInput
   corrections?: Prisma.FoodCorrectionUncheckedUpdateManyWithoutUserNestedInput
+  created_foods?: Prisma.FoodUncheckedUpdateManyWithoutCreated_byNestedInput
+  workouts?: Prisma.WorkoutUncheckedUpdateManyWithoutUserNestedInput
+  workout_templates?: Prisma.WorkoutTemplateUncheckedUpdateManyWithoutUserNestedInput
+  exercises?: Prisma.ExerciseUncheckedUpdateManyWithoutCreated_byNestedInput
 }
 
 export type UserCreateWithoutCoach_sessionsInput = {
@@ -1305,6 +1614,10 @@ export type UserCreateWithoutCoach_sessionsInput = {
   favorite_foods?: Prisma.FavoriteFoodCreateNestedManyWithoutUserInput
   custom_meals?: Prisma.CustomMealCreateNestedManyWithoutUserInput
   corrections?: Prisma.FoodCorrectionCreateNestedManyWithoutUserInput
+  created_foods?: Prisma.FoodCreateNestedManyWithoutCreated_byInput
+  workouts?: Prisma.WorkoutCreateNestedManyWithoutUserInput
+  workout_templates?: Prisma.WorkoutTemplateCreateNestedManyWithoutUserInput
+  exercises?: Prisma.ExerciseCreateNestedManyWithoutCreated_byInput
 }
 
 export type UserUncheckedCreateWithoutCoach_sessionsInput = {
@@ -1327,6 +1640,10 @@ export type UserUncheckedCreateWithoutCoach_sessionsInput = {
   favorite_foods?: Prisma.FavoriteFoodUncheckedCreateNestedManyWithoutUserInput
   custom_meals?: Prisma.CustomMealUncheckedCreateNestedManyWithoutUserInput
   corrections?: Prisma.FoodCorrectionUncheckedCreateNestedManyWithoutUserInput
+  created_foods?: Prisma.FoodUncheckedCreateNestedManyWithoutCreated_byInput
+  workouts?: Prisma.WorkoutUncheckedCreateNestedManyWithoutUserInput
+  workout_templates?: Prisma.WorkoutTemplateUncheckedCreateNestedManyWithoutUserInput
+  exercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutCreated_byInput
 }
 
 export type UserCreateOrConnectWithoutCoach_sessionsInput = {
@@ -1365,6 +1682,10 @@ export type UserUpdateWithoutCoach_sessionsInput = {
   favorite_foods?: Prisma.FavoriteFoodUpdateManyWithoutUserNestedInput
   custom_meals?: Prisma.CustomMealUpdateManyWithoutUserNestedInput
   corrections?: Prisma.FoodCorrectionUpdateManyWithoutUserNestedInput
+  created_foods?: Prisma.FoodUpdateManyWithoutCreated_byNestedInput
+  workouts?: Prisma.WorkoutUpdateManyWithoutUserNestedInput
+  workout_templates?: Prisma.WorkoutTemplateUpdateManyWithoutUserNestedInput
+  exercises?: Prisma.ExerciseUpdateManyWithoutCreated_byNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCoach_sessionsInput = {
@@ -1387,6 +1708,370 @@ export type UserUncheckedUpdateWithoutCoach_sessionsInput = {
   favorite_foods?: Prisma.FavoriteFoodUncheckedUpdateManyWithoutUserNestedInput
   custom_meals?: Prisma.CustomMealUncheckedUpdateManyWithoutUserNestedInput
   corrections?: Prisma.FoodCorrectionUncheckedUpdateManyWithoutUserNestedInput
+  created_foods?: Prisma.FoodUncheckedUpdateManyWithoutCreated_byNestedInput
+  workouts?: Prisma.WorkoutUncheckedUpdateManyWithoutUserNestedInput
+  workout_templates?: Prisma.WorkoutTemplateUncheckedUpdateManyWithoutUserNestedInput
+  exercises?: Prisma.ExerciseUncheckedUpdateManyWithoutCreated_byNestedInput
+}
+
+export type UserCreateWithoutExercisesInput = {
+  id?: string
+  email?: string | null
+  password_hash?: string | null
+  name?: string | null
+  auth_provider: $Enums.AuthProvider
+  provider_id?: string | null
+  subscription_status?: $Enums.SubscriptionStatus
+  onboarding_complete?: boolean
+  device_token?: string | null
+  last_meal_logged_at?: Date | string | null
+  debrief_sent_today?: boolean
+  created_at?: Date | string
+  updated_at?: Date | string
+  profile?: Prisma.UserProfileCreateNestedOneWithoutUserInput
+  targets?: Prisma.UserTargetsCreateNestedOneWithoutUserInput
+  meal_logs?: Prisma.MealLogCreateNestedManyWithoutUserInput
+  favorite_foods?: Prisma.FavoriteFoodCreateNestedManyWithoutUserInput
+  custom_meals?: Prisma.CustomMealCreateNestedManyWithoutUserInput
+  coach_sessions?: Prisma.CoachSessionCreateNestedManyWithoutUserInput
+  corrections?: Prisma.FoodCorrectionCreateNestedManyWithoutUserInput
+  created_foods?: Prisma.FoodCreateNestedManyWithoutCreated_byInput
+  workouts?: Prisma.WorkoutCreateNestedManyWithoutUserInput
+  workout_templates?: Prisma.WorkoutTemplateCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutExercisesInput = {
+  id?: string
+  email?: string | null
+  password_hash?: string | null
+  name?: string | null
+  auth_provider: $Enums.AuthProvider
+  provider_id?: string | null
+  subscription_status?: $Enums.SubscriptionStatus
+  onboarding_complete?: boolean
+  device_token?: string | null
+  last_meal_logged_at?: Date | string | null
+  debrief_sent_today?: boolean
+  created_at?: Date | string
+  updated_at?: Date | string
+  profile?: Prisma.UserProfileUncheckedCreateNestedOneWithoutUserInput
+  targets?: Prisma.UserTargetsUncheckedCreateNestedOneWithoutUserInput
+  meal_logs?: Prisma.MealLogUncheckedCreateNestedManyWithoutUserInput
+  favorite_foods?: Prisma.FavoriteFoodUncheckedCreateNestedManyWithoutUserInput
+  custom_meals?: Prisma.CustomMealUncheckedCreateNestedManyWithoutUserInput
+  coach_sessions?: Prisma.CoachSessionUncheckedCreateNestedManyWithoutUserInput
+  corrections?: Prisma.FoodCorrectionUncheckedCreateNestedManyWithoutUserInput
+  created_foods?: Prisma.FoodUncheckedCreateNestedManyWithoutCreated_byInput
+  workouts?: Prisma.WorkoutUncheckedCreateNestedManyWithoutUserInput
+  workout_templates?: Prisma.WorkoutTemplateUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutExercisesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutExercisesInput, Prisma.UserUncheckedCreateWithoutExercisesInput>
+}
+
+export type UserUpsertWithoutExercisesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutExercisesInput, Prisma.UserUncheckedUpdateWithoutExercisesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutExercisesInput, Prisma.UserUncheckedCreateWithoutExercisesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutExercisesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutExercisesInput, Prisma.UserUncheckedUpdateWithoutExercisesInput>
+}
+
+export type UserUpdateWithoutExercisesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  auth_provider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
+  provider_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscription_status?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  onboarding_complete?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  device_token?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_meal_logged_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  debrief_sent_today?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.UserProfileUpdateOneWithoutUserNestedInput
+  targets?: Prisma.UserTargetsUpdateOneWithoutUserNestedInput
+  meal_logs?: Prisma.MealLogUpdateManyWithoutUserNestedInput
+  favorite_foods?: Prisma.FavoriteFoodUpdateManyWithoutUserNestedInput
+  custom_meals?: Prisma.CustomMealUpdateManyWithoutUserNestedInput
+  coach_sessions?: Prisma.CoachSessionUpdateManyWithoutUserNestedInput
+  corrections?: Prisma.FoodCorrectionUpdateManyWithoutUserNestedInput
+  created_foods?: Prisma.FoodUpdateManyWithoutCreated_byNestedInput
+  workouts?: Prisma.WorkoutUpdateManyWithoutUserNestedInput
+  workout_templates?: Prisma.WorkoutTemplateUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutExercisesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  auth_provider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
+  provider_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscription_status?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  onboarding_complete?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  device_token?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_meal_logged_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  debrief_sent_today?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.UserProfileUncheckedUpdateOneWithoutUserNestedInput
+  targets?: Prisma.UserTargetsUncheckedUpdateOneWithoutUserNestedInput
+  meal_logs?: Prisma.MealLogUncheckedUpdateManyWithoutUserNestedInput
+  favorite_foods?: Prisma.FavoriteFoodUncheckedUpdateManyWithoutUserNestedInput
+  custom_meals?: Prisma.CustomMealUncheckedUpdateManyWithoutUserNestedInput
+  coach_sessions?: Prisma.CoachSessionUncheckedUpdateManyWithoutUserNestedInput
+  corrections?: Prisma.FoodCorrectionUncheckedUpdateManyWithoutUserNestedInput
+  created_foods?: Prisma.FoodUncheckedUpdateManyWithoutCreated_byNestedInput
+  workouts?: Prisma.WorkoutUncheckedUpdateManyWithoutUserNestedInput
+  workout_templates?: Prisma.WorkoutTemplateUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutWorkoutsInput = {
+  id?: string
+  email?: string | null
+  password_hash?: string | null
+  name?: string | null
+  auth_provider: $Enums.AuthProvider
+  provider_id?: string | null
+  subscription_status?: $Enums.SubscriptionStatus
+  onboarding_complete?: boolean
+  device_token?: string | null
+  last_meal_logged_at?: Date | string | null
+  debrief_sent_today?: boolean
+  created_at?: Date | string
+  updated_at?: Date | string
+  profile?: Prisma.UserProfileCreateNestedOneWithoutUserInput
+  targets?: Prisma.UserTargetsCreateNestedOneWithoutUserInput
+  meal_logs?: Prisma.MealLogCreateNestedManyWithoutUserInput
+  favorite_foods?: Prisma.FavoriteFoodCreateNestedManyWithoutUserInput
+  custom_meals?: Prisma.CustomMealCreateNestedManyWithoutUserInput
+  coach_sessions?: Prisma.CoachSessionCreateNestedManyWithoutUserInput
+  corrections?: Prisma.FoodCorrectionCreateNestedManyWithoutUserInput
+  created_foods?: Prisma.FoodCreateNestedManyWithoutCreated_byInput
+  workout_templates?: Prisma.WorkoutTemplateCreateNestedManyWithoutUserInput
+  exercises?: Prisma.ExerciseCreateNestedManyWithoutCreated_byInput
+}
+
+export type UserUncheckedCreateWithoutWorkoutsInput = {
+  id?: string
+  email?: string | null
+  password_hash?: string | null
+  name?: string | null
+  auth_provider: $Enums.AuthProvider
+  provider_id?: string | null
+  subscription_status?: $Enums.SubscriptionStatus
+  onboarding_complete?: boolean
+  device_token?: string | null
+  last_meal_logged_at?: Date | string | null
+  debrief_sent_today?: boolean
+  created_at?: Date | string
+  updated_at?: Date | string
+  profile?: Prisma.UserProfileUncheckedCreateNestedOneWithoutUserInput
+  targets?: Prisma.UserTargetsUncheckedCreateNestedOneWithoutUserInput
+  meal_logs?: Prisma.MealLogUncheckedCreateNestedManyWithoutUserInput
+  favorite_foods?: Prisma.FavoriteFoodUncheckedCreateNestedManyWithoutUserInput
+  custom_meals?: Prisma.CustomMealUncheckedCreateNestedManyWithoutUserInput
+  coach_sessions?: Prisma.CoachSessionUncheckedCreateNestedManyWithoutUserInput
+  corrections?: Prisma.FoodCorrectionUncheckedCreateNestedManyWithoutUserInput
+  created_foods?: Prisma.FoodUncheckedCreateNestedManyWithoutCreated_byInput
+  workout_templates?: Prisma.WorkoutTemplateUncheckedCreateNestedManyWithoutUserInput
+  exercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutCreated_byInput
+}
+
+export type UserCreateOrConnectWithoutWorkoutsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutWorkoutsInput, Prisma.UserUncheckedCreateWithoutWorkoutsInput>
+}
+
+export type UserUpsertWithoutWorkoutsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutWorkoutsInput, Prisma.UserUncheckedUpdateWithoutWorkoutsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutWorkoutsInput, Prisma.UserUncheckedCreateWithoutWorkoutsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutWorkoutsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutWorkoutsInput, Prisma.UserUncheckedUpdateWithoutWorkoutsInput>
+}
+
+export type UserUpdateWithoutWorkoutsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  auth_provider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
+  provider_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscription_status?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  onboarding_complete?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  device_token?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_meal_logged_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  debrief_sent_today?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.UserProfileUpdateOneWithoutUserNestedInput
+  targets?: Prisma.UserTargetsUpdateOneWithoutUserNestedInput
+  meal_logs?: Prisma.MealLogUpdateManyWithoutUserNestedInput
+  favorite_foods?: Prisma.FavoriteFoodUpdateManyWithoutUserNestedInput
+  custom_meals?: Prisma.CustomMealUpdateManyWithoutUserNestedInput
+  coach_sessions?: Prisma.CoachSessionUpdateManyWithoutUserNestedInput
+  corrections?: Prisma.FoodCorrectionUpdateManyWithoutUserNestedInput
+  created_foods?: Prisma.FoodUpdateManyWithoutCreated_byNestedInput
+  workout_templates?: Prisma.WorkoutTemplateUpdateManyWithoutUserNestedInput
+  exercises?: Prisma.ExerciseUpdateManyWithoutCreated_byNestedInput
+}
+
+export type UserUncheckedUpdateWithoutWorkoutsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  auth_provider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
+  provider_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscription_status?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  onboarding_complete?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  device_token?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_meal_logged_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  debrief_sent_today?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.UserProfileUncheckedUpdateOneWithoutUserNestedInput
+  targets?: Prisma.UserTargetsUncheckedUpdateOneWithoutUserNestedInput
+  meal_logs?: Prisma.MealLogUncheckedUpdateManyWithoutUserNestedInput
+  favorite_foods?: Prisma.FavoriteFoodUncheckedUpdateManyWithoutUserNestedInput
+  custom_meals?: Prisma.CustomMealUncheckedUpdateManyWithoutUserNestedInput
+  coach_sessions?: Prisma.CoachSessionUncheckedUpdateManyWithoutUserNestedInput
+  corrections?: Prisma.FoodCorrectionUncheckedUpdateManyWithoutUserNestedInput
+  created_foods?: Prisma.FoodUncheckedUpdateManyWithoutCreated_byNestedInput
+  workout_templates?: Prisma.WorkoutTemplateUncheckedUpdateManyWithoutUserNestedInput
+  exercises?: Prisma.ExerciseUncheckedUpdateManyWithoutCreated_byNestedInput
+}
+
+export type UserCreateWithoutWorkout_templatesInput = {
+  id?: string
+  email?: string | null
+  password_hash?: string | null
+  name?: string | null
+  auth_provider: $Enums.AuthProvider
+  provider_id?: string | null
+  subscription_status?: $Enums.SubscriptionStatus
+  onboarding_complete?: boolean
+  device_token?: string | null
+  last_meal_logged_at?: Date | string | null
+  debrief_sent_today?: boolean
+  created_at?: Date | string
+  updated_at?: Date | string
+  profile?: Prisma.UserProfileCreateNestedOneWithoutUserInput
+  targets?: Prisma.UserTargetsCreateNestedOneWithoutUserInput
+  meal_logs?: Prisma.MealLogCreateNestedManyWithoutUserInput
+  favorite_foods?: Prisma.FavoriteFoodCreateNestedManyWithoutUserInput
+  custom_meals?: Prisma.CustomMealCreateNestedManyWithoutUserInput
+  coach_sessions?: Prisma.CoachSessionCreateNestedManyWithoutUserInput
+  corrections?: Prisma.FoodCorrectionCreateNestedManyWithoutUserInput
+  created_foods?: Prisma.FoodCreateNestedManyWithoutCreated_byInput
+  workouts?: Prisma.WorkoutCreateNestedManyWithoutUserInput
+  exercises?: Prisma.ExerciseCreateNestedManyWithoutCreated_byInput
+}
+
+export type UserUncheckedCreateWithoutWorkout_templatesInput = {
+  id?: string
+  email?: string | null
+  password_hash?: string | null
+  name?: string | null
+  auth_provider: $Enums.AuthProvider
+  provider_id?: string | null
+  subscription_status?: $Enums.SubscriptionStatus
+  onboarding_complete?: boolean
+  device_token?: string | null
+  last_meal_logged_at?: Date | string | null
+  debrief_sent_today?: boolean
+  created_at?: Date | string
+  updated_at?: Date | string
+  profile?: Prisma.UserProfileUncheckedCreateNestedOneWithoutUserInput
+  targets?: Prisma.UserTargetsUncheckedCreateNestedOneWithoutUserInput
+  meal_logs?: Prisma.MealLogUncheckedCreateNestedManyWithoutUserInput
+  favorite_foods?: Prisma.FavoriteFoodUncheckedCreateNestedManyWithoutUserInput
+  custom_meals?: Prisma.CustomMealUncheckedCreateNestedManyWithoutUserInput
+  coach_sessions?: Prisma.CoachSessionUncheckedCreateNestedManyWithoutUserInput
+  corrections?: Prisma.FoodCorrectionUncheckedCreateNestedManyWithoutUserInput
+  created_foods?: Prisma.FoodUncheckedCreateNestedManyWithoutCreated_byInput
+  workouts?: Prisma.WorkoutUncheckedCreateNestedManyWithoutUserInput
+  exercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutCreated_byInput
+}
+
+export type UserCreateOrConnectWithoutWorkout_templatesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutWorkout_templatesInput, Prisma.UserUncheckedCreateWithoutWorkout_templatesInput>
+}
+
+export type UserUpsertWithoutWorkout_templatesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutWorkout_templatesInput, Prisma.UserUncheckedUpdateWithoutWorkout_templatesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutWorkout_templatesInput, Prisma.UserUncheckedCreateWithoutWorkout_templatesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutWorkout_templatesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutWorkout_templatesInput, Prisma.UserUncheckedUpdateWithoutWorkout_templatesInput>
+}
+
+export type UserUpdateWithoutWorkout_templatesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  auth_provider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
+  provider_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscription_status?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  onboarding_complete?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  device_token?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_meal_logged_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  debrief_sent_today?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.UserProfileUpdateOneWithoutUserNestedInput
+  targets?: Prisma.UserTargetsUpdateOneWithoutUserNestedInput
+  meal_logs?: Prisma.MealLogUpdateManyWithoutUserNestedInput
+  favorite_foods?: Prisma.FavoriteFoodUpdateManyWithoutUserNestedInput
+  custom_meals?: Prisma.CustomMealUpdateManyWithoutUserNestedInput
+  coach_sessions?: Prisma.CoachSessionUpdateManyWithoutUserNestedInput
+  corrections?: Prisma.FoodCorrectionUpdateManyWithoutUserNestedInput
+  created_foods?: Prisma.FoodUpdateManyWithoutCreated_byNestedInput
+  workouts?: Prisma.WorkoutUpdateManyWithoutUserNestedInput
+  exercises?: Prisma.ExerciseUpdateManyWithoutCreated_byNestedInput
+}
+
+export type UserUncheckedUpdateWithoutWorkout_templatesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  auth_provider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
+  provider_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscription_status?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  onboarding_complete?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  device_token?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_meal_logged_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  debrief_sent_today?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.UserProfileUncheckedUpdateOneWithoutUserNestedInput
+  targets?: Prisma.UserTargetsUncheckedUpdateOneWithoutUserNestedInput
+  meal_logs?: Prisma.MealLogUncheckedUpdateManyWithoutUserNestedInput
+  favorite_foods?: Prisma.FavoriteFoodUncheckedUpdateManyWithoutUserNestedInput
+  custom_meals?: Prisma.CustomMealUncheckedUpdateManyWithoutUserNestedInput
+  coach_sessions?: Prisma.CoachSessionUncheckedUpdateManyWithoutUserNestedInput
+  corrections?: Prisma.FoodCorrectionUncheckedUpdateManyWithoutUserNestedInput
+  created_foods?: Prisma.FoodUncheckedUpdateManyWithoutCreated_byNestedInput
+  workouts?: Prisma.WorkoutUncheckedUpdateManyWithoutUserNestedInput
+  exercises?: Prisma.ExerciseUncheckedUpdateManyWithoutCreated_byNestedInput
 }
 
 
@@ -1400,6 +2085,10 @@ export type UserCountOutputType = {
   custom_meals: number
   coach_sessions: number
   corrections: number
+  created_foods: number
+  workouts: number
+  workout_templates: number
+  exercises: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1408,6 +2097,10 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   custom_meals?: boolean | UserCountOutputTypeCountCustom_mealsArgs
   coach_sessions?: boolean | UserCountOutputTypeCountCoach_sessionsArgs
   corrections?: boolean | UserCountOutputTypeCountCorrectionsArgs
+  created_foods?: boolean | UserCountOutputTypeCountCreated_foodsArgs
+  workouts?: boolean | UserCountOutputTypeCountWorkoutsArgs
+  workout_templates?: boolean | UserCountOutputTypeCountWorkout_templatesArgs
+  exercises?: boolean | UserCountOutputTypeCountExercisesArgs
 }
 
 /**
@@ -1455,6 +2148,34 @@ export type UserCountOutputTypeCountCorrectionsArgs<ExtArgs extends runtime.Type
   where?: Prisma.FoodCorrectionWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCreated_foodsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FoodWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountWorkoutsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WorkoutWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountWorkout_templatesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WorkoutTemplateWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountExercisesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ExerciseWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1477,6 +2198,10 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   custom_meals?: boolean | Prisma.User$custom_mealsArgs<ExtArgs>
   coach_sessions?: boolean | Prisma.User$coach_sessionsArgs<ExtArgs>
   corrections?: boolean | Prisma.User$correctionsArgs<ExtArgs>
+  created_foods?: boolean | Prisma.User$created_foodsArgs<ExtArgs>
+  workouts?: boolean | Prisma.User$workoutsArgs<ExtArgs>
+  workout_templates?: boolean | Prisma.User$workout_templatesArgs<ExtArgs>
+  exercises?: boolean | Prisma.User$exercisesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1537,6 +2262,10 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   custom_meals?: boolean | Prisma.User$custom_mealsArgs<ExtArgs>
   coach_sessions?: boolean | Prisma.User$coach_sessionsArgs<ExtArgs>
   corrections?: boolean | Prisma.User$correctionsArgs<ExtArgs>
+  created_foods?: boolean | Prisma.User$created_foodsArgs<ExtArgs>
+  workouts?: boolean | Prisma.User$workoutsArgs<ExtArgs>
+  workout_templates?: boolean | Prisma.User$workout_templatesArgs<ExtArgs>
+  exercises?: boolean | Prisma.User$exercisesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1552,6 +2281,10 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     custom_meals: Prisma.$CustomMealPayload<ExtArgs>[]
     coach_sessions: Prisma.$CoachSessionPayload<ExtArgs>[]
     corrections: Prisma.$FoodCorrectionPayload<ExtArgs>[]
+    created_foods: Prisma.$FoodPayload<ExtArgs>[]
+    workouts: Prisma.$WorkoutPayload<ExtArgs>[]
+    workout_templates: Prisma.$WorkoutTemplatePayload<ExtArgs>[]
+    exercises: Prisma.$ExercisePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1968,6 +2701,10 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   custom_meals<T extends Prisma.User$custom_mealsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$custom_mealsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CustomMealPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   coach_sessions<T extends Prisma.User$coach_sessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$coach_sessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CoachSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   corrections<T extends Prisma.User$correctionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$correctionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FoodCorrectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  created_foods<T extends Prisma.User$created_foodsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$created_foodsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FoodPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  workouts<T extends Prisma.User$workoutsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$workoutsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkoutPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  workout_templates<T extends Prisma.User$workout_templatesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$workout_templatesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkoutTemplatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  exercises<T extends Prisma.User$exercisesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$exercisesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExercisePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2553,6 +3290,102 @@ export type User$correctionsArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.FoodCorrectionScalarFieldEnum | Prisma.FoodCorrectionScalarFieldEnum[]
+}
+
+/**
+ * User.created_foods
+ */
+export type User$created_foodsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Food
+   */
+  select?: Prisma.FoodSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Food
+   */
+  omit?: Prisma.FoodOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FoodInclude<ExtArgs> | null
+  where?: Prisma.FoodWhereInput
+  orderBy?: Prisma.FoodOrderByWithRelationInput | Prisma.FoodOrderByWithRelationInput[]
+  cursor?: Prisma.FoodWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FoodScalarFieldEnum | Prisma.FoodScalarFieldEnum[]
+}
+
+/**
+ * User.workouts
+ */
+export type User$workoutsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Workout
+   */
+  select?: Prisma.WorkoutSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Workout
+   */
+  omit?: Prisma.WorkoutOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WorkoutInclude<ExtArgs> | null
+  where?: Prisma.WorkoutWhereInput
+  orderBy?: Prisma.WorkoutOrderByWithRelationInput | Prisma.WorkoutOrderByWithRelationInput[]
+  cursor?: Prisma.WorkoutWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WorkoutScalarFieldEnum | Prisma.WorkoutScalarFieldEnum[]
+}
+
+/**
+ * User.workout_templates
+ */
+export type User$workout_templatesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WorkoutTemplate
+   */
+  select?: Prisma.WorkoutTemplateSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WorkoutTemplate
+   */
+  omit?: Prisma.WorkoutTemplateOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WorkoutTemplateInclude<ExtArgs> | null
+  where?: Prisma.WorkoutTemplateWhereInput
+  orderBy?: Prisma.WorkoutTemplateOrderByWithRelationInput | Prisma.WorkoutTemplateOrderByWithRelationInput[]
+  cursor?: Prisma.WorkoutTemplateWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WorkoutTemplateScalarFieldEnum | Prisma.WorkoutTemplateScalarFieldEnum[]
+}
+
+/**
+ * User.exercises
+ */
+export type User$exercisesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Exercise
+   */
+  select?: Prisma.ExerciseSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Exercise
+   */
+  omit?: Prisma.ExerciseOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ExerciseInclude<ExtArgs> | null
+  where?: Prisma.ExerciseWhereInput
+  orderBy?: Prisma.ExerciseOrderByWithRelationInput | Prisma.ExerciseOrderByWithRelationInput[]
+  cursor?: Prisma.ExerciseWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ExerciseScalarFieldEnum | Prisma.ExerciseScalarFieldEnum[]
 }
 
 /**
