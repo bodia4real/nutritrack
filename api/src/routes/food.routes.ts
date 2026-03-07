@@ -6,6 +6,23 @@ import { AppError } from '../middleware/error.middleware';
 import { AuthenticatedRequest } from '../types';
 import prisma from '../utils/prisma';
 
+function formatFood(food: any) {
+  return {
+    id: food.id,
+    name: food.name,
+    brand: food.brand || null,
+    barcode: food.barcode || null,
+    servingSize: Number(food.serving_size) || 100,
+    servingUnit: food.serving_unit || 'g',
+    caloriesPer100g: Number(food.calories_per_100g) || 0,
+    proteinPer100g: Number(food.protein_per_100g) || 0,
+    carbsPer100g: Number(food.carbs_per_100g) || 0,
+    fatPer100g: Number(food.fat_per_100g) || 0,
+    fiberPer100g: food.fiber_per_100g != null ? Number(food.fiber_per_100g) : null,
+    sugarPer100g: food.sugar_per_100g != null ? Number(food.sugar_per_100g) : null,
+  };
+}
+
 const router = Router();
 
 const searchQuerySchema = z.object({
@@ -34,28 +51,145 @@ const correctionSchema = z.object({
   corrected_fat_per_100g: z.number().min(0),
 });
 
+async function searchUSDA(query: string, limit: number): Promise<any[]> {
+  try {
+    const { env } = await import('../utils/env');
+    const apiKey = env.USDA_API_KEY;
+    const url = `https://api.nal.usda.gov/fdc/v1/foods/search?api_key=${apiKey}&query=${encodeURIComponent(query)}&pageSize=${limit}&dataType=Foundation,SR%20Legacy,Branded`;
+    const resp = await fetch(url);
+    if (!resp.ok) return [];
+    const data = await resp.json() as any;
+    return (data.foods || []).map((f: any) => {
+      const get = (id: number) => {
+        const n = f.foodNutrients?.find((n: any) => n.nutrientId === id || n.nutrientNumber === String(id));
+        return n?.value ?? 0;
+      };
+      return {
+        name: f.description || f.lowercaseDescription || 'Unknown',
+        brand: f.brandName || f.brandOwner || null,
+        barcode: f.gtinUpc || null,
+        source: 'usda',
+        sourceId: String(f.fdcId),
+        caloriesPer100g: get(1008),
+        proteinPer100g: get(1003),
+        carbsPer100g: get(1005),
+        fatPer100g: get(1004),
+        fiberPer100g: get(1079) || null,
+        sugarPer100g: get(2000) || null,
+      };
+    });
+  } catch {
+    return [];
+  }
+}
+
+async function searchOpenFoodFacts(query: string, limit: number): Promise<any[]> {
+  try {
+    const url = `https://world.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(query)}&json=1&page_size=${limit}&fields=product_name,brands,code,nutriments`;
+    const resp = await fetch(url);
+    if (!resp.ok) return [];
+    const data = await resp.json() as any;
+    return (data.products || [])
+      .filter((p: any) => p.product_name)
+      .map((p: any) => ({
+        name: p.product_name,
+        brand: p.brands || null,
+        barcode: p.code || null,
+        source: 'open_food_facts',
+        sourceId: p.code || null,
+        caloriesPer100g: p.nutriments?.['energy-kcal_100g'] ?? 0,
+        proteinPer100g: p.nutriments?.proteins_100g ?? 0,
+        carbsPer100g: p.nutriments?.carbohydrates_100g ?? 0,
+        fatPer100g: p.nutriments?.fat_100g ?? 0,
+        fiberPer100g: p.nutriments?.fiber_100g ?? null,
+        sugarPer100g: p.nutriments?.sugars_100g ?? null,
+      }));
+  } catch {
+    return [];
+  }
+}
+
+async function cacheAndFormat(items: any[]): Promise<any[]> {
+  const results: any[] = [];
+  for (const item of items) {
+    if (!item.name || item.caloriesPer100g === 0) continue;
+
+    let existing = item.barcode
+      ? await prisma.food.findFirst({ where: { barcode: item.barcode } })
+      : await prisma.food.findFirst({ where: { name: item.name, source: item.source } });
+
+    if (!existing) {
+      try {
+        existing = await prisma.food.create({
+          data: {
+            name: item.name,
+            brand: item.brand,
+            barcode: item.barcode,
+            source: item.source,
+            calories_per_100g: item.caloriesPer100g,
+            protein_per_100g: item.proteinPer100g,
+            carbs_per_100g: item.carbsPer100g,
+            fat_per_100g: item.fatPer100g,
+            fiber_per_100g: item.fiberPer100g,
+            sugar_per_100g: item.sugarPer100g,
+            is_verified: true,
+          },
+        });
+      } catch {
+        continue;
+      }
+    }
+    results.push(formatFood(existing));
+  }
+  return results;
+}
+
 router.get(
   '/search',
   authMiddleware,
-  validate({ query: searchQuerySchema }),
   async (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
     try {
-      const { q, limit, offset } = req.query as unknown as {
-        q: string;
-        limit: number;
-        offset: number;
-      };
+      if (req.query.recent === 'true') {
+        const recentLogs = await prisma.mealLog.findMany({
+          where: { user_id: req.user!.id },
+          orderBy: { created_at: 'desc' },
+          distinct: ['food_id'],
+          take: 20,
+          include: { food: true },
+        });
+        return res.json({ success: true, data: recentLogs.map((l) => formatFood(l.food)) });
+      }
 
-      const foods = await prisma.food.findMany({
+      const q = (req.query.q as string || '').trim();
+      if (!q) return res.json({ success: true, data: [] });
+
+      const limit = Math.min(parseInt(req.query.limit as string) || 25, 30);
+
+      const localFoods = await prisma.food.findMany({
         where: {
           name: { contains: q, mode: 'insensitive' },
+          calories_per_100g: { gt: 0 },
         },
         take: limit,
-        skip: offset,
-        orderBy: { name: 'asc' },
+        orderBy: [
+          { meal_logs: { _count: 'desc' } },
+          { name: 'asc' },
+        ],
       });
 
-      res.json({ foods, limit, offset });
+      const localResults = localFoods.map(formatFood);
+
+      res.json({ success: true, data: localResults });
+
+      if (localResults.length < limit) {
+        const remaining = Math.min(limit - localResults.length, 10);
+        Promise.all([
+          searchUSDA(q, remaining),
+          searchOpenFoodFacts(q, remaining),
+        ])
+          .then(([usdaItems, offItems]) => cacheAndFormat([...usdaItems, ...offItems]))
+          .catch(() => {});
+      }
     } catch (err) {
       next(err);
     }
@@ -101,7 +235,7 @@ router.get(
         throw new AppError(404, 'Food not found');
       }
 
-      res.json(food);
+      res.json({ success: true, data: formatFood(food) });
     } catch (err) {
       next(err);
     }
@@ -123,6 +257,50 @@ router.get(
       }
 
       res.json(food);
+    } catch (err) {
+      next(err);
+    }
+  },
+);
+
+const customFoodSchema = z.object({
+  name: z.string().min(1).max(500),
+  brand: z.string().max(500).optional(),
+  calories_per_100g: z.number().min(0),
+  protein_per_100g: z.number().min(0),
+  carbs_per_100g: z.number().min(0),
+  fat_per_100g: z.number().min(0),
+  fiber_per_100g: z.number().min(0).optional(),
+  sugar_per_100g: z.number().min(0).optional(),
+  serving_size: z.number().positive().optional(),
+  serving_unit: z.string().optional(),
+});
+
+router.post(
+  '/custom',
+  authMiddleware,
+  validate({ body: customFoodSchema }),
+  async (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
+    try {
+      const food = await prisma.food.create({
+        data: {
+          name: req.body.name,
+          brand: req.body.brand || null,
+          calories_per_100g: req.body.calories_per_100g,
+          protein_per_100g: req.body.protein_per_100g,
+          carbs_per_100g: req.body.carbs_per_100g,
+          fat_per_100g: req.body.fat_per_100g,
+          fiber_per_100g: req.body.fiber_per_100g ?? null,
+          sugar_per_100g: req.body.sugar_per_100g ?? null,
+          serving_size: req.body.serving_size ?? 100,
+          serving_unit: req.body.serving_unit ?? 'g',
+          source: 'user',
+          created_by_user_id: req.user!.id,
+          is_verified: false,
+        },
+      });
+
+      res.status(201).json({ success: true, data: formatFood(food) });
     } catch (err) {
       next(err);
     }
@@ -152,7 +330,7 @@ router.post(
         },
       });
 
-      res.status(201).json(food);
+      res.status(201).json({ success: true, data: formatFood(food) });
     } catch (err) {
       next(err);
     }
