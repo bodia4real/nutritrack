@@ -41,6 +41,8 @@ final class NetworkManager {
         let config = URLSessionConfiguration.default
         config.timeoutIntervalForRequest = 30
         config.timeoutIntervalForResource = 60
+        config.requestCachePolicy = .reloadIgnoringLocalCacheData
+        config.urlCache = nil
         session = URLSession(configuration: config)
 
         decoder = JSONDecoder()
@@ -90,6 +92,13 @@ final class NetworkManager {
                 throw NetworkError.custom(message)
             }
             throw NetworkError.serverError(httpResponse.statusCode)
+        }
+
+        // 204 No Content has empty body - skip decoding
+        if httpResponse.statusCode == 204 || data.isEmpty {
+            if T.self == EmptyResponse.self {
+                return EmptyResponse() as! T
+            }
         }
 
         do {
