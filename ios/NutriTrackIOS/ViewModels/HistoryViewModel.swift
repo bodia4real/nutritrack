@@ -91,4 +91,16 @@ final class HistoryViewModel {
         case .monthly: await loadMonthly()
         }
     }
+
+    func deleteMeal(_ meal: MealLog) async {
+        do {
+            try await network.request(
+                endpoint: "\(AppConfig.Endpoints.mealLog)/\(meal.id)",
+                method: .DELETE
+            )
+            await loadDay()
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+    }
 }

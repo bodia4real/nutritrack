@@ -112,12 +112,27 @@ struct HistoryView: View {
                 Text("\(meal.nutrition.calories) kcal")
                     .font(.subheadline.monospacedDigit())
                     .foregroundStyle(.secondary)
+
+                Button(role: .destructive) {
+                    Task { await vm.deleteMeal(meal) }
+                } label: {
+                    Image(systemName: "trash")
+                        .font(.subheadline)
+                }
+                .buttonStyle(.plain)
             }
             .padding(14)
             .background(
                 RoundedRectangle(cornerRadius: 12)
                     .fill(.background)
             )
+            .swipeActions(edge: .trailing, allowsFullSwipe: true) {
+                Button(role: .destructive) {
+                    Task { await vm.deleteMeal(meal) }
+                } label: {
+                    Label("Delete", systemImage: "trash")
+                }
+            }
         }
     }
 
