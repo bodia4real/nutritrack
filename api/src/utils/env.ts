@@ -10,4 +10,5 @@ export const env = {
   NODE_ENV: process.env.NODE_ENV || 'development',
   APPLE_CLIENT_ID: process.env.APPLE_CLIENT_ID || '',
   GOOGLE_CLIENT_ID: process.env.GOOGLE_CLIENT_ID || '',
+  USDA_API_KEY: process.env.USDA_API_KEY || 'DEMO_KEY',
 };
