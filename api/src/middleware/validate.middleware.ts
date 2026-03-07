@@ -17,7 +17,8 @@ export function validate(schemas: ValidateSchemas) {
         req.params = schemas.params.parse(req.params) as Record<string, string>;
       }
       if (schemas.query) {
-        req.query = schemas.query.parse(req.query) as Record<string, string>;
+        const parsed = schemas.query.parse(req.query);
+        Object.assign(req.query, parsed);
       }
       next();
     } catch (error) {

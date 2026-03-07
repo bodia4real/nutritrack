@@ -130,18 +130,31 @@ router.get(
   authMiddleware,
   async (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
     try {
+      const user = await prisma.user.findUnique({ where: { id: req.user!.id } });
       const profile = await prisma.userProfile.findUnique({
         where: { user_id: req.user!.id },
       });
+
       if (!profile) {
-        throw new AppError(404, 'Profile not found');
+        return res.json({
+          success: true,
+          data: { name: user?.name || '', age: 0, weight: 0, height: 0, activityLevel: 'moderately_active', goal: 'lose_weight', gender: null, dietaryPreferences: [] },
+        });
       }
 
-      const targets = await prisma.userTargets.findUnique({
-        where: { user_id: req.user!.id },
+      res.json({
+        success: true,
+        data: {
+          name: user?.name || '',
+          age: profile.age,
+          weight: Number(profile.weight_kg),
+          height: Number(profile.height_cm),
+          activityLevel: profile.activity_level,
+          goal: profile.goal,
+          gender: profile.gender,
+          dietaryPreferences: profile.dietary_preferences || [],
+        },
       });
-
-      res.json({ profile, targets });
     } catch (err) {
       next(err);
     }
@@ -151,36 +164,84 @@ router.get(
 router.put(
   '/profile',
   authMiddleware,
-  validate({ body: profileSchema.partial() }),
   async (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
     try {
-      const profile = await prisma.userProfile.update({
+      const { name, age, weight, height, activityLevel, goal, gender, dietaryPreferences } = req.body;
+
+      if (name !== undefined) {
+        await prisma.user.update({ where: { id: req.user!.id }, data: { name } });
+      }
+
+      const profileData: any = {};
+      if (age !== undefined) profileData.age = age;
+      if (weight !== undefined) profileData.weight_kg = weight;
+      if (height !== undefined) profileData.height_cm = height;
+      if (activityLevel !== undefined) profileData.activity_level = activityLevel;
+      if (goal !== undefined) profileData.goal = goal;
+      if (gender !== undefined) profileData.gender = gender;
+      if (dietaryPreferences !== undefined) profileData.dietary_preferences = dietaryPreferences;
+
+      const profile = await prisma.userProfile.upsert({
         where: { user_id: req.user!.id },
-        data: req.body,
+        create: {
+          user_id: req.user!.id,
+          age: age || 25,
+          weight_kg: weight || 70,
+          height_cm: height || 170,
+          activity_level: activityLevel || 'moderately_active',
+          goal: goal || 'lose_weight',
+          dietary_preferences: dietaryPreferences || [],
+          ...profileData,
+        },
+        update: profileData,
       });
 
-      const existingTargets = await prisma.userTargets.findUnique({
-        where: { user_id: req.user!.id },
-      });
+      const user = await prisma.user.findUnique({ where: { id: req.user!.id } });
 
-      let targets = existingTargets;
-      if (existingTargets?.is_auto_calculated) {
-        const computed = calculateTargets({
+      res.json({
+        success: true,
+        data: {
+          name: user?.name || '',
           age: profile.age,
-          weight_kg: Number(profile.weight_kg),
-          height_cm: Number(profile.height_cm),
-          activity_level: profile.activity_level as 'sedentary' | 'lightly_active' | 'moderately_active' | 'very_active',
-          goal: profile.goal as 'lose_weight' | 'build_muscle',
-          gender: (profile.gender as 'male' | 'female') ?? undefined,
-        });
+          weight: Number(profile.weight_kg),
+          height: Number(profile.height_cm),
+          activityLevel: profile.activity_level,
+          goal: profile.goal,
+          gender: profile.gender,
+          dietaryPreferences: profile.dietary_preferences || [],
+        },
+      });
+    } catch (err) {
+      next(err);
+    }
+  },
+);
 
-        targets = await prisma.userTargets.update({
-          where: { user_id: req.user!.id },
-          data: computed,
+router.get(
+  '/targets',
+  authMiddleware,
+  async (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
+    try {
+      const targets = await prisma.userTargets.findUnique({
+        where: { user_id: req.user!.id },
+      });
+
+      if (!targets) {
+        return res.json({
+          success: true,
+          data: { calories: 2000, protein: 150, carbs: 200, fat: 67 },
         });
       }
 
-      res.json({ profile, targets });
+      res.json({
+        success: true,
+        data: {
+          calories: targets.daily_calories,
+          protein: targets.protein_g,
+          carbs: targets.carbs_g,
+          fat: targets.fat_g,
+        },
+      });
     } catch (err) {
       next(err);
     }
@@ -230,7 +291,56 @@ router.post(
         update: data,
       });
 
-      res.json(targets);
+      res.json({
+        success: true,
+        data: {
+          calories: targets.daily_calories,
+          protein: targets.protein_g,
+          carbs: targets.carbs_g,
+          fat: targets.fat_g,
+        },
+      });
+    } catch (err) {
+      next(err);
+    }
+  },
+);
+
+router.put(
+  '/targets',
+  authMiddleware,
+  async (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
+    try {
+      const { calories, protein, carbs, fat } = req.body;
+
+      const targets = await prisma.userTargets.upsert({
+        where: { user_id: req.user!.id },
+        create: {
+          user_id: req.user!.id,
+          daily_calories: calories || 2000,
+          protein_g: protein || 150,
+          carbs_g: carbs || 200,
+          fat_g: fat || 67,
+          is_auto_calculated: false,
+        },
+        update: {
+          daily_calories: calories,
+          protein_g: protein,
+          carbs_g: carbs,
+          fat_g: fat,
+          is_auto_calculated: false,
+        },
+      });
+
+      res.json({
+        success: true,
+        data: {
+          calories: targets.daily_calories,
+          protein: targets.protein_g,
+          carbs: targets.carbs_g,
+          fat: targets.fat_g,
+        },
+      });
     } catch (err) {
       next(err);
     }

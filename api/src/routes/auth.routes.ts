@@ -10,6 +10,7 @@ import {
 } from '../services/auth.service';
 import { AuthenticatedRequest } from '../types';
 import prisma from '../utils/prisma';
+import { env } from '../utils/env';
 
 const router = Router();
 
@@ -81,6 +82,57 @@ router.post(
       const valid = await comparePassword(password, user.password_hash);
       if (!valid) {
         throw new AppError(401, 'Invalid credentials');
+      }
+
+      const token = generateToken(user.id);
+
+      res.json({
+        success: true,
+        data: {
+          token,
+          user: {
+            id: user.id,
+            email: user.email,
+            name: user.name || '',
+            onboardingComplete: !!user.onboarding_complete,
+          },
+        },
+      });
+    } catch (err) {
+      next(err);
+    }
+  },
+);
+
+router.post(
+  '/google',
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { idToken } = req.body;
+      if (!idToken) throw new AppError(400, 'idToken is required');
+
+      const { OAuth2Client } = await import('google-auth-library');
+      const client = new OAuth2Client();
+      const ticket = await client.verifyIdToken({
+        idToken,
+        audience: env.GOOGLE_CLIENT_ID,
+      });
+      const payload = ticket.getPayload();
+      if (!payload || !payload.email) {
+        throw new AppError(401, 'Invalid Google token');
+      }
+
+      let user = await prisma.user.findUnique({ where: { email: payload.email } });
+
+      if (!user) {
+        user = await prisma.user.create({
+          data: {
+            email: payload.email,
+            name: payload.name || null,
+            auth_provider: 'google',
+            provider_id: payload.sub,
+          },
+        });
       }
 
       const token = generateToken(user.id);
