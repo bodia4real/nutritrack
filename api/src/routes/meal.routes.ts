@@ -8,6 +8,39 @@ import prisma from '../utils/prisma';
 
 const router = Router();
 
+function formatMealLog(log: any) {
+  const food = log.food ? {
+    id: log.food.id,
+    name: log.food.name,
+    brand: log.food.brand || null,
+    barcode: log.food.barcode || null,
+    servingSize: Number(log.food.serving_size) || 100,
+    servingUnit: log.food.serving_unit || 'g',
+    caloriesPer100g: Number(log.food.calories_per_100g) || 0,
+    proteinPer100g: Number(log.food.protein_per_100g) || 0,
+    carbsPer100g: Number(log.food.carbs_per_100g) || 0,
+    fatPer100g: Number(log.food.fat_per_100g) || 0,
+    fiberPer100g: log.food.fiber_per_100g != null ? Number(log.food.fiber_per_100g) : null,
+    sugarPer100g: log.food.sugar_per_100g != null ? Number(log.food.sugar_per_100g) : null,
+  } : null;
+
+  return {
+    id: log.id,
+    userId: log.user_id,
+    date: log.logged_at instanceof Date ? log.logged_at.toISOString().split('T')[0] : String(log.logged_at).split('T')[0],
+    mealSlot: log.meal_slot,
+    food,
+    servingSize: Number(log.serving_size_grams) || 100,
+    servingUnit: 'g',
+    nutrition: {
+      calories: Math.round(Number(log.calories)),
+      protein: Number(log.protein_g) || 0,
+      carbs: Number(log.carbs_g) || 0,
+      fat: Number(log.fat_g) || 0,
+    },
+  };
+}
+
 const logMealSchema = z.object({
   food_id: z.string().uuid(),
   meal_slot: z.enum(['breakfast', 'lunch', 'dinner', 'snack']),
@@ -72,7 +105,10 @@ router.post(
         data: { last_meal_logged_at: new Date() },
       });
 
-      res.status(201).json(mealLog);
+      res.status(201).json({
+        success: true,
+        data: formatMealLog(mealLog),
+      });
     } catch (err) {
       next(err);
     }
@@ -129,14 +165,185 @@ router.get(
       );
 
       res.json({
-        date: req.query.date,
-        meals: grouped,
-        slot_totals,
-        totals: {
-          total_calories: Math.round(total_calories),
-          total_protein: Math.round(total_protein),
-          total_carbs: Math.round(total_carbs),
-          total_fat: Math.round(total_fat),
+        success: true,
+        data: logs.map(formatMealLog),
+      });
+    } catch (err) {
+      next(err);
+    }
+  },
+);
+
+router.get(
+  '/daily',
+  authMiddleware,
+  async (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
+    try {
+      const dateStr = req.query.date as string;
+      if (!dateStr) throw new AppError(400, 'date query param required');
+
+      const date = new Date(dateStr);
+      const nextDay = new Date(dateStr);
+      nextDay.setDate(nextDay.getDate() + 1);
+
+      const logs = await prisma.mealLog.findMany({
+        where: {
+          user_id: req.user!.id,
+          logged_at: { gte: date, lt: nextDay },
+        },
+      });
+
+      let calories = 0, protein = 0, carbs = 0, fat = 0;
+      const slotTotals: Record<string, { calories: number; protein: number; carbs: number; fat: number; items: number }> = {};
+
+      for (const log of logs) {
+        calories += Number(log.calories);
+        protein += Number(log.protein_g);
+        carbs += Number(log.carbs_g);
+        fat += Number(log.fat_g);
+
+        if (!slotTotals[log.meal_slot]) {
+          slotTotals[log.meal_slot] = { calories: 0, protein: 0, carbs: 0, fat: 0, items: 0 };
+        }
+        slotTotals[log.meal_slot].calories += Number(log.calories);
+        slotTotals[log.meal_slot].protein += Number(log.protein_g);
+        slotTotals[log.meal_slot].carbs += Number(log.carbs_g);
+        slotTotals[log.meal_slot].fat += Number(log.fat_g);
+        slotTotals[log.meal_slot].items += 1;
+      }
+
+      const mealBreakdown: Record<string, any> = {};
+      for (const [slot, totals] of Object.entries(slotTotals)) {
+        mealBreakdown[slot] = {
+          calories: Math.round(totals.calories),
+          protein: Math.round(totals.protein * 10) / 10,
+          carbs: Math.round(totals.carbs * 10) / 10,
+          fat: Math.round(totals.fat * 10) / 10,
+          items: totals.items,
+        };
+      }
+
+      res.json({
+        success: true,
+        data: {
+          date: dateStr,
+          calories: Math.round(calories),
+          protein: Math.round(protein * 10) / 10,
+          carbs: Math.round(carbs * 10) / 10,
+          fat: Math.round(fat * 10) / 10,
+          mealBreakdown,
+        },
+      });
+    } catch (err) {
+      next(err);
+    }
+  },
+);
+
+router.get(
+  '/weekly',
+  authMiddleware,
+  async (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
+    try {
+      const now = new Date();
+      const startOfWeek = new Date(now);
+      startOfWeek.setDate(now.getDate() - 6);
+      startOfWeek.setHours(0, 0, 0, 0);
+
+      const logs = await prisma.mealLog.findMany({
+        where: {
+          user_id: req.user!.id,
+          logged_at: { gte: startOfWeek, lte: now },
+        },
+        orderBy: { logged_at: 'asc' },
+      });
+
+      const dailyMap = new Map<string, { calories: number; protein: number; carbs: number; fat: number }>();
+      for (const log of logs) {
+        const d = log.logged_at.toISOString().split('T')[0];
+        const day = dailyMap.get(d) || { calories: 0, protein: 0, carbs: 0, fat: 0 };
+        day.calories += Number(log.calories);
+        day.protein += Number(log.protein_g);
+        day.carbs += Number(log.carbs_g);
+        day.fat += Number(log.fat_g);
+        dailyMap.set(d, day);
+      }
+
+      const dailyBreakdown = Array.from(dailyMap.entries()).map(([date, t]) => ({
+        date,
+        calories: Math.round(t.calories),
+        protein: Math.round(t.protein * 10) / 10,
+        carbs: Math.round(t.carbs * 10) / 10,
+        fat: Math.round(t.fat * 10) / 10,
+      }));
+
+      const daysLogged = dailyMap.size || 1;
+      const totals = Array.from(dailyMap.values()).reduce(
+        (acc, d) => ({ cal: acc.cal + d.calories, pro: acc.pro + d.protein, carb: acc.carb + d.carbs, fat: acc.fat + d.fat }),
+        { cal: 0, pro: 0, carb: 0, fat: 0 },
+      );
+
+      res.json({
+        success: true,
+        data: {
+          startDate: startOfWeek.toISOString().split('T')[0],
+          endDate: now.toISOString().split('T')[0],
+          averageCalories: Math.round(totals.cal / daysLogged),
+          averageProtein: Math.round(totals.pro / daysLogged * 10) / 10,
+          averageCarbs: Math.round(totals.carb / daysLogged * 10) / 10,
+          averageFat: Math.round(totals.fat / daysLogged * 10) / 10,
+          daysLogged,
+          dailyBreakdown,
+        },
+      });
+    } catch (err) {
+      next(err);
+    }
+  },
+);
+
+router.get(
+  '/monthly',
+  authMiddleware,
+  async (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
+    try {
+      const now = new Date();
+      const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+
+      const logs = await prisma.mealLog.findMany({
+        where: {
+          user_id: req.user!.id,
+          logged_at: { gte: startOfMonth, lte: now },
+        },
+        orderBy: { logged_at: 'asc' },
+      });
+
+      const dailyMap = new Map<string, { calories: number; protein: number; carbs: number; fat: number }>();
+      for (const log of logs) {
+        const d = log.logged_at.toISOString().split('T')[0];
+        const day = dailyMap.get(d) || { calories: 0, protein: 0, carbs: 0, fat: 0 };
+        day.calories += Number(log.calories);
+        day.protein += Number(log.protein_g);
+        day.carbs += Number(log.carbs_g);
+        day.fat += Number(log.fat_g);
+        dailyMap.set(d, day);
+      }
+
+      const daysLogged = dailyMap.size || 1;
+      const totals = Array.from(dailyMap.values()).reduce(
+        (acc, d) => ({ cal: acc.cal + d.calories, pro: acc.pro + d.protein, carb: acc.carb + d.carbs, fat: acc.fat + d.fat }),
+        { cal: 0, pro: 0, carb: 0, fat: 0 },
+      );
+
+      res.json({
+        success: true,
+        data: {
+          month: `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`,
+          averageCalories: Math.round(totals.cal / daysLogged),
+          averageProtein: Math.round(totals.pro / daysLogged * 10) / 10,
+          averageCarbs: Math.round(totals.carb / daysLogged * 10) / 10,
+          averageFat: Math.round(totals.fat / daysLogged * 10) / 10,
+          daysLogged,
         },
       });
     } catch (err) {
@@ -323,7 +530,10 @@ router.put(
         include: { food: true },
       });
 
-      res.json(updated);
+      res.json({
+        success: true,
+        data: formatMealLog(updated),
+      });
     } catch (err) {
       next(err);
     }
