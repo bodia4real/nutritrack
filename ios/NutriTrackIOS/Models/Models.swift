@@ -140,6 +140,137 @@ enum MealSlotType: String, Codable, CaseIterable, Identifiable {
     }
 }
 
+// MARK: - Workouts
+
+enum MuscleGroup: String, Codable, CaseIterable, Identifiable {
+    case chest, back, shoulders, biceps, triceps, legs, glutes, core, cardio, fullBody = "full_body"
+
+    var id: String { rawValue }
+
+    var displayName: String {
+        switch self {
+        case .fullBody: return "Full Body"
+        default: return rawValue.capitalized
+        }
+    }
+
+    var color: String {
+        switch self {
+        case .chest: return "red"
+        case .back: return "blue"
+        case .shoulders: return "orange"
+        case .biceps: return "green"
+        case .triceps: return "teal"
+        case .legs: return "purple"
+        case .glutes: return "pink"
+        case .core: return "yellow"
+        case .cardio: return "mint"
+        case .fullBody: return "gray"
+        }
+    }
+}
+
+enum ExerciseType: String, Codable, CaseIterable {
+    case barbell, dumbbell, machine, cable, bodyweight, cardio
+
+    var displayName: String { rawValue.capitalized }
+}
+
+struct Exercise: Codable, Identifiable, Hashable {
+    let id: String
+    let name: String
+    let muscleGroup: MuscleGroup
+    let secondaryMuscles: [MuscleGroup]
+    let exerciseType: ExerciseType
+    let isCustom: Bool
+}
+
+struct Workout: Codable, Identifiable {
+    let id: String
+    let name: String?
+    let startedAt: String
+    let finishedAt: String?
+    let durationSeconds: Int?
+    let caloriesBurned: Int?
+    let notes: String?
+    let createdAt: String
+    let sets: [WorkoutSet]?
+}
+
+struct WorkoutSet: Codable, Identifiable {
+    let id: String
+    let workoutId: String
+    let exerciseId: String
+    let setNumber: Int
+    let reps: Int?
+    let weightKg: Double?
+    let durationSeconds: Int?
+    let distanceKm: Double?
+    let isWarmup: Bool
+    let isPersonalRecord: Bool
+    let createdAt: String
+    let exercise: Exercise?
+}
+
+struct WorkoutTemplate: Codable, Identifiable {
+    let id: String
+    let name: String
+    let exercises: [WorkoutTemplateExercise]
+    let createdAt: String
+}
+
+struct WorkoutTemplateExercise: Codable, Identifiable {
+    let exerciseId: String
+    var exerciseName: String?
+    var sets: Int
+    var reps: Int?
+    var weightKg: Double?
+    var restSeconds: Int?
+
+    var id: String { exerciseId }
+
+    enum CodingKeys: String, CodingKey {
+        case exerciseId, exerciseName, sets, reps, weightKg, restSeconds
+    }
+
+    init(exerciseId: String, exerciseName: String? = nil, sets: Int, reps: Int? = nil, weightKg: Double? = nil, restSeconds: Int? = nil) {
+        self.exerciseId = exerciseId
+        self.exerciseName = exerciseName
+        self.sets = sets
+        self.reps = reps
+        self.weightKg = weightKg
+        self.restSeconds = restSeconds
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        exerciseId = try c.decode(String.self, forKey: .exerciseId)
+        exerciseName = try c.decodeIfPresent(String.self, forKey: .exerciseName)
+        sets = try c.decode(Int.self, forKey: .sets)
+        reps = try c.decodeIfPresent(Int.self, forKey: .reps)
+        weightKg = try c.decodeIfPresent(Double.self, forKey: .weightKg)
+        restSeconds = try c.decodeIfPresent(Int.self, forKey: .restSeconds)
+    }
+}
+
+struct ExerciseHistoryPoint: Codable {
+    let date: String
+    let bestWeight: Double
+    let bestVolume: Double
+}
+
+struct ExercisePersonalRecord: Codable {
+    let bestVolume: Double
+    let bestWeight: Double
+    let bestDistance: Double
+    let bestDuration: Int
+}
+
+struct MuscleHeatmapStat: Codable {
+    let muscleGroup: MuscleGroup
+    let setCount: Int
+}
+
 // MARK: - Targets
 
 struct Targets: Codable {
@@ -164,15 +295,6 @@ struct Food: Codable, Identifiable, Hashable {
     let fatPer100g: Double
     let fiberPer100g: Double?
     let sugarPer100g: Double?
-
-    enum CodingKeys: String, CodingKey {
-        case id = "_id"
-        case name, brand, barcode
-        case servingSize, servingUnit
-        case caloriesPer100g, proteinPer100g
-        case carbsPer100g, fatPer100g
-        case fiberPer100g, sugarPer100g
-    }
 
     func nutritionForServing(_ grams: Double) -> NutritionInfo {
         let factor = grams / 100.0
@@ -208,11 +330,6 @@ struct MealLog: Codable, Identifiable {
     let servingUnit: String
     let nutrition: MealNutrition
 
-    enum CodingKeys: String, CodingKey {
-        case id = "_id"
-        case userId, date, mealSlot
-        case food, servingSize, servingUnit, nutrition
-    }
 }
 
 struct MealNutrition: Codable {
@@ -230,7 +347,7 @@ struct DailyTotals: Codable {
     let protein: Double
     let carbs: Double
     let fat: Double
-    let mealBreakdown: [MealSlotType: MealSlotTotals]?
+    let mealBreakdown: [String: MealSlotTotals]?
 
     var proteinInt: Int { Int(protein.rounded()) }
     var carbsInt: Int { Int(carbs.rounded()) }
@@ -264,10 +381,6 @@ struct CoachSession: Codable, Identifiable {
     let suggestions: [String]
     let overallScore: Int
 
-    enum CodingKeys: String, CodingKey {
-        case id = "_id"
-        case date, summary, highlights, suggestions, overallScore
-    }
 }
 
 // MARK: - Weekly / Monthly Summary
