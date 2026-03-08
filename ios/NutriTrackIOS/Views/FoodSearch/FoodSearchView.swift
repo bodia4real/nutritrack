@@ -8,6 +8,7 @@ struct FoodSearchView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var vm = FoodSearchViewModel()
     @State private var showBarcodeScanner = false
+    @State private var showCreateFood = false
 
     var body: some View {
         NavigationStack {
@@ -19,14 +20,18 @@ struct FoodSearchView: View {
             .navigationTitle("Add Food")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button("Cancel") { dismiss() }
-                }
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        showBarcodeScanner = true
-                    } label: {
-                        Image(systemName: "barcode.viewfinder")
+                    HStack(spacing: 16) {
+                        Button {
+                            showCreateFood = true
+                        } label: {
+                            Image(systemName: "plus.circle")
+                        }
+                        Button {
+                            showBarcodeScanner = true
+                        } label: {
+                            Image(systemName: "barcode.viewfinder")
+                        }
                     }
                 }
             }
@@ -34,6 +39,11 @@ struct FoodSearchView: View {
                 BarcodeScannerView { barcode in
                     showBarcodeScanner = false
                     Task { await vm.lookupBarcode(barcode) }
+                }
+            }
+            .sheet(isPresented: $showCreateFood) {
+                CreateFoodView(mealSlot: mealSlot, date: date) { food in
+                    vm.selectFood(food)
                 }
             }
             .navigationDestination(item: $vm.selectedFood) { food in
@@ -98,12 +108,27 @@ struct FoodSearchView: View {
 
     private var searchResultsList: some View {
         List {
-            if vm.searchResults.isEmpty && !vm.searchQuery.isEmpty {
-                ContentUnavailableView(
-                    "No Results",
-                    systemImage: "magnifyingglass",
-                    description: Text("Try a different search term")
-                )
+            if vm.searchResults.isEmpty && !vm.searchQuery.isEmpty && !vm.isSearching {
+                VStack(spacing: 16) {
+                    ContentUnavailableView(
+                        "No Results",
+                        systemImage: "magnifyingglass",
+                        description: Text("Try a different search term")
+                    )
+                    Button {
+                        showCreateFood = true
+                    } label: {
+                        Label("Create Custom Food", systemImage: "plus.circle.fill")
+                            .fontWeight(.medium)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 12)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .tint(.green)
+                    .padding(.horizontal)
+                }
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets())
             } else {
                 ForEach(vm.searchResults) { food in
                     FoodRow(food: food) {

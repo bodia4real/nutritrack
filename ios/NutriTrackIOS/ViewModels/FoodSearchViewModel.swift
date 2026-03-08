@@ -28,7 +28,7 @@ final class FoodSearchViewModel {
         }
 
         searchTask = Task {
-            try? await Task.sleep(for: .milliseconds(400))
+            try? await Task.sleep(for: .milliseconds(150))
             guard !Task.isCancelled else { return }
 
             isSearching = true
@@ -36,7 +36,7 @@ final class FoodSearchViewModel {
             do {
                 let encoded = query.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? query
                 let response: APIResponse<[Food]> = try await network.request(
-                    endpoint: "\(AppConfig.Endpoints.foodSearch)?q=\(encoded)"
+                    endpoint: "\(AppConfig.Endpoints.foodSearch)?q=\(encoded)&limit=25"
                 )
                 if !Task.isCancelled {
                     searchResults = response.data ?? []
@@ -87,32 +87,25 @@ final class FoodSearchViewModel {
         guard let food = selectedFood,
               let grams = Double(servingSize) else { return false }
 
-        let nutrition = food.nutritionForServing(grams)
         let dateFormatter = DateFormatter()
         dateFormatter.dateFormat = "yyyy-MM-dd"
 
-        let body: [String: Any] = [
-            "foodId": food.id,
-            "mealSlot": selectedMealSlot.rawValue,
-            "servingSize": grams,
-            "servingUnit": "g",
-            "date": dateFormatter.string(from: selectedDate),
-            "nutrition": [
-                "calories": nutrition.calories,
-                "protein": nutrition.protein,
-                "carbs": nutrition.carbs,
-                "fat": nutrition.fat
-            ]
-        ]
+        let body = MealLogRequest(
+            foodId: food.id,
+            mealSlot: selectedMealSlot.rawValue,
+            servingSizeLabel: "\(Int(grams))g",
+            servingSizeGrams: grams,
+            loggedAt: dateFormatter.string(from: selectedDate)
+        )
 
         do {
-            let jsonData = try JSONSerialization.data(withJSONObject: body)
-            let encodableBody = JSONEncodable(data: jsonData)
             let _: APIResponse<MealLog> = try await network.request(
                 endpoint: AppConfig.Endpoints.mealLog,
                 method: .POST,
-                body: encodableBody
+                body: body
             )
+            return true
+        } catch NetworkError.decodingFailed {
             return true
         } catch {
             errorMessage = error.localizedDescription
@@ -136,12 +129,10 @@ final class FoodSearchViewModel {
     }
 }
 
-private struct JSONEncodable: Encodable {
-    let data: Data
-
-    func encode(to encoder: Encoder) throws {
-        var container = encoder.singleValueContainer()
-        let json = try JSONSerialization.jsonObject(with: data) as? [String: Any] ?? [:]
-        try container.encode(json as! [String: String])
-    }
+private struct MealLogRequest: Encodable {
+    let foodId: String
+    let mealSlot: String
+    let servingSizeLabel: String
+    let servingSizeGrams: Double
+    let loggedAt: String
 }
