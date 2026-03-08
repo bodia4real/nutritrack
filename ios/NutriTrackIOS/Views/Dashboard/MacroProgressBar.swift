@@ -9,7 +9,15 @@ struct MacroProgressBar: View {
 
     private var progress: Double {
         guard target > 0 else { return 0 }
-        return min(Double(current) / Double(target), 1.0)
+        return Double(current) / Double(target)
+    }
+
+    private var barProgress: Double {
+        min(progress, 1.0)
+    }
+
+    private var excess: Int {
+        max(current - target, 0)
     }
 
     var body: some View {
@@ -20,9 +28,15 @@ struct MacroProgressBar: View {
 
                 Spacer()
 
-                Text("\(current) / \(target)\(unit)")
-                    .font(.caption.monospacedDigit())
-                    .foregroundStyle(.secondary)
+                if excess > 0 {
+                    Text("\(target)\(unit) + \(excess) over")
+                        .font(.caption.monospacedDigit())
+                        .foregroundStyle(.orange)
+                } else {
+                    Text("\(current) / \(target)\(unit)")
+                        .font(.caption.monospacedDigit())
+                        .foregroundStyle(.secondary)
+                }
             }
 
             GeometryReader { geo in
@@ -31,10 +45,25 @@ struct MacroProgressBar: View {
                         .fill(.quaternary)
                         .frame(height: 8)
 
-                    Capsule()
-                        .fill(color.gradient)
-                        .frame(width: geo.size.width * progress, height: 8)
+                    if excess > 0 {
+                        let total = min(progress, 2.0)
+                        let targetFraction = 1.0 / total
+                        let excessFraction = (total - 1.0) / total
+                        HStack(spacing: 0) {
+                            Capsule()
+                                .fill(color.gradient)
+                                .frame(width: geo.size.width * targetFraction, height: 8)
+                            Capsule()
+                                .fill(Color.orange.opacity(0.7).gradient)
+                                .frame(width: geo.size.width * excessFraction, height: 8)
+                        }
                         .animation(.spring(duration: 0.6), value: progress)
+                    } else {
+                        Capsule()
+                            .fill(color.gradient)
+                            .frame(width: geo.size.width * barProgress, height: 8)
+                            .animation(.spring(duration: 0.6), value: progress)
+                    }
                 }
             }
             .frame(height: 8)
