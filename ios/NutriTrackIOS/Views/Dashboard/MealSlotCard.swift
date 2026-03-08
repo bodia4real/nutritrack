@@ -69,8 +69,8 @@ struct MealSlotCard: View {
                 emptyState
             } else {
                 ForEach(meals) { meal in
-                    MealItemRow(meal: meal)
-                        .swipeActions(edge: .trailing) {
+                    MealItemRow(meal: meal, onDelete: { onDeleteMeal(meal) })
+                        .swipeActions(edge: .trailing, allowsFullSwipe: true) {
                             Button(role: .destructive) {
                                 onDeleteMeal(meal)
                             } label: {
@@ -110,6 +110,7 @@ struct MealSlotCard: View {
 
 private struct MealItemRow: View {
     let meal: MealLog
+    var onDelete: (() -> Void)?
 
     var body: some View {
         HStack(spacing: 12) {
@@ -132,6 +133,16 @@ private struct MealItemRow: View {
                 Text("kcal")
                     .font(.caption2)
                     .foregroundStyle(.secondary)
+            }
+
+            if let onDelete {
+                Button(role: .destructive) {
+                    onDelete()
+                } label: {
+                    Image(systemName: "trash")
+                        .font(.subheadline)
+                }
+                .buttonStyle(.plain)
             }
         }
         .padding(.horizontal, 16)

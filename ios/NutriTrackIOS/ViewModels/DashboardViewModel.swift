@@ -39,37 +39,43 @@ final class DashboardViewModel {
         max(targets.calories - dailyTotals.calories, 0)
     }
 
+    var caloriesExcess: Int {
+        max(dailyTotals.calories - targets.calories, 0)
+    }
+
     func loadDay(date: Date? = nil) async {
         if let date { selectedDate = date }
         isLoading = true
 
         let dateString = dateFormatter.string(from: selectedDate)
 
-        do {
-            async let totalsReq: APIResponse<DailyTotals> = network.request(
+        async let totalsTask: APIResponse<DailyTotals>? = {
+            try? await network.request(
                 endpoint: "\(AppConfig.Endpoints.dailyTotals)?date=\(dateString)"
             )
-            async let mealsReq: APIResponse<[MealLog]> = network.request(
+        }()
+        async let mealsTask: APIResponse<[MealLog]>? = {
+            try? await network.request(
                 endpoint: "\(AppConfig.Endpoints.mealLog)?date=\(dateString)"
             )
-            async let targetsReq: APIResponse<Targets> = network.request(
+        }()
+        async let targetsTask: APIResponse<Targets>? = {
+            try? await network.request(
                 endpoint: AppConfig.Endpoints.targets
             )
+        }()
 
-            let (totalsRes, mealsRes, targetsRes) = try await (totalsReq, mealsReq, targetsReq)
+        let (totalsRes, mealsRes, targetsRes) = await (totalsTask, mealsTask, targetsTask)
 
-            dailyTotals = totalsRes.data ?? .empty
-            if let t = targetsRes.data { targets = t }
+        if let data = totalsRes?.data { dailyTotals = data }
+        if let t = targetsRes?.data { targets = t }
 
-            var grouped: [MealSlotType: [MealLog]] = [:]
-            for slot in MealSlotType.allCases { grouped[slot] = [] }
-            for meal in mealsRes.data ?? [] {
-                grouped[meal.mealSlot, default: []].append(meal)
-            }
-            mealSlots = grouped
-        } catch {
-            errorMessage = error.localizedDescription
+        var grouped: [MealSlotType: [MealLog]] = [:]
+        for slot in MealSlotType.allCases { grouped[slot] = [] }
+        for meal in mealsRes?.data ?? [] {
+            grouped[meal.mealSlot, default: []].append(meal)
         }
+        mealSlots = grouped
 
         isLoading = false
     }
