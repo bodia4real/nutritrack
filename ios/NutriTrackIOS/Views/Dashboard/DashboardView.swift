@@ -2,8 +2,7 @@ import SwiftUI
 
 struct DashboardView: View {
     @State private var vm = DashboardViewModel()
-    @State private var showFoodSearch = false
-    @State private var selectedMealSlot: MealSlotType = .breakfast
+    @State private var foodSearchMealSlot: MealSlotType?
 
     var body: some View {
         NavigationStack {
@@ -35,8 +34,8 @@ struct DashboardView: View {
             .task {
                 await vm.loadDay()
             }
-            .sheet(isPresented: $showFoodSearch) {
-                FoodSearchView(mealSlot: selectedMealSlot, date: vm.selectedDate) {
+            .sheet(item: $foodSearchMealSlot) { slot in
+                FoodSearchView(mealSlot: slot, date: vm.selectedDate) {
                     Task { await vm.loadDay() }
                 }
             }
@@ -74,18 +73,16 @@ struct DashboardView: View {
         .padding(.vertical, 8)
     }
 
-    // MARK: - Calorie Ring
+    // MARK: - Calorie Bar
 
     private var calorieSection: some View {
-        VStack(spacing: 16) {
-            CalorieRingView(
-                consumed: vm.dailyTotals.calories,
-                target: vm.targets.calories,
-                remaining: vm.caloriesRemaining
-            )
-        }
+        CalorieBarView(
+            consumed: vm.dailyTotals.calories,
+            target: vm.targets.calories,
+            remaining: vm.caloriesRemaining,
+            excess: vm.caloriesExcess
+        )
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 20)
         .background(
             RoundedRectangle(cornerRadius: 20)
                 .fill(.background)
@@ -125,8 +122,7 @@ struct DashboardView: View {
                     slot: slot,
                     meals: vm.mealSlots[slot] ?? [],
                     onAddTapped: {
-                        selectedMealSlot = slot
-                        showFoodSearch = true
+                        foodSearchMealSlot = slot
                     },
                     onDeleteMeal: { meal in
                         Task { await vm.deleteMeal(meal) }
