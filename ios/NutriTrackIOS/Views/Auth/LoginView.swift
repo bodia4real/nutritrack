@@ -1,5 +1,6 @@
 import SwiftUI
 import AuthenticationServices
+import GoogleSignIn
 
 struct LoginView: View {
     @Environment(AuthViewModel.self) private var authVM
@@ -126,7 +127,7 @@ struct LoginView: View {
             .clipShape(.rect(cornerRadius: 12))
 
             Button {
-                // Google Sign In – requires GoogleSignIn SDK integration
+                Task { await authVM.signInWithGoogle() }
             } label: {
                 HStack(spacing: 8) {
                     Image(systemName: "g.circle.fill")

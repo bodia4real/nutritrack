@@ -1,6 +1,7 @@
 import Foundation
 import Observation
 import AuthenticationServices
+import GoogleSignIn
 
 @Observable
 @MainActor
@@ -121,6 +122,25 @@ final class AuthViewModel {
         }
 
         isLoading = false
+    }
+
+    func signInWithGoogle() async {
+        guard let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
+              let rootVC = windowScene.windows.first?.rootViewController else {
+            errorMessage = "Cannot present Google Sign In"
+            return
+        }
+
+        do {
+            let result = try await GIDSignIn.sharedInstance.signIn(withPresenting: rootVC)
+            guard let idToken = result.user.idToken?.tokenString else {
+                errorMessage = "Failed to get Google ID token"
+                return
+            }
+            await loginWithGoogle(idToken: idToken)
+        } catch {
+            errorMessage = error.localizedDescription
+        }
     }
 
     func loginWithGoogle(idToken: String) async {
