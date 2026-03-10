@@ -54,6 +54,12 @@ struct AppView: View {
                 HistoryView()
             }
 
+            Tab("Workout", systemImage: "dumbbell.fill", value: .workout) {
+                NavigationStack {
+                    WorkoutTabView()
+                }
+            }
+
             Tab("Settings", systemImage: "gearshape.fill", value: .settings) {
                 NavigationStack {
                     SettingsView()
@@ -65,7 +71,7 @@ struct AppView: View {
 }
 
 enum AppTab: Hashable {
-    case dashboard, search, history, settings
+    case dashboard, search, history, workout, settings
 }
 
 #Preview("Authenticated") {

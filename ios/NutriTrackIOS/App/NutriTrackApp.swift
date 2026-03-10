@@ -1,14 +1,24 @@
 import SwiftUI
+import GoogleSignIn
 
 @main
 struct NutriTrackApp: App {
     @State private var authVM = AuthViewModel()
     @State private var networkMonitor = NetworkMonitor.shared
 
+    init() {
+        GIDSignIn.sharedInstance.configuration = GIDConfiguration(
+            clientID: "118552800581-cva6oe1fvhnrp8s792eb14dmmjhssek4.apps.googleusercontent.com"
+        )
+    }
+
     var body: some Scene {
         WindowGroup {
             AppView()
                 .environment(authVM)
+                .onOpenURL { url in
+                    GIDSignIn.sharedInstance.handle(url)
+                }
                 .overlay(alignment: .top) {
                     if !networkMonitor.isConnected {
                         offlineBanner
