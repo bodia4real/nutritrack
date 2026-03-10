@@ -26,5 +26,8 @@ enum AppConfig {
         static let weeklySummary = "/meals/weekly"
         static let monthlySummary = "/meals/monthly"
         static let coach = "/coach/debrief"
+        static let exercises = "/exercises"
+        static let workouts = "/workouts"
+        static let workoutTemplates = "/workout-templates"
     }
 }
