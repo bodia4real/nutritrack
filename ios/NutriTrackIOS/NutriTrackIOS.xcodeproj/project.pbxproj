@@ -21,6 +21,7 @@
 		84B539892F6116C100536825 /* MacroProgressBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B539662F6116C000536825 /* MacroProgressBar.swift */; };
 		84B5398A2F6116C100536825 /* MacroCoachView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B539622F6116C000536825 /* MacroCoachView.swift */; };
 		84B5398B2F6116C100536825 /* CalorieRingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B539642F6116C000536825 /* CalorieRingView.swift */; };
+		84B53A112F70000200536825 /* CalorieBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B53A102F70000200536825 /* CalorieBarView.swift */; };
 		84B5398C2F6116C100536825 /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B5394C2F6116C000536825 /* AppConfig.swift */; };
 		84B5398D2F6116C100536825 /* ServingSizeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B5396B2F6116C000536825 /* ServingSizeView.swift */; };
 		84B5398E2F6116C100536825 /* RegisterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B539602F6116C000536825 /* RegisterView.swift */; };
@@ -40,6 +41,19 @@
 		84B5399C2F6116C100536825 /* EditProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B539762F6116C000536825 /* EditProfileView.swift */; };
 		84B5399D2F6116C100536825 /* BarcodeScannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B539692F6116C000536825 /* BarcodeScannerView.swift */; };
 		84B5399E2F6116C100536825 /* DashboardViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B5395A2F6116C000536825 /* DashboardViewModel.swift */; };
+		84B539A12F62399E00536825 /* GoogleSignIn in Frameworks */ = {isa = PBXBuildFile; productRef = 84B539A02F62399E00536825 /* GoogleSignIn */; };
+		84B539A32F62399E00536825 /* GoogleSignInSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 84B539A22F62399E00536825 /* GoogleSignInSwift */; };
+		84B539A92F62437E00536825 /* CreateFoodView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B539A82F62437E00536825 /* CreateFoodView.swift */; };
+		84B53A092F70000100536825 /* WorkoutTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B53A022F70000100536825 /* WorkoutTabView.swift */; };
+		84B53A0A2F70000100536825 /* ActiveWorkoutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B53A032F70000100536825 /* ActiveWorkoutView.swift */; };
+		84B53A0B2F70000100536825 /* ExercisePickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B53A042F70000100536825 /* ExercisePickerView.swift */; };
+		84B53A0C2F70000100536825 /* WorkoutHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B53A052F70000100536825 /* WorkoutHistoryView.swift */; };
+		84B53A0D2F70000100536825 /* ExerciseProgressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B53A062F70000100536825 /* ExerciseProgressView.swift */; };
+		84B53A0E2F70000100536825 /* WorkoutTemplateEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B53A072F70000100536825 /* WorkoutTemplateEditorView.swift */; };
+		84B53A0F2F70000100536825 /* WorkoutViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B53A082F70000100536825 /* WorkoutViewModel.swift */; };
+		84B53A122F70000300536825 /* AddWorkoutSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B53A132F70000300536825 /* AddWorkoutSheet.swift */; };
+		84B53A142F70000300536825 /* AddExerciseChoiceSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B53A152F70000300536825 /* AddExerciseChoiceSheet.swift */; };
+		84B53A162F70000300536825 /* RestDurationPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B53A172F70000300536825 /* RestDurationPicker.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -78,11 +92,38 @@
 		84B539772F6116C000536825 /* EditTargetsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditTargetsView.swift; sourceTree = "<group>"; };
 		84B539782F6116C000536825 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		84B5397A2F6116C000536825 /* AppView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppView.swift; sourceTree = "<group>"; };
+		84B539A42F623A9600536825 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		84B539A82F62437E00536825 /* CreateFoodView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateFoodView.swift; sourceTree = "<group>"; };
+		84B53A022F70000100536825 /* WorkoutTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutTabView.swift; sourceTree = "<group>"; };
+		84B53A032F70000100536825 /* ActiveWorkoutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActiveWorkoutView.swift; sourceTree = "<group>"; };
+		84B53A042F70000100536825 /* ExercisePickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExercisePickerView.swift; sourceTree = "<group>"; };
+		84B53A052F70000100536825 /* WorkoutHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutHistoryView.swift; sourceTree = "<group>"; };
+		84B53A062F70000100536825 /* ExerciseProgressView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExerciseProgressView.swift; sourceTree = "<group>"; };
+		84B53A072F70000100536825 /* WorkoutTemplateEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutTemplateEditorView.swift; sourceTree = "<group>"; };
+		84B53A082F70000100536825 /* WorkoutViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutViewModel.swift; sourceTree = "<group>"; };
+		84B53A102F70000200536825 /* CalorieBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalorieBarView.swift; sourceTree = "<group>"; };
+		84B53A132F70000300536825 /* AddWorkoutSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddWorkoutSheet.swift; sourceTree = "<group>"; };
+		84B53A152F70000300536825 /* AddExerciseChoiceSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddExerciseChoiceSheet.swift; sourceTree = "<group>"; };
+		84B53A172F70000300536825 /* RestDurationPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RestDurationPicker.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		84B539A72F623B7B00536825 /* Exceptions for "NutriTrackIOS" folder in "NutriTrackIOS" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Assets.xcassets,
+				Info.plist,
+			);
+			target = 84B5393D2F6114CC00536825 /* NutriTrackIOS */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		84B539402F6114CC00536825 /* NutriTrackIOS */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				84B539A72F623B7B00536825 /* Exceptions for "NutriTrackIOS" folder in "NutriTrackIOS" target */,
+			);
 			path = NutriTrackIOS;
 			sourceTree = "<group>";
 		};
@@ -93,6 +134,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				84B539A12F62399E00536825 /* GoogleSignIn in Frameworks */,
+				84B539A32F62399E00536825 /* GoogleSignInSwift in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -152,6 +195,7 @@
 		84B539552F6116C000536825 /* NutriTrackIOS */ = {
 			isa = PBXGroup;
 			children = (
+				84B539A42F623A9600536825 /* Info.plist */,
 				84B539542F6116C000536825 /* Assets.xcassets */,
 			);
 			path = NutriTrackIOS;
@@ -173,6 +217,7 @@
 				84B5395B2F6116C000536825 /* FoodSearchViewModel.swift */,
 				84B5395C2F6116C000536825 /* HistoryViewModel.swift */,
 				84B5395D2F6116C000536825 /* OnboardingViewModel.swift */,
+				84B53A082F70000100536825 /* WorkoutViewModel.swift */,
 			);
 			path = ViewModels;
 			sourceTree = "<group>";
@@ -198,6 +243,7 @@
 			isa = PBXGroup;
 			children = (
 				84B539642F6116C000536825 /* CalorieRingView.swift */,
+				84B53A102F70000200536825 /* CalorieBarView.swift */,
 				84B539652F6116C000536825 /* DashboardView.swift */,
 				84B539662F6116C000536825 /* MacroProgressBar.swift */,
 				84B539672F6116C000536825 /* MealSlotCard.swift */,
@@ -208,6 +254,7 @@
 		84B5396C2F6116C000536825 /* FoodSearch */ = {
 			isa = PBXGroup;
 			children = (
+				84B539A82F62437E00536825 /* CreateFoodView.swift */,
 				84B539692F6116C000536825 /* BarcodeScannerView.swift */,
 				84B5396A2F6116C000536825 /* FoodSearchView.swift */,
 				84B5396B2F6116C000536825 /* ServingSizeView.swift */,
@@ -246,6 +293,22 @@
 			path = Settings;
 			sourceTree = "<group>";
 		};
+		84B53A012F70000100536825 /* Workout */ = {
+			isa = PBXGroup;
+			children = (
+				84B53A132F70000300536825 /* AddWorkoutSheet.swift */,
+				84B53A152F70000300536825 /* AddExerciseChoiceSheet.swift */,
+				84B53A172F70000300536825 /* RestDurationPicker.swift */,
+				84B53A022F70000100536825 /* WorkoutTabView.swift */,
+				84B53A032F70000100536825 /* ActiveWorkoutView.swift */,
+				84B53A042F70000100536825 /* ExercisePickerView.swift */,
+				84B53A052F70000100536825 /* WorkoutHistoryView.swift */,
+				84B53A062F70000100536825 /* ExerciseProgressView.swift */,
+				84B53A072F70000100536825 /* WorkoutTemplateEditorView.swift */,
+			);
+			path = Workout;
+			sourceTree = "<group>";
+		};
 		84B5397B2F6116C000536825 /* Views */ = {
 			isa = PBXGroup;
 			children = (
@@ -255,6 +318,7 @@
 				84B5396C2F6116C000536825 /* FoodSearch */,
 				84B5396F2F6116C000536825 /* History */,
 				84B539752F6116C000536825 /* Onboarding */,
+				84B53A012F70000100536825 /* Workout */,
 				84B539792F6116C000536825 /* Settings */,
 				84B5397A2F6116C000536825 /* AppView.swift */,
 			);
@@ -286,6 +350,8 @@
 			);
 			name = NutriTrackIOS;
 			packageProductDependencies = (
+				84B539A02F62399E00536825 /* GoogleSignIn */,
+				84B539A22F62399E00536825 /* GoogleSignInSwift */,
 			);
 			productName = NutriTrackIOS;
 			productReference = 84B5393E2F6114CC00536825 /* NutriTrackIOS.app */;
@@ -315,6 +381,9 @@
 			);
 			mainGroup = 84B539352F6114CC00536825;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				84B5399F2F62399E00536825 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 84B5393F2F6114CC00536825 /* Products */;
 			projectDirPath = "";
@@ -350,16 +419,28 @@
 				84B5397F2F6116C100536825 /* AppView.swift in Sources */,
 				84B539802F6116C100536825 /* FoodSearchViewModel.swift in Sources */,
 				84B539812F6116C100536825 /* SettingsView.swift in Sources */,
+				84B53A092F70000100536825 /* WorkoutTabView.swift in Sources */,
+				84B53A0A2F70000100536825 /* ActiveWorkoutView.swift in Sources */,
+				84B53A0B2F70000100536825 /* ExercisePickerView.swift in Sources */,
+				84B53A0C2F70000100536825 /* WorkoutHistoryView.swift in Sources */,
+				84B53A0D2F70000100536825 /* ExerciseProgressView.swift in Sources */,
+				84B53A0E2F70000100536825 /* WorkoutTemplateEditorView.swift in Sources */,
+				84B53A0F2F70000100536825 /* WorkoutViewModel.swift in Sources */,
+				84B53A122F70000300536825 /* AddWorkoutSheet.swift in Sources */,
+				84B53A142F70000300536825 /* AddExerciseChoiceSheet.swift in Sources */,
+				84B53A162F70000300536825 /* RestDurationPicker.swift in Sources */,
 				84B539822F6116C100536825 /* TrendChartsView.swift in Sources */,
 				84B539832F6116C100536825 /* LoginView.swift in Sources */,
 				84B539842F6116C100536825 /* TargetsReviewView.swift in Sources */,
 				84B539852F6116C100536825 /* HistoryView.swift in Sources */,
 				84B539862F6116C100536825 /* NutriTrackApp.swift in Sources */,
+				84B539A92F62437E00536825 /* CreateFoodView.swift in Sources */,
 				84B539872F6116C100536825 /* DashboardView.swift in Sources */,
 				84B539882F6116C100536825 /* GoalSelectionView.swift in Sources */,
 				84B539892F6116C100536825 /* MacroProgressBar.swift in Sources */,
 				84B5398A2F6116C100536825 /* MacroCoachView.swift in Sources */,
 				84B5398B2F6116C100536825 /* CalorieRingView.swift in Sources */,
+				84B53A112F70000200536825 /* CalorieBarView.swift in Sources */,
 				84B5398C2F6116C100536825 /* AppConfig.swift in Sources */,
 				84B5398D2F6116C100536825 /* ServingSizeView.swift in Sources */,
 				84B5398E2F6116C100536825 /* RegisterView.swift in Sources */,
@@ -513,6 +594,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = NutriTrackIOS/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -544,6 +626,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = NutriTrackIOS/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -588,6 +671,30 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		84B5399F2F62399E00536825 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/google/GoogleSignIn-iOS";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 9.1.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		84B539A02F62399E00536825 /* GoogleSignIn */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 84B5399F2F62399E00536825 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */;
+			productName = GoogleSignIn;
+		};
+		84B539A22F62399E00536825 /* GoogleSignInSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 84B5399F2F62399E00536825 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */;
+			productName = GoogleSignInSwift;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 84B539362F6114CC00536825 /* Project object */;
 }
