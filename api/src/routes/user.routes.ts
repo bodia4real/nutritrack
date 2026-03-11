@@ -33,6 +33,72 @@ const targetsSchema = z.object({
 });
 
 router.post(
+  '/onboarding',
+  authMiddleware,
+  async (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
+    try {
+      const { goal, age, weight, height, activity_level, dietary_preferences, targets } = req.body;
+
+      await prisma.userProfile.upsert({
+        where: { user_id: req.user!.id },
+        create: {
+          user_id: req.user!.id,
+          age,
+          weight_kg: weight,
+          height_cm: height,
+          activity_level: activity_level || 'moderately_active',
+          goal: goal || 'lose_weight',
+          dietary_preferences: dietary_preferences || [],
+        },
+        update: {
+          age,
+          weight_kg: weight,
+          height_cm: height,
+          activity_level: activity_level || 'moderately_active',
+          goal: goal || 'lose_weight',
+          dietary_preferences: dietary_preferences || [],
+        },
+      });
+
+      await prisma.userTargets.upsert({
+        where: { user_id: req.user!.id },
+        create: {
+          user_id: req.user!.id,
+          daily_calories: targets?.calories || 2000,
+          protein_g: targets?.protein || 150,
+          carbs_g: targets?.carbs || 200,
+          fat_g: targets?.fat || 67,
+          is_auto_calculated: false,
+        },
+        update: {
+          daily_calories: targets?.calories || 2000,
+          protein_g: targets?.protein || 150,
+          carbs_g: targets?.carbs || 200,
+          fat_g: targets?.fat || 67,
+        },
+      });
+
+      const user = await prisma.user.update({
+        where: { id: req.user!.id },
+        data: { onboarding_complete: true },
+      });
+
+      res.json({
+        success: true,
+        data: {
+          id: user.id,
+          email: user.email,
+          name: user.name || '',
+          onboardingComplete: true,
+        },
+      });
+    } catch (err) {
+      next(err);
+    }
+  },
+);
+
+router.post(
   '/profile',
   authMiddleware,
   validate({ body: profileSchema }),
