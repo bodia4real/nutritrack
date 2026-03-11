@@ -1,0 +1,593 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		84B5397E2F6116C100536825 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 84B539542F6116C000536825 /* Assets.xcassets */; };
+		84B5397F2F6116C100536825 /* AppView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B5397A2F6116C000536825 /* AppView.swift */; };
+		84B539802F6116C100536825 /* FoodSearchViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B5395B2F6116C000536825 /* FoodSearchViewModel.swift */; };
+		84B539812F6116C100536825 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B539782F6116C000536825 /* SettingsView.swift */; };
+		84B539822F6116C100536825 /* TrendChartsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B5396E2F6116C000536825 /* TrendChartsView.swift */; };
+		84B539832F6116C100536825 /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B5395F2F6116C000536825 /* LoginView.swift */; };
+		84B539842F6116C100536825 /* TargetsReviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B539742F6116C000536825 /* TargetsReviewView.swift */; };
+		84B539852F6116C100536825 /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B5396D2F6116C000536825 /* HistoryView.swift */; };
+		84B539862F6116C100536825 /* NutriTrackApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B5394D2F6116C000536825 /* NutriTrackApp.swift */; };
+		84B539872F6116C100536825 /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B539652F6116C000536825 /* DashboardView.swift */; };
+		84B539882F6116C100536825 /* GoalSelectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B539722F6116C000536825 /* GoalSelectionView.swift */; };
+		84B539892F6116C100536825 /* MacroProgressBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B539662F6116C000536825 /* MacroProgressBar.swift */; };
+		84B5398A2F6116C100536825 /* MacroCoachView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B539622F6116C000536825 /* MacroCoachView.swift */; };
+		84B5398B2F6116C100536825 /* CalorieRingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B539642F6116C000536825 /* CalorieRingView.swift */; };
+		84B5398C2F6116C100536825 /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B5394C2F6116C000536825 /* AppConfig.swift */; };
+		84B5398D2F6116C100536825 /* ServingSizeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B5396B2F6116C000536825 /* ServingSizeView.swift */; };
+		84B5398E2F6116C100536825 /* RegisterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B539602F6116C000536825 /* RegisterView.swift */; };
+		84B5398F2F6116C100536825 /* MealSlotCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B539672F6116C000536825 /* MealSlotCard.swift */; };
+		84B539902F6116C100536825 /* EditTargetsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B539772F6116C000536825 /* EditTargetsView.swift */; };
+		84B539912F6116C100536825 /* OnboardingFlow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B539732F6116C000536825 /* OnboardingFlow.swift */; };
+		84B539922F6116C100536825 /* DietaryPreferencesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B539712F6116C000536825 /* DietaryPreferencesView.swift */; };
+		84B539932F6116C100536825 /* NetworkManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B539512F6116C000536825 /* NetworkManager.swift */; };
+		84B539942F6116C100536825 /* OnboardingViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B5395D2F6116C000536825 /* OnboardingViewModel.swift */; };
+		84B539952F6116C100536825 /* FoodSearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B5396A2F6116C000536825 /* FoodSearchView.swift */; };
+		84B539962F6116C100536825 /* HistoryViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B5395C2F6116C000536825 /* HistoryViewModel.swift */; };
+		84B539972F6116C100536825 /* BodyStatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B539702F6116C000536825 /* BodyStatsView.swift */; };
+		84B539982F6116C100536825 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B5394F2F6116C000536825 /* Models.swift */; };
+		84B539992F6116C100536825 /* NetworkMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B539572F6116C000536825 /* NetworkMonitor.swift */; };
+		84B5399A2F6116C100536825 /* TokenStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B539522F6116C000536825 /* TokenStore.swift */; };
+		84B5399B2F6116C100536825 /* AuthViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B539592F6116C000536825 /* AuthViewModel.swift */; };
+		84B5399C2F6116C100536825 /* EditProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B539762F6116C000536825 /* EditProfileView.swift */; };
+		84B5399D2F6116C100536825 /* BarcodeScannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B539692F6116C000536825 /* BarcodeScannerView.swift */; };
+		84B5399E2F6116C100536825 /* DashboardViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B5395A2F6116C000536825 /* DashboardViewModel.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		84B5393E2F6114CC00536825 /* NutriTrackIOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NutriTrackIOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		84B5394C2F6116C000536825 /* AppConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfig.swift; sourceTree = "<group>"; };
+		84B5394D2F6116C000536825 /* NutriTrackApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NutriTrackApp.swift; sourceTree = "<group>"; };
+		84B5394F2F6116C000536825 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		84B539512F6116C000536825 /* NetworkManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkManager.swift; sourceTree = "<group>"; };
+		84B539522F6116C000536825 /* TokenStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TokenStore.swift; sourceTree = "<group>"; };
+		84B539542F6116C000536825 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		84B539562F6116C000536825 /* NutriTrackIOS.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = NutriTrackIOS.xcodeproj; sourceTree = "<group>"; };
+		84B539572F6116C000536825 /* NetworkMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkMonitor.swift; sourceTree = "<group>"; };
+		84B539592F6116C000536825 /* AuthViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthViewModel.swift; sourceTree = "<group>"; };
+		84B5395A2F6116C000536825 /* DashboardViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardViewModel.swift; sourceTree = "<group>"; };
+		84B5395B2F6116C000536825 /* FoodSearchViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoodSearchViewModel.swift; sourceTree = "<group>"; };
+		84B5395C2F6116C000536825 /* HistoryViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryViewModel.swift; sourceTree = "<group>"; };
+		84B5395D2F6116C000536825 /* OnboardingViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingViewModel.swift; sourceTree = "<group>"; };
+		84B5395F2F6116C000536825 /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
+		84B539602F6116C000536825 /* RegisterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegisterView.swift; sourceTree = "<group>"; };
+		84B539622F6116C000536825 /* MacroCoachView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacroCoachView.swift; sourceTree = "<group>"; };
+		84B539642F6116C000536825 /* CalorieRingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalorieRingView.swift; sourceTree = "<group>"; };
+		84B539652F6116C000536825 /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
+		84B539662F6116C000536825 /* MacroProgressBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacroProgressBar.swift; sourceTree = "<group>"; };
+		84B539672F6116C000536825 /* MealSlotCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MealSlotCard.swift; sourceTree = "<group>"; };
+		84B539692F6116C000536825 /* BarcodeScannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarcodeScannerView.swift; sourceTree = "<group>"; };
+		84B5396A2F6116C000536825 /* FoodSearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoodSearchView.swift; sourceTree = "<group>"; };
+		84B5396B2F6116C000536825 /* ServingSizeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServingSizeView.swift; sourceTree = "<group>"; };
+		84B5396D2F6116C000536825 /* HistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryView.swift; sourceTree = "<group>"; };
+		84B5396E2F6116C000536825 /* TrendChartsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrendChartsView.swift; sourceTree = "<group>"; };
+		84B539702F6116C000536825 /* BodyStatsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BodyStatsView.swift; sourceTree = "<group>"; };
+		84B539712F6116C000536825 /* DietaryPreferencesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DietaryPreferencesView.swift; sourceTree = "<group>"; };
+		84B539722F6116C000536825 /* GoalSelectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalSelectionView.swift; sourceTree = "<group>"; };
+		84B539732F6116C000536825 /* OnboardingFlow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingFlow.swift; sourceTree = "<group>"; };
+		84B539742F6116C000536825 /* TargetsReviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TargetsReviewView.swift; sourceTree = "<group>"; };
+		84B539762F6116C000536825 /* EditProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditProfileView.swift; sourceTree = "<group>"; };
+		84B539772F6116C000536825 /* EditTargetsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditTargetsView.swift; sourceTree = "<group>"; };
+		84B539782F6116C000536825 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		84B5397A2F6116C000536825 /* AppView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		84B539402F6114CC00536825 /* NutriTrackIOS */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = NutriTrackIOS;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		84B5393B2F6114CC00536825 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		84B539352F6114CC00536825 = {
+			isa = PBXGroup;
+			children = (
+				84B5394E2F6116C000536825 /* App */,
+				84B539502F6116C000536825 /* Models */,
+				84B539532F6116C000536825 /* Network */,
+				84B539552F6116C000536825 /* NutriTrackIOS */,
+				84B539562F6116C000536825 /* NutriTrackIOS.xcodeproj */,
+				84B539582F6116C000536825 /* Utils */,
+				84B5395E2F6116C000536825 /* ViewModels */,
+				84B5397B2F6116C000536825 /* Views */,
+				84B539402F6114CC00536825 /* NutriTrackIOS */,
+				84B5393F2F6114CC00536825 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		84B5393F2F6114CC00536825 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				84B5393E2F6114CC00536825 /* NutriTrackIOS.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		84B5394E2F6116C000536825 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				84B5394C2F6116C000536825 /* AppConfig.swift */,
+				84B5394D2F6116C000536825 /* NutriTrackApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		84B539502F6116C000536825 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				84B5394F2F6116C000536825 /* Models.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		84B539532F6116C000536825 /* Network */ = {
+			isa = PBXGroup;
+			children = (
+				84B539512F6116C000536825 /* NetworkManager.swift */,
+				84B539522F6116C000536825 /* TokenStore.swift */,
+			);
+			path = Network;
+			sourceTree = "<group>";
+		};
+		84B539552F6116C000536825 /* NutriTrackIOS */ = {
+			isa = PBXGroup;
+			children = (
+				84B539542F6116C000536825 /* Assets.xcassets */,
+			);
+			path = NutriTrackIOS;
+			sourceTree = "<group>";
+		};
+		84B539582F6116C000536825 /* Utils */ = {
+			isa = PBXGroup;
+			children = (
+				84B539572F6116C000536825 /* NetworkMonitor.swift */,
+			);
+			path = Utils;
+			sourceTree = "<group>";
+		};
+		84B5395E2F6116C000536825 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				84B539592F6116C000536825 /* AuthViewModel.swift */,
+				84B5395A2F6116C000536825 /* DashboardViewModel.swift */,
+				84B5395B2F6116C000536825 /* FoodSearchViewModel.swift */,
+				84B5395C2F6116C000536825 /* HistoryViewModel.swift */,
+				84B5395D2F6116C000536825 /* OnboardingViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		84B539612F6116C000536825 /* Auth */ = {
+			isa = PBXGroup;
+			children = (
+				84B5395F2F6116C000536825 /* LoginView.swift */,
+				84B539602F6116C000536825 /* RegisterView.swift */,
+			);
+			path = Auth;
+			sourceTree = "<group>";
+		};
+		84B539632F6116C000536825 /* Coach */ = {
+			isa = PBXGroup;
+			children = (
+				84B539622F6116C000536825 /* MacroCoachView.swift */,
+			);
+			path = Coach;
+			sourceTree = "<group>";
+		};
+		84B539682F6116C000536825 /* Dashboard */ = {
+			isa = PBXGroup;
+			children = (
+				84B539642F6116C000536825 /* CalorieRingView.swift */,
+				84B539652F6116C000536825 /* DashboardView.swift */,
+				84B539662F6116C000536825 /* MacroProgressBar.swift */,
+				84B539672F6116C000536825 /* MealSlotCard.swift */,
+			);
+			path = Dashboard;
+			sourceTree = "<group>";
+		};
+		84B5396C2F6116C000536825 /* FoodSearch */ = {
+			isa = PBXGroup;
+			children = (
+				84B539692F6116C000536825 /* BarcodeScannerView.swift */,
+				84B5396A2F6116C000536825 /* FoodSearchView.swift */,
+				84B5396B2F6116C000536825 /* ServingSizeView.swift */,
+			);
+			path = FoodSearch;
+			sourceTree = "<group>";
+		};
+		84B5396F2F6116C000536825 /* History */ = {
+			isa = PBXGroup;
+			children = (
+				84B5396D2F6116C000536825 /* HistoryView.swift */,
+				84B5396E2F6116C000536825 /* TrendChartsView.swift */,
+			);
+			path = History;
+			sourceTree = "<group>";
+		};
+		84B539752F6116C000536825 /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				84B539702F6116C000536825 /* BodyStatsView.swift */,
+				84B539712F6116C000536825 /* DietaryPreferencesView.swift */,
+				84B539722F6116C000536825 /* GoalSelectionView.swift */,
+				84B539732F6116C000536825 /* OnboardingFlow.swift */,
+				84B539742F6116C000536825 /* TargetsReviewView.swift */,
+			);
+			path = Onboarding;
+			sourceTree = "<group>";
+		};
+		84B539792F6116C000536825 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				84B539762F6116C000536825 /* EditProfileView.swift */,
+				84B539772F6116C000536825 /* EditTargetsView.swift */,
+				84B539782F6116C000536825 /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		84B5397B2F6116C000536825 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				84B539612F6116C000536825 /* Auth */,
+				84B539632F6116C000536825 /* Coach */,
+				84B539682F6116C000536825 /* Dashboard */,
+				84B5396C2F6116C000536825 /* FoodSearch */,
+				84B5396F2F6116C000536825 /* History */,
+				84B539752F6116C000536825 /* Onboarding */,
+				84B539792F6116C000536825 /* Settings */,
+				84B5397A2F6116C000536825 /* AppView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		84B5397C2F6116C000536825 /* Products */ = {
+			isa = PBXGroup;
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		84B5393D2F6114CC00536825 /* NutriTrackIOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 84B539492F6114CE00536825 /* Build configuration list for PBXNativeTarget "NutriTrackIOS" */;
+			buildPhases = (
+				84B5393A2F6114CC00536825 /* Sources */,
+				84B5393B2F6114CC00536825 /* Frameworks */,
+				84B5393C2F6114CC00536825 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				84B539402F6114CC00536825 /* NutriTrackIOS */,
+			);
+			name = NutriTrackIOS;
+			packageProductDependencies = (
+			);
+			productName = NutriTrackIOS;
+			productReference = 84B5393E2F6114CC00536825 /* NutriTrackIOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		84B539362F6114CC00536825 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2630;
+				LastUpgradeCheck = 2630;
+				TargetAttributes = {
+					84B5393D2F6114CC00536825 = {
+						CreatedOnToolsVersion = 26.3;
+					};
+				};
+			};
+			buildConfigurationList = 84B539392F6114CC00536825 /* Build configuration list for PBXProject "NutriTrackIOS" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 84B539352F6114CC00536825;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 84B5393F2F6114CC00536825 /* Products */;
+			projectDirPath = "";
+			projectReferences = (
+				{
+					ProductGroup = 84B5397C2F6116C000536825 /* Products */;
+					ProjectRef = 84B539562F6116C000536825 /* NutriTrackIOS.xcodeproj */;
+				},
+			);
+			projectRoot = "";
+			targets = (
+				84B5393D2F6114CC00536825 /* NutriTrackIOS */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		84B5393C2F6114CC00536825 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				84B5397E2F6116C100536825 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		84B5393A2F6114CC00536825 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				84B5397F2F6116C100536825 /* AppView.swift in Sources */,
+				84B539802F6116C100536825 /* FoodSearchViewModel.swift in Sources */,
+				84B539812F6116C100536825 /* SettingsView.swift in Sources */,
+				84B539822F6116C100536825 /* TrendChartsView.swift in Sources */,
+				84B539832F6116C100536825 /* LoginView.swift in Sources */,
+				84B539842F6116C100536825 /* TargetsReviewView.swift in Sources */,
+				84B539852F6116C100536825 /* HistoryView.swift in Sources */,
+				84B539862F6116C100536825 /* NutriTrackApp.swift in Sources */,
+				84B539872F6116C100536825 /* DashboardView.swift in Sources */,
+				84B539882F6116C100536825 /* GoalSelectionView.swift in Sources */,
+				84B539892F6116C100536825 /* MacroProgressBar.swift in Sources */,
+				84B5398A2F6116C100536825 /* MacroCoachView.swift in Sources */,
+				84B5398B2F6116C100536825 /* CalorieRingView.swift in Sources */,
+				84B5398C2F6116C100536825 /* AppConfig.swift in Sources */,
+				84B5398D2F6116C100536825 /* ServingSizeView.swift in Sources */,
+				84B5398E2F6116C100536825 /* RegisterView.swift in Sources */,
+				84B5398F2F6116C100536825 /* MealSlotCard.swift in Sources */,
+				84B539902F6116C100536825 /* EditTargetsView.swift in Sources */,
+				84B539912F6116C100536825 /* OnboardingFlow.swift in Sources */,
+				84B539922F6116C100536825 /* DietaryPreferencesView.swift in Sources */,
+				84B539932F6116C100536825 /* NetworkManager.swift in Sources */,
+				84B539942F6116C100536825 /* OnboardingViewModel.swift in Sources */,
+				84B539952F6116C100536825 /* FoodSearchView.swift in Sources */,
+				84B539962F6116C100536825 /* HistoryViewModel.swift in Sources */,
+				84B539972F6116C100536825 /* BodyStatsView.swift in Sources */,
+				84B539982F6116C100536825 /* Models.swift in Sources */,
+				84B539992F6116C100536825 /* NetworkMonitor.swift in Sources */,
+				84B5399A2F6116C100536825 /* TokenStore.swift in Sources */,
+				84B5399B2F6116C100536825 /* AuthViewModel.swift in Sources */,
+				84B5399C2F6116C100536825 /* EditProfileView.swift in Sources */,
+				84B5399D2F6116C100536825 /* BarcodeScannerView.swift in Sources */,
+				84B5399E2F6116C100536825 /* DashboardViewModel.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		84B539472F6114CE00536825 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		84B539482F6114CE00536825 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		84B5394A2F6114CE00536825 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = myself.NutriTrackIOS;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		84B5394B2F6114CE00536825 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = myself.NutriTrackIOS;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		84B539392F6114CC00536825 /* Build configuration list for PBXProject "NutriTrackIOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				84B539472F6114CE00536825 /* Debug */,
+				84B539482F6114CE00536825 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		84B539492F6114CE00536825 /* Build configuration list for PBXNativeTarget "NutriTrackIOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				84B5394A2F6114CE00536825 /* Debug */,
+				84B5394B2F6114CE00536825 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 84B539362F6114CC00536825 /* Project object */;
+}
