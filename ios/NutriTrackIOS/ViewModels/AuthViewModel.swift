@@ -33,7 +33,7 @@ final class AuthViewModel {
             if let user = response.data {
                 currentUser = user
                 isAuthenticated = true
-                needsOnboarding = !user.onboardingComplete
+                needsOnboarding = !(user.onboardingComplete ?? false)
             }
         } catch {
             TokenStore.shared.clear()
@@ -57,7 +57,7 @@ final class AuthViewModel {
                 TokenStore.shared.save(auth.token)
                 currentUser = auth.user
                 isAuthenticated = true
-                needsOnboarding = !auth.user.onboardingComplete
+                needsOnboarding = !(auth.user.onboardingComplete ?? false)
             }
         } catch {
             errorMessage = error.localizedDescription
@@ -114,7 +114,7 @@ final class AuthViewModel {
                 TokenStore.shared.save(auth.token)
                 currentUser = auth.user
                 isAuthenticated = true
-                needsOnboarding = !auth.user.onboardingComplete
+                needsOnboarding = !(auth.user.onboardingComplete ?? false)
             }
         } catch {
             errorMessage = error.localizedDescription
@@ -139,7 +139,7 @@ final class AuthViewModel {
                 TokenStore.shared.save(auth.token)
                 currentUser = auth.user
                 isAuthenticated = true
-                needsOnboarding = !auth.user.onboardingComplete
+                needsOnboarding = !(auth.user.onboardingComplete ?? false)
             }
         } catch {
             errorMessage = error.localizedDescription

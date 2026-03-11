@@ -23,17 +23,10 @@ struct RegisterRequest: Codable {
 struct User: Codable, Identifiable {
     let id: String
     let email: String
-    let name: String
+    let name: String?
     let avatarURL: String?
-    let onboardingComplete: Bool
+    let onboardingComplete: Bool?
     let createdAt: String?
-
-    enum CodingKeys: String, CodingKey {
-        case id = "_id"
-        case email, name
-        case avatarURL = "avatarUrl"
-        case onboardingComplete, createdAt
-    }
 }
 
 struct UserProfile: Codable {
@@ -158,7 +151,7 @@ struct Targets: Codable {
 
 // MARK: - Food
 
-struct Food: Codable, Identifiable {
+struct Food: Codable, Identifiable, Hashable {
     let id: String
     let name: String
     let brand: String?
