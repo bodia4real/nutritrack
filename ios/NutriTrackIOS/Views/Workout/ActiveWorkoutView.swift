@@ -10,6 +10,7 @@ struct ActiveWorkoutView: View {
     @State private var showExercisePicker = false
     @State private var activeExercises: [Exercise] = []
     @State private var setInputs: [String: SetInput] = [:]
+    /// Grey placeholder text per set from last workout (e.g. "65" kg, "8" reps)
     @State private var lastWorkoutPlaceholders: [String: [Int: (weight: String, reps: String)]] = [:]
     @State private var expectedSetsPerExercise: [String: Int] = [:]
     @State private var elapsedSeconds: Int = 0
