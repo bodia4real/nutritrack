@@ -16,6 +16,7 @@ const router = Router();
 const registerSchema = z.object({
   email: z.string().email(),
   password: z.string().min(8, 'Password must be at least 8 characters'),
+  name: z.string().min(1).optional(),
 });
 
 const loginSchema = z.object({
@@ -28,7 +29,7 @@ router.post(
   validate({ body: registerSchema }),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const { email, password } = req.body;
+      const { email, password, name } = req.body;
 
       const existing = await prisma.user.findUnique({ where: { email } });
       if (existing) {
@@ -40,6 +41,7 @@ router.post(
         data: {
           email,
           password_hash,
+          name: name || null,
           auth_provider: 'email',
         },
       });
@@ -47,8 +49,16 @@ router.post(
       const token = generateToken(user.id);
 
       res.status(201).json({
-        token,
-        user: { id: user.id, email: user.email },
+        success: true,
+        data: {
+          token,
+          user: {
+            id: user.id,
+            email: user.email,
+            name: user.name || '',
+            onboardingComplete: !!user.onboarding_complete,
+          },
+        },
       });
     } catch (err) {
       next(err);
@@ -76,8 +86,16 @@ router.post(
       const token = generateToken(user.id);
 
       res.json({
-        token,
-        user: { id: user.id, email: user.email },
+        success: true,
+        data: {
+          token,
+          user: {
+            id: user.id,
+            email: user.email,
+            name: user.name || '',
+            onboardingComplete: !!user.onboarding_complete,
+          },
+        },
       });
     } catch (err) {
       next(err);
@@ -100,10 +118,13 @@ router.get(
       }
 
       res.json({
-        id: user.id,
-        email: user.email,
-        subscription_status: user.subscription_status,
-        has_profile: !!user.profile,
+        success: true,
+        data: {
+          id: user.id,
+          email: user.email,
+          name: user.name || '',
+          onboardingComplete: !!user.onboarding_complete,
+        },
       });
     } catch (err) {
       next(err);
