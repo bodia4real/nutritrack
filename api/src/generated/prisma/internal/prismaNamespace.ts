@@ -1196,9 +1196,11 @@ export const UserScalarFieldEnum = {
   id: 'id',
   email: 'email',
   password_hash: 'password_hash',
+  name: 'name',
   auth_provider: 'auth_provider',
   provider_id: 'provider_id',
   subscription_status: 'subscription_status',
+  onboarding_complete: 'onboarding_complete',
   device_token: 'device_token',
   last_meal_logged_at: 'last_meal_logged_at',
   debrief_sent_today: 'debrief_sent_today',
@@ -1419,6 +1421,13 @@ export type ListEnumSubscriptionStatusFieldRefInput<$PrismaModel> = FieldRefInpu
 
 
 /**
+ * Reference to a field of type 'Boolean'
+ */
+export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+    
+
+
+/**
  * Reference to a field of type 'DateTime'
  */
 export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
@@ -1429,13 +1438,6 @@ export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel
  * Reference to a field of type 'DateTime[]'
  */
 export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
-    
-
-
-/**
- * Reference to a field of type 'Boolean'
- */
-export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
     
 
 

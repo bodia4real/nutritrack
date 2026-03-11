@@ -28,9 +28,11 @@ export type UserMinAggregateOutputType = {
   id: string | null
   email: string | null
   password_hash: string | null
+  name: string | null
   auth_provider: $Enums.AuthProvider | null
   provider_id: string | null
   subscription_status: $Enums.SubscriptionStatus | null
+  onboarding_complete: boolean | null
   device_token: string | null
   last_meal_logged_at: Date | null
   debrief_sent_today: boolean | null
@@ -42,9 +44,11 @@ export type UserMaxAggregateOutputType = {
   id: string | null
   email: string | null
   password_hash: string | null
+  name: string | null
   auth_provider: $Enums.AuthProvider | null
   provider_id: string | null
   subscription_status: $Enums.SubscriptionStatus | null
+  onboarding_complete: boolean | null
   device_token: string | null
   last_meal_logged_at: Date | null
   debrief_sent_today: boolean | null
@@ -56,9 +60,11 @@ export type UserCountAggregateOutputType = {
   id: number
   email: number
   password_hash: number
+  name: number
   auth_provider: number
   provider_id: number
   subscription_status: number
+  onboarding_complete: number
   device_token: number
   last_meal_logged_at: number
   debrief_sent_today: number
@@ -72,9 +78,11 @@ export type UserMinAggregateInputType = {
   id?: true
   email?: true
   password_hash?: true
+  name?: true
   auth_provider?: true
   provider_id?: true
   subscription_status?: true
+  onboarding_complete?: true
   device_token?: true
   last_meal_logged_at?: true
   debrief_sent_today?: true
@@ -86,9 +94,11 @@ export type UserMaxAggregateInputType = {
   id?: true
   email?: true
   password_hash?: true
+  name?: true
   auth_provider?: true
   provider_id?: true
   subscription_status?: true
+  onboarding_complete?: true
   device_token?: true
   last_meal_logged_at?: true
   debrief_sent_today?: true
@@ -100,9 +110,11 @@ export type UserCountAggregateInputType = {
   id?: true
   email?: true
   password_hash?: true
+  name?: true
   auth_provider?: true
   provider_id?: true
   subscription_status?: true
+  onboarding_complete?: true
   device_token?: true
   last_meal_logged_at?: true
   debrief_sent_today?: true
@@ -187,9 +199,11 @@ export type UserGroupByOutputType = {
   id: string
   email: string | null
   password_hash: string | null
+  name: string | null
   auth_provider: $Enums.AuthProvider
   provider_id: string | null
   subscription_status: $Enums.SubscriptionStatus
+  onboarding_complete: boolean
   device_token: string | null
   last_meal_logged_at: Date | null
   debrief_sent_today: boolean
@@ -222,9 +236,11 @@ export type UserWhereInput = {
   id?: Prisma.StringFilter<"User"> | string
   email?: Prisma.StringNullableFilter<"User"> | string | null
   password_hash?: Prisma.StringNullableFilter<"User"> | string | null
+  name?: Prisma.StringNullableFilter<"User"> | string | null
   auth_provider?: Prisma.EnumAuthProviderFilter<"User"> | $Enums.AuthProvider
   provider_id?: Prisma.StringNullableFilter<"User"> | string | null
   subscription_status?: Prisma.EnumSubscriptionStatusFilter<"User"> | $Enums.SubscriptionStatus
+  onboarding_complete?: Prisma.BoolFilter<"User"> | boolean
   device_token?: Prisma.StringNullableFilter<"User"> | string | null
   last_meal_logged_at?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   debrief_sent_today?: Prisma.BoolFilter<"User"> | boolean
@@ -243,9 +259,11 @@ export type UserOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   email?: Prisma.SortOrderInput | Prisma.SortOrder
   password_hash?: Prisma.SortOrderInput | Prisma.SortOrder
+  name?: Prisma.SortOrderInput | Prisma.SortOrder
   auth_provider?: Prisma.SortOrder
   provider_id?: Prisma.SortOrderInput | Prisma.SortOrder
   subscription_status?: Prisma.SortOrder
+  onboarding_complete?: Prisma.SortOrder
   device_token?: Prisma.SortOrderInput | Prisma.SortOrder
   last_meal_logged_at?: Prisma.SortOrderInput | Prisma.SortOrder
   debrief_sent_today?: Prisma.SortOrder
@@ -267,9 +285,11 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.UserWhereInput[]
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   password_hash?: Prisma.StringNullableFilter<"User"> | string | null
+  name?: Prisma.StringNullableFilter<"User"> | string | null
   auth_provider?: Prisma.EnumAuthProviderFilter<"User"> | $Enums.AuthProvider
   provider_id?: Prisma.StringNullableFilter<"User"> | string | null
   subscription_status?: Prisma.EnumSubscriptionStatusFilter<"User"> | $Enums.SubscriptionStatus
+  onboarding_complete?: Prisma.BoolFilter<"User"> | boolean
   device_token?: Prisma.StringNullableFilter<"User"> | string | null
   last_meal_logged_at?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   debrief_sent_today?: Prisma.BoolFilter<"User"> | boolean
@@ -288,9 +308,11 @@ export type UserOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   email?: Prisma.SortOrderInput | Prisma.SortOrder
   password_hash?: Prisma.SortOrderInput | Prisma.SortOrder
+  name?: Prisma.SortOrderInput | Prisma.SortOrder
   auth_provider?: Prisma.SortOrder
   provider_id?: Prisma.SortOrderInput | Prisma.SortOrder
   subscription_status?: Prisma.SortOrder
+  onboarding_complete?: Prisma.SortOrder
   device_token?: Prisma.SortOrderInput | Prisma.SortOrder
   last_meal_logged_at?: Prisma.SortOrderInput | Prisma.SortOrder
   debrief_sent_today?: Prisma.SortOrder
@@ -308,9 +330,11 @@ export type UserScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"User"> | string
   email?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   password_hash?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  name?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   auth_provider?: Prisma.EnumAuthProviderWithAggregatesFilter<"User"> | $Enums.AuthProvider
   provider_id?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   subscription_status?: Prisma.EnumSubscriptionStatusWithAggregatesFilter<"User"> | $Enums.SubscriptionStatus
+  onboarding_complete?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   device_token?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   last_meal_logged_at?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
   debrief_sent_today?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
@@ -322,9 +346,11 @@ export type UserCreateInput = {
   id?: string
   email?: string | null
   password_hash?: string | null
+  name?: string | null
   auth_provider: $Enums.AuthProvider
   provider_id?: string | null
   subscription_status?: $Enums.SubscriptionStatus
+  onboarding_complete?: boolean
   device_token?: string | null
   last_meal_logged_at?: Date | string | null
   debrief_sent_today?: boolean
@@ -343,9 +369,11 @@ export type UserUncheckedCreateInput = {
   id?: string
   email?: string | null
   password_hash?: string | null
+  name?: string | null
   auth_provider: $Enums.AuthProvider
   provider_id?: string | null
   subscription_status?: $Enums.SubscriptionStatus
+  onboarding_complete?: boolean
   device_token?: string | null
   last_meal_logged_at?: Date | string | null
   debrief_sent_today?: boolean
@@ -364,9 +392,11 @@ export type UserUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   auth_provider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
   provider_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   subscription_status?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  onboarding_complete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   device_token?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   last_meal_logged_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   debrief_sent_today?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -385,9 +415,11 @@ export type UserUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   auth_provider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
   provider_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   subscription_status?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  onboarding_complete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   device_token?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   last_meal_logged_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   debrief_sent_today?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -406,9 +438,11 @@ export type UserCreateManyInput = {
   id?: string
   email?: string | null
   password_hash?: string | null
+  name?: string | null
   auth_provider: $Enums.AuthProvider
   provider_id?: string | null
   subscription_status?: $Enums.SubscriptionStatus
+  onboarding_complete?: boolean
   device_token?: string | null
   last_meal_logged_at?: Date | string | null
   debrief_sent_today?: boolean
@@ -420,9 +454,11 @@ export type UserUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   auth_provider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
   provider_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   subscription_status?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  onboarding_complete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   device_token?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   last_meal_logged_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   debrief_sent_today?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -434,9 +470,11 @@ export type UserUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   auth_provider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
   provider_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   subscription_status?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  onboarding_complete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   device_token?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   last_meal_logged_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   debrief_sent_today?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -448,9 +486,11 @@ export type UserCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   email?: Prisma.SortOrder
   password_hash?: Prisma.SortOrder
+  name?: Prisma.SortOrder
   auth_provider?: Prisma.SortOrder
   provider_id?: Prisma.SortOrder
   subscription_status?: Prisma.SortOrder
+  onboarding_complete?: Prisma.SortOrder
   device_token?: Prisma.SortOrder
   last_meal_logged_at?: Prisma.SortOrder
   debrief_sent_today?: Prisma.SortOrder
@@ -462,9 +502,11 @@ export type UserMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   email?: Prisma.SortOrder
   password_hash?: Prisma.SortOrder
+  name?: Prisma.SortOrder
   auth_provider?: Prisma.SortOrder
   provider_id?: Prisma.SortOrder
   subscription_status?: Prisma.SortOrder
+  onboarding_complete?: Prisma.SortOrder
   device_token?: Prisma.SortOrder
   last_meal_logged_at?: Prisma.SortOrder
   debrief_sent_today?: Prisma.SortOrder
@@ -476,9 +518,11 @@ export type UserMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   email?: Prisma.SortOrder
   password_hash?: Prisma.SortOrder
+  name?: Prisma.SortOrder
   auth_provider?: Prisma.SortOrder
   provider_id?: Prisma.SortOrder
   subscription_status?: Prisma.SortOrder
+  onboarding_complete?: Prisma.SortOrder
   device_token?: Prisma.SortOrder
   last_meal_logged_at?: Prisma.SortOrder
   debrief_sent_today?: Prisma.SortOrder
@@ -507,12 +551,12 @@ export type EnumSubscriptionStatusFieldUpdateOperationsInput = {
   set?: $Enums.SubscriptionStatus
 }
 
-export type NullableDateTimeFieldUpdateOperationsInput = {
-  set?: Date | string | null
-}
-
 export type BoolFieldUpdateOperationsInput = {
   set?: boolean
+}
+
+export type NullableDateTimeFieldUpdateOperationsInput = {
+  set?: Date | string | null
 }
 
 export type DateTimeFieldUpdateOperationsInput = {
@@ -621,9 +665,11 @@ export type UserCreateWithoutProfileInput = {
   id?: string
   email?: string | null
   password_hash?: string | null
+  name?: string | null
   auth_provider: $Enums.AuthProvider
   provider_id?: string | null
   subscription_status?: $Enums.SubscriptionStatus
+  onboarding_complete?: boolean
   device_token?: string | null
   last_meal_logged_at?: Date | string | null
   debrief_sent_today?: boolean
@@ -641,9 +687,11 @@ export type UserUncheckedCreateWithoutProfileInput = {
   id?: string
   email?: string | null
   password_hash?: string | null
+  name?: string | null
   auth_provider: $Enums.AuthProvider
   provider_id?: string | null
   subscription_status?: $Enums.SubscriptionStatus
+  onboarding_complete?: boolean
   device_token?: string | null
   last_meal_logged_at?: Date | string | null
   debrief_sent_today?: boolean
@@ -677,9 +725,11 @@ export type UserUpdateWithoutProfileInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   auth_provider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
   provider_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   subscription_status?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  onboarding_complete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   device_token?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   last_meal_logged_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   debrief_sent_today?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -697,9 +747,11 @@ export type UserUncheckedUpdateWithoutProfileInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   auth_provider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
   provider_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   subscription_status?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  onboarding_complete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   device_token?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   last_meal_logged_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   debrief_sent_today?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -717,9 +769,11 @@ export type UserCreateWithoutTargetsInput = {
   id?: string
   email?: string | null
   password_hash?: string | null
+  name?: string | null
   auth_provider: $Enums.AuthProvider
   provider_id?: string | null
   subscription_status?: $Enums.SubscriptionStatus
+  onboarding_complete?: boolean
   device_token?: string | null
   last_meal_logged_at?: Date | string | null
   debrief_sent_today?: boolean
@@ -737,9 +791,11 @@ export type UserUncheckedCreateWithoutTargetsInput = {
   id?: string
   email?: string | null
   password_hash?: string | null
+  name?: string | null
   auth_provider: $Enums.AuthProvider
   provider_id?: string | null
   subscription_status?: $Enums.SubscriptionStatus
+  onboarding_complete?: boolean
   device_token?: string | null
   last_meal_logged_at?: Date | string | null
   debrief_sent_today?: boolean
@@ -773,9 +829,11 @@ export type UserUpdateWithoutTargetsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   auth_provider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
   provider_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   subscription_status?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  onboarding_complete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   device_token?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   last_meal_logged_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   debrief_sent_today?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -793,9 +851,11 @@ export type UserUncheckedUpdateWithoutTargetsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   auth_provider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
   provider_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   subscription_status?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  onboarding_complete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   device_token?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   last_meal_logged_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   debrief_sent_today?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -813,9 +873,11 @@ export type UserCreateWithoutMeal_logsInput = {
   id?: string
   email?: string | null
   password_hash?: string | null
+  name?: string | null
   auth_provider: $Enums.AuthProvider
   provider_id?: string | null
   subscription_status?: $Enums.SubscriptionStatus
+  onboarding_complete?: boolean
   device_token?: string | null
   last_meal_logged_at?: Date | string | null
   debrief_sent_today?: boolean
@@ -833,9 +895,11 @@ export type UserUncheckedCreateWithoutMeal_logsInput = {
   id?: string
   email?: string | null
   password_hash?: string | null
+  name?: string | null
   auth_provider: $Enums.AuthProvider
   provider_id?: string | null
   subscription_status?: $Enums.SubscriptionStatus
+  onboarding_complete?: boolean
   device_token?: string | null
   last_meal_logged_at?: Date | string | null
   debrief_sent_today?: boolean
@@ -869,9 +933,11 @@ export type UserUpdateWithoutMeal_logsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   auth_provider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
   provider_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   subscription_status?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  onboarding_complete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   device_token?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   last_meal_logged_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   debrief_sent_today?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -889,9 +955,11 @@ export type UserUncheckedUpdateWithoutMeal_logsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   auth_provider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
   provider_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   subscription_status?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  onboarding_complete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   device_token?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   last_meal_logged_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   debrief_sent_today?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -909,9 +977,11 @@ export type UserCreateWithoutCorrectionsInput = {
   id?: string
   email?: string | null
   password_hash?: string | null
+  name?: string | null
   auth_provider: $Enums.AuthProvider
   provider_id?: string | null
   subscription_status?: $Enums.SubscriptionStatus
+  onboarding_complete?: boolean
   device_token?: string | null
   last_meal_logged_at?: Date | string | null
   debrief_sent_today?: boolean
@@ -929,9 +999,11 @@ export type UserUncheckedCreateWithoutCorrectionsInput = {
   id?: string
   email?: string | null
   password_hash?: string | null
+  name?: string | null
   auth_provider: $Enums.AuthProvider
   provider_id?: string | null
   subscription_status?: $Enums.SubscriptionStatus
+  onboarding_complete?: boolean
   device_token?: string | null
   last_meal_logged_at?: Date | string | null
   debrief_sent_today?: boolean
@@ -965,9 +1037,11 @@ export type UserUpdateWithoutCorrectionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   auth_provider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
   provider_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   subscription_status?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  onboarding_complete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   device_token?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   last_meal_logged_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   debrief_sent_today?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -985,9 +1059,11 @@ export type UserUncheckedUpdateWithoutCorrectionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   auth_provider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
   provider_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   subscription_status?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  onboarding_complete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   device_token?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   last_meal_logged_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   debrief_sent_today?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1005,9 +1081,11 @@ export type UserCreateWithoutFavorite_foodsInput = {
   id?: string
   email?: string | null
   password_hash?: string | null
+  name?: string | null
   auth_provider: $Enums.AuthProvider
   provider_id?: string | null
   subscription_status?: $Enums.SubscriptionStatus
+  onboarding_complete?: boolean
   device_token?: string | null
   last_meal_logged_at?: Date | string | null
   debrief_sent_today?: boolean
@@ -1025,9 +1103,11 @@ export type UserUncheckedCreateWithoutFavorite_foodsInput = {
   id?: string
   email?: string | null
   password_hash?: string | null
+  name?: string | null
   auth_provider: $Enums.AuthProvider
   provider_id?: string | null
   subscription_status?: $Enums.SubscriptionStatus
+  onboarding_complete?: boolean
   device_token?: string | null
   last_meal_logged_at?: Date | string | null
   debrief_sent_today?: boolean
@@ -1061,9 +1141,11 @@ export type UserUpdateWithoutFavorite_foodsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   auth_provider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
   provider_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   subscription_status?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  onboarding_complete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   device_token?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   last_meal_logged_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   debrief_sent_today?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1081,9 +1163,11 @@ export type UserUncheckedUpdateWithoutFavorite_foodsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   auth_provider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
   provider_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   subscription_status?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  onboarding_complete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   device_token?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   last_meal_logged_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   debrief_sent_today?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1101,9 +1185,11 @@ export type UserCreateWithoutCustom_mealsInput = {
   id?: string
   email?: string | null
   password_hash?: string | null
+  name?: string | null
   auth_provider: $Enums.AuthProvider
   provider_id?: string | null
   subscription_status?: $Enums.SubscriptionStatus
+  onboarding_complete?: boolean
   device_token?: string | null
   last_meal_logged_at?: Date | string | null
   debrief_sent_today?: boolean
@@ -1121,9 +1207,11 @@ export type UserUncheckedCreateWithoutCustom_mealsInput = {
   id?: string
   email?: string | null
   password_hash?: string | null
+  name?: string | null
   auth_provider: $Enums.AuthProvider
   provider_id?: string | null
   subscription_status?: $Enums.SubscriptionStatus
+  onboarding_complete?: boolean
   device_token?: string | null
   last_meal_logged_at?: Date | string | null
   debrief_sent_today?: boolean
@@ -1157,9 +1245,11 @@ export type UserUpdateWithoutCustom_mealsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   auth_provider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
   provider_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   subscription_status?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  onboarding_complete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   device_token?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   last_meal_logged_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   debrief_sent_today?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1177,9 +1267,11 @@ export type UserUncheckedUpdateWithoutCustom_mealsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   auth_provider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
   provider_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   subscription_status?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  onboarding_complete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   device_token?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   last_meal_logged_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   debrief_sent_today?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1197,9 +1289,11 @@ export type UserCreateWithoutCoach_sessionsInput = {
   id?: string
   email?: string | null
   password_hash?: string | null
+  name?: string | null
   auth_provider: $Enums.AuthProvider
   provider_id?: string | null
   subscription_status?: $Enums.SubscriptionStatus
+  onboarding_complete?: boolean
   device_token?: string | null
   last_meal_logged_at?: Date | string | null
   debrief_sent_today?: boolean
@@ -1217,9 +1311,11 @@ export type UserUncheckedCreateWithoutCoach_sessionsInput = {
   id?: string
   email?: string | null
   password_hash?: string | null
+  name?: string | null
   auth_provider: $Enums.AuthProvider
   provider_id?: string | null
   subscription_status?: $Enums.SubscriptionStatus
+  onboarding_complete?: boolean
   device_token?: string | null
   last_meal_logged_at?: Date | string | null
   debrief_sent_today?: boolean
@@ -1253,9 +1349,11 @@ export type UserUpdateWithoutCoach_sessionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   auth_provider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
   provider_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   subscription_status?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  onboarding_complete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   device_token?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   last_meal_logged_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   debrief_sent_today?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1273,9 +1371,11 @@ export type UserUncheckedUpdateWithoutCoach_sessionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   auth_provider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
   provider_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   subscription_status?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  onboarding_complete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   device_token?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   last_meal_logged_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   debrief_sent_today?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1360,9 +1460,11 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   id?: boolean
   email?: boolean
   password_hash?: boolean
+  name?: boolean
   auth_provider?: boolean
   provider_id?: boolean
   subscription_status?: boolean
+  onboarding_complete?: boolean
   device_token?: boolean
   last_meal_logged_at?: boolean
   debrief_sent_today?: boolean
@@ -1382,9 +1484,11 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   id?: boolean
   email?: boolean
   password_hash?: boolean
+  name?: boolean
   auth_provider?: boolean
   provider_id?: boolean
   subscription_status?: boolean
+  onboarding_complete?: boolean
   device_token?: boolean
   last_meal_logged_at?: boolean
   debrief_sent_today?: boolean
@@ -1396,9 +1500,11 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   id?: boolean
   email?: boolean
   password_hash?: boolean
+  name?: boolean
   auth_provider?: boolean
   provider_id?: boolean
   subscription_status?: boolean
+  onboarding_complete?: boolean
   device_token?: boolean
   last_meal_logged_at?: boolean
   debrief_sent_today?: boolean
@@ -1410,9 +1516,11 @@ export type UserSelectScalar = {
   id?: boolean
   email?: boolean
   password_hash?: boolean
+  name?: boolean
   auth_provider?: boolean
   provider_id?: boolean
   subscription_status?: boolean
+  onboarding_complete?: boolean
   device_token?: boolean
   last_meal_logged_at?: boolean
   debrief_sent_today?: boolean
@@ -1420,7 +1528,7 @@ export type UserSelectScalar = {
   updated_at?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "password_hash" | "auth_provider" | "provider_id" | "subscription_status" | "device_token" | "last_meal_logged_at" | "debrief_sent_today" | "created_at" | "updated_at", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "password_hash" | "name" | "auth_provider" | "provider_id" | "subscription_status" | "onboarding_complete" | "device_token" | "last_meal_logged_at" | "debrief_sent_today" | "created_at" | "updated_at", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   profile?: boolean | Prisma.User$profileArgs<ExtArgs>
   targets?: boolean | Prisma.User$targetsArgs<ExtArgs>
@@ -1449,9 +1557,11 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     id: string
     email: string | null
     password_hash: string | null
+    name: string | null
     auth_provider: $Enums.AuthProvider
     provider_id: string | null
     subscription_status: $Enums.SubscriptionStatus
+    onboarding_complete: boolean
     device_token: string | null
     last_meal_logged_at: Date | null
     debrief_sent_today: boolean
@@ -1890,9 +2000,11 @@ export interface UserFieldRefs {
   readonly id: Prisma.FieldRef<"User", 'String'>
   readonly email: Prisma.FieldRef<"User", 'String'>
   readonly password_hash: Prisma.FieldRef<"User", 'String'>
+  readonly name: Prisma.FieldRef<"User", 'String'>
   readonly auth_provider: Prisma.FieldRef<"User", 'AuthProvider'>
   readonly provider_id: Prisma.FieldRef<"User", 'String'>
   readonly subscription_status: Prisma.FieldRef<"User", 'SubscriptionStatus'>
+  readonly onboarding_complete: Prisma.FieldRef<"User", 'Boolean'>
   readonly device_token: Prisma.FieldRef<"User", 'String'>
   readonly last_meal_logged_at: Prisma.FieldRef<"User", 'DateTime'>
   readonly debrief_sent_today: Prisma.FieldRef<"User", 'Boolean'>
