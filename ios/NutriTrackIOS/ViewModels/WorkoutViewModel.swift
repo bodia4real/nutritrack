@@ -186,6 +186,7 @@ final class WorkoutViewModel {
         }
     }
 
+    /// Fetches a single template by ID. Use when editing to ensure exercises are loaded.
     func loadTemplate(id: String) async -> WorkoutTemplate? {
         do {
             let response: APIResponse<WorkoutTemplate> = try await network.request(
