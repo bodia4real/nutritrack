@@ -272,6 +272,7 @@ struct ActiveWorkoutView: View {
         }
     }
 
+    /// Compact bottom bar rest timer (replaces modal overlay)
     private var restTimerOverlay: some View {
         Group {
             if vm.isRestTimerActive {
