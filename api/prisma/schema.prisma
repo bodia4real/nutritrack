@@ -52,9 +52,11 @@ model User {
   id                  String             @id @default(uuid())
   email               String?            @unique
   password_hash       String?
+  name                String?
   auth_provider       AuthProvider
   provider_id         String?
   subscription_status SubscriptionStatus @default(free)
+  onboarding_complete Boolean            @default(false)
   device_token        String?
   last_meal_logged_at DateTime?
   debrief_sent_today  Boolean            @default(false)
